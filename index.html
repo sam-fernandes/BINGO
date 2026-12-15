@@ -637,7 +637,7 @@
             height: 100vh;
             height: 100dvh;
             min-height: 540px;
-            max-width: 72rem;
+            max-width: 78rem;
             margin: 0 auto;
             padding: max(0.5rem, env(safe-area-inset-top)) clamp(0.75rem, 2.2vw, 1.5rem) max(0.25rem, env(safe-area-inset-bottom));
             display: grid;
@@ -870,26 +870,264 @@
             background-color: var(--bg-subtle);
         }
 
-        /* Row 3: Palco 9x10 */
+        /* Row 3: Palco 9x10 + Cartelas Líderes Adaptativas */
         .board-stage {
             min-height: 0;
-            display: flex;
-            align-items: stretch;
-            justify-content: center;
+            min-width: 0;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: minmax(0, 1fr) auto;
+            gap: clamp(0.35rem, 0.9dvh, 0.65rem);
         }
 
         .board-card {
             width: 100%;
             height: 100%;
             min-height: 0;
+            min-width: 0;
             background-color: var(--bg-surface);
             border: 1px solid var(--border-hairline);
             border-radius: var(--radius-lg);
-            padding: clamp(0.45rem, 1.4vw, 1rem);
+            padding: clamp(0.4rem, 1.2vw, 1rem);
             box-shadow: none;
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        .stage-leaders {
+            min-width: 0;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .stage-leaders-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding: 0 0.125rem;
+        }
+
+        .stage-leaders-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            letter-spacing: 0.01em;
+        }
+
+        .stage-leaders-extra {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .stage-leaders-extra.has-winners {
+            color: var(--signal-win-text);
+            font-weight: 600;
+        }
+
+        .stage-leaders-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.45rem;
+            min-height: 0;
+        }
+
+        .leader-card {
+            width: 100%;
+            min-width: 0;
+            min-height: 0;
+            padding: 0.4rem 0.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-hairline);
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            text-align: left;
+            cursor: pointer;
+            box-shadow: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            transition: border-color 140ms ease, background-color 140ms ease;
+        }
+
+        .leader-card:hover {
+            border-color: var(--border-strong);
+        }
+
+        .leader-card.winning-card {
+            background-color: var(--signal-win-bg);
+            border: 1.5px solid var(--signal-win-border);
+        }
+
+        .leader-card-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.35rem;
+            min-width: 0;
+        }
+
+        .leader-card-title-wrap {
+            display: flex;
+            align-items: baseline;
+            gap: 0.3rem;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .leader-card-title {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-variant-numeric: tabular-nums;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .leader-card-tag {
+            display: none;
+            font-size: 0.6875rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .leader-card-status {
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .leader-card-status.near-win {
+            color: var(--signal-near-text);
+            font-weight: 600;
+        }
+
+        .leader-card-status.is-winner {
+            color: var(--signal-win-text);
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+        }
+
+        .leader-card-numbers {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 2px;
+        }
+
+        .leader-num {
+            height: 1.25rem;
+            border-radius: 4px;
+            background-color: var(--bg-subtle);
+            color: var(--text-secondary);
+            font-size: 0.6875rem;
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .leader-num.drawn {
+            background-color: var(--ink-solid);
+            color: var(--ink-on-solid);
+            font-weight: 600;
+        }
+
+        .leader-num.latest {
+            background-color: var(--accent);
+            color: var(--on-accent);
+            font-weight: 700;
+        }
+
+        .leader-empty {
+            grid-column: 1 / -1;
+            padding: 0.65rem 0.75rem;
+            border-radius: var(--radius-md);
+            border: 1px dashed var(--border-strong);
+            background-color: var(--bg-surface);
+            color: var(--text-muted);
+            font-size: 0.8125rem;
+            text-align: center;
+        }
+
+        @media (max-height: 700px) and (max-width: 899px) {
+            .presenter-stage {
+                gap: 0.25rem;
+                padding-top: max(0.35rem, env(safe-area-inset-top));
+            }
+            .leader-card {
+                padding: 0.3rem 0.42rem;
+                gap: 0.22rem;
+            }
+            .leader-num {
+                height: 1.12rem;
+                font-size: 0.65rem;
+            }
+            .cards-scroll-cue {
+                padding: 0.2rem 0.5rem 0.35rem;
+            }
+        }
+
+        @media (min-width: 900px), (min-width: 720px) and (orientation: landscape) {
+            .board-stage {
+                grid-template-columns: minmax(0, 1fr) clamp(15rem, 23vw, 19.5rem);
+                grid-template-rows: minmax(0, 1fr);
+                gap: clamp(0.75rem, 1.5vw, 1.25rem);
+                align-items: stretch;
+            }
+            .stage-leaders {
+                height: 100%;
+                gap: 0.45rem;
+            }
+            .stage-leaders-title {
+                font-size: 0.8125rem;
+            }
+            .stage-leaders-grid {
+                flex: 1;
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: repeat(2, minmax(0, 1fr));
+                gap: 0.625rem;
+            }
+            .leader-card {
+                height: 100%;
+                padding: 0.7rem 0.75rem;
+                gap: 0.5rem;
+            }
+            .leader-card-title {
+                font-size: 0.875rem;
+            }
+            .leader-card-tag {
+                display: inline;
+            }
+            .leader-card-status {
+                font-size: 0.75rem;
+            }
+            .leader-card-numbers {
+                flex: 1;
+                min-height: 0;
+                grid-template-rows: repeat(3, minmax(0, 1fr));
+                gap: 0.25rem;
+            }
+            .leader-num {
+                height: 100%;
+                min-height: 0;
+                border-radius: var(--radius-sm);
+                font-size: clamp(0.75rem, 1vw, 0.875rem);
+            }
         }
 
         .board-grid-box {
@@ -1050,7 +1288,7 @@
            7. VIEW 2: APRESENTADOR — 2ª DOBRA (#presenter-cards-section)
            ========================================================= */
         .presenter-cards-section {
-            max-width: 72rem;
+            max-width: 78rem;
             margin: 0 auto;
             padding: 1.5rem clamp(0.75rem, 2.2vw, 1.5rem) max(3rem, env(safe-area-inset-bottom));
             border-top: 1px solid var(--border-hairline);
@@ -2256,13 +2494,21 @@
                 </div>
             </div>
 
-            <!-- Row 3: Palco 9x10 -->
+            <!-- Row 3: Palco 9x10 + Cartelas Líderes -->
             <div class="board-stage">
                 <div class="board-card">
                     <div class="board-grid-box">
                         <div class="bingo-board" id="bingo-board" role="group" aria-label="Quadro de bolas de 1 a 90"></div>
                     </div>
                 </div>
+
+                <aside class="stage-leaders" id="stage-leaders" aria-labelledby="stage-leaders-heading">
+                    <div class="stage-leaders-head">
+                        <span class="stage-leaders-title" id="stage-leaders-heading">Mais próximas</span>
+                        <span class="stage-leaders-extra hidden-control" id="stage-leaders-extra"></span>
+                    </div>
+                    <div class="stage-leaders-grid" id="stage-leaders-grid"></div>
+                </aside>
             </div>
 
             <!-- Row 4: Ação Única da Rodada -->
@@ -2757,6 +3003,9 @@
         const boardEl = document.getElementById('bingo-board');
         const boardHintEl = document.getElementById('board-hint');
         const recentBallsContainer = document.getElementById('recent-balls-container');
+        const stageLeadersHeading = document.getElementById('stage-leaders-heading');
+        const stageLeadersExtra = document.getElementById('stage-leaders-extra');
+        const stageLeadersGrid = document.getElementById('stage-leaders-grid');
         const cardsContainer = document.getElementById('cards-container');
         const cardsSummaryLine = document.getElementById('cards-summary-line');
         const summaryWinDot = document.getElementById('summary-win-dot');
@@ -3327,6 +3576,85 @@
             return 'Todas';
         }
 
+        function renderStageLeaders(rankedGroupCards, winnersCount, latestBall) {
+            if (winnersCount > 0) {
+                stageLeadersHeading.textContent = winnersCount === 1 ? 'Ganhador' : 'Ganhadores';
+            } else if (drawnBalls.length > 0) {
+                stageLeadersHeading.textContent = 'Mais próximas';
+            } else {
+                stageLeadersHeading.textContent = 'Cartelas em destaque';
+            }
+
+            if (winnersCount > 2) {
+                const extraWinners = winnersCount - 2;
+                stageLeadersExtra.textContent = `+${extraWinners} ${extraWinners === 1 ? 'ganhador' : 'ganhadores'} abaixo`;
+                stageLeadersExtra.className = 'stage-leaders-extra has-winners';
+                stageLeadersExtra.classList.remove('hidden-control');
+            } else if (rankedGroupCards.length > 2) {
+                stageLeadersExtra.textContent = `Top 2 de ${rankedGroupCards.length}`;
+                stageLeadersExtra.className = 'stage-leaders-extra';
+                stageLeadersExtra.classList.remove('hidden-control');
+            } else {
+                stageLeadersExtra.classList.add('hidden-control');
+            }
+
+            stageLeadersGrid.innerHTML = '';
+            const topTwo = rankedGroupCards.slice(0, 2);
+
+            if (topTwo.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'leader-empty';
+                empty.textContent = groupFilter === 'custom'
+                    ? 'Nenhum jogador cadastrado via QR'
+                    : 'Nenhuma cartela neste filtro';
+                stageLeadersGrid.appendChild(empty);
+                return;
+            }
+
+            const fragment = document.createDocumentFragment();
+            topTwo.forEach(({ card, missing }) => {
+                const isWinner = missing === 0;
+                const isNear = missing > 0 && missing <= 3;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `leader-card${isWinner ? ' winning-card' : ''}`;
+                btn.setAttribute('aria-label', `${card.isCustom ? `Cartela de ${card.name}` : `Cartela ${card.id}`}, ${isWinner ? 'Bingo completo' : `restam ${missing} números`}. Toque para ver todas as cartelas.`);
+
+                const safeId = escapeHtml(card.id);
+                const safeName = escapeHtml(card.name);
+                const titleText = card.isCustom ? safeName : safeId;
+                const tagHtml = card.isCustom ? `<span class="leader-card-tag">${safeId} · QR</span>` : '';
+
+                const statusClass = isWinner ? 'is-winner' : (isNear ? 'near-win' : '');
+                const statusHtml = isWinner
+                    ? `${createTrophySvg('icon icon-xs')}<span>BINGO</span>`
+                    : `Restam ${missing}`;
+
+                const numsHtml = card.numbers.map(num => {
+                    const isDrawn = drawnSet.has(num);
+                    const isLatest = latestBall === num;
+                    const cls = ['leader-num'];
+                    if (isDrawn) cls.push('drawn');
+                    if (isLatest) cls.push('latest');
+                    return `<div class="${cls.join(' ')}">${num}</div>`;
+                }).join('');
+
+                btn.innerHTML = `
+                    <div class="leader-card-head">
+                        <div class="leader-card-title-wrap">
+                            <span class="leader-card-title">${titleText}</span>
+                            ${tagHtml}
+                        </div>
+                        <span class="leader-card-status ${statusClass}">${statusHtml}</span>
+                    </div>
+                    <div class="leader-card-numbers">${numsHtml}</div>
+                `;
+                fragment.appendChild(btn);
+            });
+            stageLeadersGrid.appendChild(fragment);
+        }
+
         function renderCards() {
             const latestBall = drawnBalls.length > 0 ? drawnBalls[drawnBalls.length - 1] : null;
             const allCards = getAllPresenterCards();
@@ -3336,7 +3664,7 @@
             let nearWinsCount = 0;
             const newWinners = [];
 
-            groupCards.forEach(card => {
+            const rankedGroupCards = groupCards.map(card => {
                 const missing = calculateMissing(card.numbers);
                 if (missing === 0) {
                     winnersCount++;
@@ -3348,19 +3676,16 @@
                     announcedWinners.delete(card.id);
                     if (missing <= 3) nearWinsCount++;
                 }
+                return { card, missing };
+            }).sort((a, b) => {
+                if (a.missing !== b.missing) return a.missing - b.missing;
+                if (a.card.isCustom !== b.card.isCustom) return a.card.isCustom ? -1 : 1;
+                return a.card.id.localeCompare(b.card.id);
             });
 
-            const filteredCards = groupCards
-                .filter(matchesSearch)
-                .map(card => ({
-                    card,
-                    missing: calculateMissing(card.numbers)
-                }))
-                .sort((a, b) => {
-                    if (a.missing !== b.missing) return a.missing - b.missing;
-                    if (a.card.isCustom !== b.card.isCustom) return a.card.isCustom ? -1 : 1;
-                    return a.card.id.localeCompare(b.card.id);
-                });
+            renderStageLeaders(rankedGroupCards, winnersCount, latestBall);
+
+            const filteredCards = rankedGroupCards.filter(({ card }) => matchesSearch(card));
 
             cardsContainer.innerHTML = '';
 
@@ -4127,6 +4452,12 @@
             el.addEventListener('click', () => {
                 presenterCardsSectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
             });
+        });
+
+        stageLeadersGrid.addEventListener('click', (e) => {
+            if (e.target.closest('.leader-card')) {
+                presenterCardsSectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         });
 
         scrollToBoardBtn.addEventListener('click', () => {
