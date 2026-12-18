@@ -20,38 +20,41 @@
     <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" defer></script>
     <style>
         /* =========================================================
-           1. DESIGN TOKENS — MONOCROMÁTICO ZINC (90-8-2 + light-dark)
+           1. DESIGN TOKENS — STONE / SLATE SUAVE (ANTI-HERMANN GRID)
            ========================================================= */
         :root {
             color-scheme: light dark;
 
             /* Fallback tokens (Light default) */
-            --bg-canvas: #fafafa;
-            --bg-surface: #ffffff;
-            --bg-subtle: #f4f4f5;
-            --bg-hover: #e4e4e7;
-            --text-primary: #18181b;
-            --text-secondary: #52525b;
-            --text-muted: #63636b;
-            --border-hairline: #e4e4e7;
-            --border-strong: #d4d4d8;
+            --bg-canvas: #efede8;
+            --bg-surface: #f7f5f0;
+            --bg-subtle: #e7e4dc;
+            --bg-hover: #dcd8ce;
+            --text-primary: #1f2937;
+            --text-secondary: #4b5563;
+            --text-muted: #5f6773;
+            --border-hairline: #d4cfc4;
+            --border-strong: #b8b2a4;
 
-            --ink-solid: #18181b;
-            --ink-on-solid: #fafafa;
+            --ink-solid: #3d4f68;
+            --ink-on-solid: #f8fafc;
+            --cell-unmarked-bg: #ece9e2;
+            --cell-marked-bg: #4b6280;
+            --cell-marked-text: #ffffff;
 
-            --accent: #1d4ed8;
-            --accent-hover: #1e40af;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
             --on-accent: #ffffff;
 
-            --signal-win-bg: #fef3c7;
-            --signal-win-text: #92400e;
-            --signal-win-border: #d97706;
-            --signal-near-bg: #fef2f2;
-            --signal-near-text: #991b1b;
-            --signal-near-border: #fca5a5;
-            --signal-ok-bg: #ecfdf5;
-            --signal-ok-text: #065f46;
-            --signal-danger-text: #b91c1c;
+            --signal-win-bg: #f6e7c1;
+            --signal-win-text: #6b440a;
+            --signal-win-border: #c5933b;
+            --signal-near-bg: #f9e4e2;
+            --signal-near-text: #8c231c;
+            --signal-near-border: #d9938c;
+            --signal-ok-bg: #e1efe7;
+            --signal-ok-text: #14532d;
+            --signal-danger-text: #a6261e;
             --signal-danger-bg: #b91c1c;
 
             --shadow-overlay: 0 20px 40px -12px rgba(0, 0, 0, 0.22);
@@ -63,64 +66,70 @@
 
         @media (prefers-color-scheme: dark) {
             :root {
-                --bg-canvas: #09090b;
-                --bg-surface: #111113;
-                --bg-subtle: #18181b;
-                --bg-hover: #27272a;
-                --text-primary: #f4f4f5;
-                --text-secondary: #a1a1aa;
-                --text-muted: #8e8e98;
-                --border-hairline: #27272a;
-                --border-strong: #3f3f46;
+                --bg-canvas: #16181c;
+                --bg-surface: #1e2127;
+                --bg-subtle: #282c34;
+                --bg-hover: #333842;
+                --text-primary: #e8eaed;
+                --text-secondary: #a8b0bc;
+                --text-muted: #8b94a3;
+                --border-hairline: #323742;
+                --border-strong: #4a5160;
 
-                --ink-solid: #e4e4e7;
-                --ink-on-solid: #09090b;
+                --ink-solid: #475b78;
+                --ink-on-solid: #f1f5f9;
+                --cell-unmarked-bg: #252932;
+                --cell-marked-bg: #3e5270;
+                --cell-marked-text: #f1f5f9;
 
-                --accent: #60a5fa;
-                --accent-hover: #93c5fd;
-                --on-accent: #09090b;
+                --accent: #2563eb;
+                --accent-hover: #3b82f6;
+                --on-accent: #ffffff;
 
-                --signal-win-bg: #291f09;
-                --signal-win-text: #fcd34d;
-                --signal-win-border: #92400e;
-                --signal-near-bg: #2a1215;
-                --signal-near-text: #fca5a5;
-                --signal-near-border: #7f1d1d;
-                --signal-ok-bg: #0b261c;
-                --signal-ok-text: #6ee7b7;
-                --signal-danger-text: #f87171;
+                --signal-win-bg: #332914;
+                --signal-win-text: #f3d27a;
+                --signal-win-border: #8a6523;
+                --signal-near-bg: #331c1e;
+                --signal-near-text: #f3a8a2;
+                --signal-near-border: #7f2924;
+                --signal-ok-bg: #152b20;
+                --signal-ok-text: #86d3a5;
+                --signal-danger-text: #f28b82;
                 --signal-danger-bg: #dc2626;
             }
         }
 
         @supports (color: light-dark(white, black)) {
             :root {
-                --bg-canvas: light-dark(#fafafa, #09090b);
-                --bg-surface: light-dark(#ffffff, #111113);
-                --bg-subtle: light-dark(#f4f4f5, #18181b);
-                --bg-hover: light-dark(#e4e4e7, #27272a);
-                --text-primary: light-dark(#18181b, #f4f4f5);
-                --text-secondary: light-dark(#52525b, #a1a1aa);
-                --text-muted: light-dark(#63636b, #8e8e98);
-                --border-hairline: light-dark(#e4e4e7, #27272a);
-                --border-strong: light-dark(#d4d4d8, #3f3f46);
+                --bg-canvas: light-dark(#efede8, #16181c);
+                --bg-surface: light-dark(#f7f5f0, #1e2127);
+                --bg-subtle: light-dark(#e7e4dc, #282c34);
+                --bg-hover: light-dark(#dcd8ce, #333842);
+                --text-primary: light-dark(#1f2937, #e8eaed);
+                --text-secondary: light-dark(#4b5563, #a8b0bc);
+                --text-muted: light-dark(#5f6773, #8b94a3);
+                --border-hairline: light-dark(#d4cfc4, #323742);
+                --border-strong: light-dark(#b8b2a4, #4a5160);
 
-                --ink-solid: light-dark(#18181b, #e4e4e7);
-                --ink-on-solid: light-dark(#fafafa, #09090b);
+                --ink-solid: light-dark(#3d4f68, #475b78);
+                --ink-on-solid: light-dark(#f8fafc, #f1f5f9);
+                --cell-unmarked-bg: light-dark(#ece9e2, #252932);
+                --cell-marked-bg: light-dark(#4b6280, #3e5270);
+                --cell-marked-text: light-dark(#ffffff, #f1f5f9);
 
-                --accent: light-dark(#1d4ed8, #60a5fa);
-                --accent-hover: light-dark(#1e40af, #93c5fd);
-                --on-accent: light-dark(#ffffff, #09090b);
+                --accent: light-dark(#2563eb, #2563eb);
+                --accent-hover: light-dark(#1d4ed8, #3b82f6);
+                --on-accent: light-dark(#ffffff, #ffffff);
 
-                --signal-win-bg: light-dark(#fef3c7, #291f09);
-                --signal-win-text: light-dark(#92400e, #fcd34d);
-                --signal-win-border: light-dark(#d97706, #92400e);
-                --signal-near-bg: light-dark(#fef2f2, #2a1215);
-                --signal-near-text: light-dark(#991b1b, #fca5a5);
-                --signal-near-border: light-dark(#fca5a5, #7f1d1d);
-                --signal-ok-bg: light-dark(#ecfdf5, #0b261c);
-                --signal-ok-text: light-dark(#065f46, #6ee7b7);
-                --signal-danger-text: light-dark(#b91c1c, #f87171);
+                --signal-win-bg: light-dark(#f6e7c1, #332914);
+                --signal-win-text: light-dark(#6b440a, #f3d27a);
+                --signal-win-border: light-dark(#c5933b, #8a6523);
+                --signal-near-bg: light-dark(#f9e4e2, #331c1e);
+                --signal-near-text: light-dark(#8c231c, #f3a8a2);
+                --signal-near-border: light-dark(#d9938c, #7f2924);
+                --signal-ok-bg: light-dark(#e1efe7, #152b20);
+                --signal-ok-text: light-dark(#14532d, #86d3a5);
+                --signal-danger-text: light-dark(#a6261e, #f28b82);
                 --signal-danger-bg: light-dark(#b91c1c, #dc2626);
             }
         }
@@ -180,9 +189,19 @@
             font-family: inherit;
         }
 
-        :where(a:any-link, button, input, [tabindex]):focus-visible {
+        button {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        :where(a:any-link, button, input, [tabindex]:not([tabindex="-1"])):focus-visible {
             outline: 2px solid var(--accent);
             outline-offset: 2px;
+        }
+
+        h1[tabindex="-1"]:focus,
+        h1[tabindex="-1"]:focus-visible {
+            outline: none;
         }
 
         [hidden] {
@@ -407,8 +426,8 @@
                 position-anchor: --presenter-options-trigger;
                 inset: auto;
                 margin: 0;
-                margin-top: 6px;
-                position-area: block-end span-inline-start;
+                margin-bottom: 8px;
+                position-area: block-start span-inline-start;
                 position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
             }
 
@@ -490,6 +509,56 @@
             background-color: var(--signal-near-bg);
         }
 
+        .popover-count-badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-muted);
+            margin-left: 0.75rem;
+        }
+
+        .share-qr-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.125rem;
+        }
+
+        .share-qr-wrap .qr-box {
+            max-width: 280px;
+        }
+
+        .share-qr-meta {
+            margin: 0;
+            padding: 0.3rem 0.75rem;
+            border-radius: 9999px;
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-hairline);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-variant-numeric: tabular-nums;
+            text-align: center;
+        }
+
+        .share-qr-pager {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.625rem;
+            width: 100%;
+        }
+
+        .share-qr-page-label {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-primary);
+            min-width: 5.5rem;
+            text-align: center;
+        }
+
         .popover-divider {
             height: 1px;
             border: 0;
@@ -503,7 +572,7 @@
         .home-view {
             min-height: 100vh;
             min-height: 100dvh;
-            max-width: 50rem;
+            max-width: 52rem;
             margin: 0 auto;
             padding: max(1rem, env(safe-area-inset-top)) 1.25rem max(2rem, env(safe-area-inset-bottom));
             display: flex;
@@ -512,9 +581,30 @@
 
         .home-topbar {
             display: flex;
-            justify-content: flex-end;
+            justify-content: space-between;
             align-items: center;
+            gap: 0.75rem;
             min-height: var(--target-size);
+        }
+
+        .home-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .home-brand svg {
+            color: var(--accent);
+        }
+
+        .home-theme-btn {
+            min-height: 44px;
+            padding: 0 0.875rem;
+            border: 1px solid var(--border-hairline);
+            font-size: 0.9375rem;
         }
 
         .home-center {
@@ -524,51 +614,62 @@
             justify-content: center;
             align-items: center;
             padding: 1.5rem 0 2.5rem;
-            gap: 2rem;
+            gap: 2.25rem;
         }
 
         .home-header {
             text-align: center;
-            max-width: 30rem;
+            max-width: 32rem;
         }
 
-        .home-eyebrow {
+        .home-welcome-mark {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            color: var(--accent);
             display: inline-flex;
             align-items: center;
-            gap: 0.375rem;
-            font-size: 0.8125rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            margin-bottom: 0.625rem;
+            justify-content: center;
+            margin: 0 auto 1rem;
         }
 
         .home-header h1 {
-            font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.125rem);
-            font-weight: 600;
+            font-size: clamp(1.875rem, 1.45rem + 1.8vw, 2.5rem);
+            font-weight: 700;
             letter-spacing: -0.025em;
-            line-height: 1.2;
+            line-height: 1.15;
             color: var(--text-primary);
+        }
+
+        .home-subtitle {
+            margin-top: 0.625rem;
+            font-size: clamp(1.0625rem, 0.96rem + 0.45vw, 1.25rem);
+            color: var(--text-secondary);
+            line-height: 1.45;
         }
 
         .role-grid {
             width: 100%;
             display: grid;
             grid-template-columns: 1fr;
-            gap: 0.875rem;
+            gap: 1rem;
         }
 
         @media (min-width: 640px) {
             .role-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 1rem;
+                gap: 1.25rem;
             }
         }
 
         .role-card {
             width: 100%;
-            padding: 1.375rem;
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border-hairline);
+            min-height: 164px;
+            padding: 1.5rem;
+            border-radius: 18px;
+            border: 2px solid var(--border-strong);
             background-color: var(--bg-surface);
             color: var(--text-primary);
             text-align: left;
@@ -576,57 +677,95 @@
             box-shadow: none;
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
-            transition: border-color 140ms ease, background-color 140ms ease;
+            gap: 0.75rem;
+            transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease;
+        }
+
+        @media (min-width: 640px) {
+            .role-card {
+                min-height: 196px;
+            }
         }
 
         .role-card:hover {
-            border-color: var(--border-strong);
+            border-color: var(--accent);
             background-color: var(--bg-subtle);
         }
 
-        .role-card-head {
+        .role-card:active {
+            transform: scale(0.99);
+        }
+
+        .role-card:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        .role-card-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-hairline);
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .role-card-title {
+            font-size: clamp(1.375rem, 1.2rem + 0.5vw, 1.5625rem);
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            line-height: 1.2;
+            color: var(--text-primary);
+        }
+
+        .role-card-desc {
+            font-size: 1.0625rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .role-card-footer {
+            margin-top: auto;
+            padding-top: 0.625rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 0.75rem;
+            flex-wrap: wrap;
         }
 
-        .role-card-title-row {
+        .role-card-cta {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            font-size: 1.125rem;
+            gap: 0.375rem;
+            font-size: 1rem;
             font-weight: 600;
-            letter-spacing: -0.01em;
-            color: var(--text-primary);
-        }
-
-        .role-card-title-row svg {
-            color: var(--text-secondary);
+            color: var(--accent);
         }
 
         .role-card-arrow {
-            color: var(--text-muted);
-            transition: transform 140ms ease, color 140ms ease;
+            color: var(--accent);
+            transition: transform 140ms ease;
         }
 
         .role-card:hover .role-card-arrow {
-            color: var(--text-primary);
-            transform: translateX(2px);
-        }
-
-        .role-card-desc {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-            line-height: 1.45;
+            transform: translateX(3px);
         }
 
         .role-card-status {
-            margin-top: 0.25rem;
-            font-size: 0.8125rem;
-            font-weight: 500;
-            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.6875rem;
+            border-radius: 9999px;
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-hairline);
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-primary);
             font-variant-numeric: tabular-nums;
         }
 
@@ -639,9 +778,9 @@
             min-height: 540px;
             max-width: 78rem;
             margin: 0 auto;
-            padding: max(0.5rem, env(safe-area-inset-top)) clamp(0.75rem, 2.2vw, 1.5rem) max(0.25rem, env(safe-area-inset-bottom));
+            padding: max(0.5rem, env(safe-area-inset-top)) clamp(0.75rem, 2.2vw, 1.5rem) max(5.25rem, calc(4.75rem + env(safe-area-inset-bottom)));
             display: grid;
-            grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+            grid-template-rows: auto auto minmax(0, 1fr);
             gap: clamp(0.375rem, 1vh, 0.75rem);
         }
 
@@ -693,29 +832,96 @@
         .topbar-right {
             display: flex;
             align-items: center;
-            gap: 0.25rem;
+            gap: 0.625rem;
             flex-shrink: 0;
         }
 
-        @media (max-width: 479px) {
-            #presenter-home-btn .btn-label {
-                display: none;
-            }
-            #presenter-home-btn {
-                width: var(--target-size);
-                padding: 0;
-            }
+        .topbar-cards-count {
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
         }
 
-        .qr-count-badge {
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-            background-color: var(--bg-subtle);
-            border: 1px solid var(--border-hairline);
+        .presenter-fab-dock {
+            position: fixed;
+            right: max(1rem, env(safe-area-inset-right));
+            bottom: max(1rem, env(safe-area-inset-bottom));
+            z-index: 45;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.375rem;
             border-radius: 9999px;
-            padding: 0.05rem 0.4rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            box-shadow: var(--shadow-overlay);
+        }
+
+        .fab-btn {
+            position: relative;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border: 0;
+            border-radius: 9999px;
+            background-color: transparent;
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 140ms ease, color 140ms ease, opacity 140ms ease;
+        }
+
+        .fab-btn:hover:not(:disabled):not([aria-disabled="true"]) {
+            background-color: var(--bg-subtle);
+        }
+
+        .fab-btn:disabled,
+        .fab-btn[aria-disabled="true"] {
+            opacity: 0.38;
+            cursor: not-allowed;
+        }
+
+        .fab-btn-primary {
+            width: 48px;
+            height: 48px;
+            background-color: var(--accent);
+            color: var(--on-accent);
+        }
+
+        .fab-btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
+            background-color: var(--accent-hover);
+        }
+
+        .fab-divider {
+            width: 1px;
+            height: 1.5rem;
+            background-color: var(--border-hairline);
+            margin: 0 0.125rem;
+            flex-shrink: 0;
+        }
+
+        .fab-badge {
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            min-width: 1.1rem;
+            height: 1.1rem;
+            padding: 0 0.25rem;
+            border-radius: 9999px;
+            background-color: var(--accent);
+            color: var(--on-accent);
+            font-size: 0.65rem;
+            font-weight: 700;
             font-variant-numeric: tabular-nums;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            pointer-events: none;
         }
 
         /* Row 2: Linha de Resumo Tipográfica */
@@ -820,54 +1026,13 @@
             border-radius: 9999px;
         }
 
-        .summary-cards-trigger {
-            min-height: 28px;
-            padding: 0.15rem 0.45rem;
-            border: 0;
-            border-radius: var(--radius-sm);
-            background: transparent;
-            font-size: 0.8125rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.375rem;
-            cursor: pointer;
-            font-variant-numeric: tabular-nums;
-            transition: background-color 140ms ease, color 140ms ease;
-        }
-
-        .summary-cards-trigger:hover {
-            background-color: var(--bg-subtle);
-            color: var(--text-primary);
-        }
-
         .status-dot {
             width: 0.4375rem;
             height: 0.4375rem;
             border-radius: 9999px;
             flex-shrink: 0;
             background-color: var(--signal-win-text);
-        }
-
-        .summary-win-text[data-state="active"] {
-            color: var(--signal-win-text);
-            font-weight: 600;
-        }
-
-        .summary-near-text[data-state="active"] {
-            color: var(--signal-near-text);
-            font-weight: 500;
-        }
-
-        .summary-filter-tag {
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-            padding: 0.05rem 0.45rem;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border-hairline);
-            background-color: var(--bg-subtle);
+            display: inline-block;
         }
 
         /* Row 3: Palco 9x10 + Cartelas Líderes Adaptativas */
@@ -907,8 +1072,16 @@
             display: flex;
             align-items: baseline;
             justify-content: space-between;
-            gap: 0.5rem;
+            flex-wrap: wrap;
+            gap: 0.2rem 0.5rem;
             padding: 0 0.125rem;
+        }
+
+        .stage-leaders-title-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            min-width: 0;
         }
 
         .stage-leaders-title {
@@ -918,7 +1091,21 @@
             letter-spacing: 0.01em;
         }
 
-        .stage-leaders-extra {
+        .stage-leaders-filter-tag {
+            font-size: 0.6875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            padding: 0.02rem 0.38rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-hairline);
+            background-color: var(--bg-subtle);
+            white-space: nowrap;
+        }
+
+        .stage-leaders-metrics {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
             font-size: 0.75rem;
             font-weight: 500;
             color: var(--text-muted);
@@ -926,9 +1113,17 @@
             white-space: nowrap;
         }
 
-        .stage-leaders-extra.has-winners {
+        .stage-leaders-metrics .metric-winners {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
             color: var(--signal-win-text);
             font-weight: 600;
+        }
+
+        .stage-leaders-metrics .metric-near {
+            color: var(--signal-near-text);
+            font-weight: 500;
         }
 
         .stage-leaders-grid {
@@ -1025,13 +1220,13 @@
         .leader-card-numbers {
             display: grid;
             grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 2px;
+            gap: 4px;
         }
 
         .leader-num {
-            height: 1.25rem;
-            border-radius: 4px;
-            background-color: var(--bg-subtle);
+            height: 1.3rem;
+            border-radius: 9999px;
+            background-color: var(--cell-unmarked-bg);
             color: var(--text-secondary);
             font-size: 0.6875rem;
             font-weight: 500;
@@ -1042,8 +1237,8 @@
         }
 
         .leader-num.drawn {
-            background-color: var(--ink-solid);
-            color: var(--ink-on-solid);
+            background-color: var(--cell-marked-bg);
+            color: var(--cell-marked-text);
             font-weight: 600;
         }
 
@@ -1120,12 +1315,12 @@
                 flex: 1;
                 min-height: 0;
                 grid-template-rows: repeat(3, minmax(0, 1fr));
-                gap: 0.25rem;
+                gap: 0.35rem;
             }
             .leader-num {
                 height: 100%;
                 min-height: 0;
-                border-radius: var(--radius-sm);
+                border-radius: 9999px;
                 font-size: clamp(0.75rem, 1vw, 0.875rem);
             }
         }
@@ -1157,9 +1352,9 @@
             height: 100%;
             padding: 0;
             border-radius: 9999px;
-            border: 1px solid var(--border-hairline);
-            background-color: transparent;
-            color: var(--text-muted);
+            border: 1px solid transparent;
+            background-color: var(--cell-unmarked-bg);
+            color: var(--text-secondary);
             font-size: clamp(0.68rem, calc(var(--ball-size) * 0.42), 1.35rem);
             font-weight: 500;
             font-variant-numeric: tabular-nums;
@@ -1169,7 +1364,9 @@
             justify-content: center;
             box-shadow: none;
             user-select: none;
-            transition: transform 140ms ease, opacity 140ms ease, background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            transition: opacity 140ms ease, background-color 140ms ease, color 140ms ease, border-color 140ms ease;
         }
 
         .board-ball.board-readonly {
@@ -1182,13 +1379,17 @@
 
         .board-ball.board-interactive:hover:not(.ball-drawn) {
             border-color: var(--border-strong);
-            background-color: var(--bg-subtle);
+            background-color: var(--bg-hover);
             color: var(--text-primary);
         }
 
+        .board-ball.board-interactive:active {
+            opacity: 0.78;
+        }
+
         .board-ball.ball-drawn {
-            background-color: var(--ink-solid);
-            color: var(--ink-on-solid);
+            background-color: var(--cell-marked-bg);
+            color: var(--cell-marked-text);
             border-color: transparent;
             font-weight: 600;
             box-shadow: none;
@@ -1199,89 +1400,19 @@
             color: var(--on-accent);
             border-color: transparent;
             font-weight: 700;
-            transform: scale(1.06);
-            box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--accent);
-            position: relative;
-            z-index: 2;
-        }
-
-        /* Row 4: Ação Única da Rodada */
-        .presenter-action-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            min-height: 44px;
-            padding: 0.125rem 0;
-        }
-
-        .presenter-action-row .btn-primary {
-            min-width: 11rem;
+            box-shadow: none;
         }
 
         .manual-hint-text {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-        }
-
-        /* Row 5: Alça Hairline Minimalista */
-        .cards-scroll-cue {
-            width: 100%;
-            padding: 0.375rem 0.75rem 0.5rem;
-            border: 0;
-            background: transparent;
-            color: var(--text-muted);
-            cursor: pointer;
-            box-shadow: none;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 0.3rem;
-            transition: color 140ms ease;
-        }
-
-        .scroll-cue-handle {
-            width: 32px;
-            height: 3px;
-            border-radius: 9999px;
-            background-color: var(--border-strong);
-            transition: transform 160ms ease, background-color 160ms ease;
-        }
-
-        .cards-scroll-cue:hover,
-        .cards-scroll-cue:focus-visible {
-            color: var(--text-primary);
-        }
-
-        .cards-scroll-cue:hover .scroll-cue-handle,
-        .cards-scroll-cue:focus-visible .scroll-cue-handle {
-            transform: scaleX(1.5);
-            background-color: var(--text-secondary);
-        }
-
-        .scroll-cue-line {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 0.35rem;
             font-size: 0.8125rem;
-            font-weight: 500;
-            font-variant-numeric: tabular-nums;
+            color: var(--text-secondary);
+            white-space: nowrap;
         }
 
-        .scroll-cue-winners {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.3rem;
-            color: var(--signal-win-text);
-            font-weight: 600;
-        }
-
-        .scroll-cue-near {
-            color: var(--signal-near-text);
-            font-weight: 500;
+        @media (max-width: 520px) {
+            .manual-hint-text {
+                display: none;
+            }
         }
 
         /* =========================================================
@@ -1290,7 +1421,7 @@
         .presenter-cards-section {
             max-width: 78rem;
             margin: 0 auto;
-            padding: 1.5rem clamp(0.75rem, 2.2vw, 1.5rem) max(3rem, env(safe-area-inset-bottom));
+            padding: 1.5rem clamp(0.75rem, 2.2vw, 1.5rem) max(6rem, calc(5.5rem + env(safe-area-inset-bottom)));
             border-top: 1px solid var(--border-hairline);
         }
 
@@ -1557,13 +1688,13 @@
         .bingo-card-numbers {
             display: grid;
             grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 0.3rem;
+            gap: 0.45rem;
         }
 
         .card-num {
             aspect-ratio: 1 / 1;
-            border-radius: var(--radius-sm);
-            background-color: var(--bg-subtle);
+            border-radius: 9999px;
+            background-color: var(--cell-unmarked-bg);
             color: var(--text-secondary);
             font-size: 0.8125rem;
             font-weight: 500;
@@ -1574,8 +1705,8 @@
         }
 
         .card-num.card-number-drawn {
-            background-color: var(--ink-solid);
-            color: var(--ink-on-solid);
+            background-color: var(--cell-marked-bg);
+            color: var(--cell-marked-text);
             font-weight: 600;
         }
 
@@ -1741,8 +1872,8 @@
             aspect-ratio: 1 / 1;
             padding: 0;
             border-radius: 9999px;
-            border: 1px solid var(--border-hairline);
-            background-color: var(--bg-surface);
+            border: 1px solid transparent;
+            background-color: var(--cell-unmarked-bg);
             color: var(--text-secondary);
             font-size: clamp(0.72rem, 1.8vw, 0.875rem);
             font-weight: 500;
@@ -1757,13 +1888,13 @@
 
         .picker-ball:hover:not([aria-pressed="true"]) {
             border-color: var(--border-strong);
-            background-color: var(--bg-subtle);
+            background-color: var(--bg-hover);
             color: var(--text-primary);
         }
 
         .picker-ball[aria-pressed="true"] {
-            background-color: var(--ink-solid);
-            color: var(--ink-on-solid);
+            background-color: var(--cell-marked-bg);
+            color: var(--cell-marked-text);
             border-color: transparent;
             font-weight: 600;
         }
@@ -2005,14 +2136,14 @@
             max-width: 22rem;
             display: grid;
             grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 0.375rem;
+            gap: 0.45rem;
         }
 
         .player-summary-num {
             aspect-ratio: 1 / 1;
-            border-radius: var(--radius-sm);
-            background-color: var(--bg-subtle);
-            border: 1px solid var(--border-hairline);
+            border-radius: 9999px;
+            background-color: var(--cell-unmarked-bg);
+            border: 0;
             color: var(--text-primary);
             font-size: 0.875rem;
             font-weight: 600;
@@ -2056,15 +2187,15 @@
             max-width: 24rem;
             display: grid;
             grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 0.45rem;
+            gap: 0.55rem;
         }
 
         .player-play-cell {
             aspect-ratio: 1 / 1;
             min-height: 52px;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-hairline);
-            background-color: var(--bg-subtle);
+            border-radius: 9999px;
+            border: 0;
+            background-color: var(--cell-unmarked-bg);
             color: var(--text-primary);
             font-size: 1.0625rem;
             font-weight: 600;
@@ -2074,23 +2205,22 @@
             justify-content: center;
             cursor: pointer;
             box-shadow: none;
-            transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+            transition: background-color 120ms ease, color 120ms ease, opacity 120ms ease;
         }
 
         .player-play-cell:hover:not([aria-pressed="true"]) {
-            border-color: var(--border-strong);
             background-color: var(--bg-hover);
         }
 
         .player-play-cell[aria-pressed="true"] {
-            background-color: var(--ink-solid);
-            color: var(--ink-on-solid);
+            background-color: var(--cell-marked-bg);
+            color: var(--cell-marked-text);
             border-color: transparent;
         }
 
         .player-play-surface.winning-card .player-play-cell[aria-pressed="true"] {
             background-color: var(--signal-win-text);
-            color: var(--bg-surface);
+            color: var(--signal-win-bg);
         }
 
         /* =========================================================
@@ -2317,66 +2447,55 @@
     <!-- VIEW 1: TELA INICIAL -->
     <main id="view-home" class="home-view">
         <div class="home-topbar">
-            <button type="button" class="btn-ghost icon-only js-theme-toggle" aria-label="Alternar tema claro ou escuro">
-                <svg class="icon icon-sm theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="4"/>
-                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-                </svg>
-                <svg class="icon icon-sm theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-                </svg>
+            <span class="home-brand">
+                <svg class="icon icon-sm" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M551-409.24q29-29.23 29-71Q580-522 550.76-551q-29.23-29-71-29Q438-580 409-550.76q-29 29.23-29 71Q380-438 409.24-409q29.23 29 71 29Q522-380 551-409.24ZM480.27-80q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z"/></svg>
+                <span>Bingo</span>
+            </span>
+            <button type="button" class="btn-ghost home-theme-btn js-theme-toggle" aria-label="Alternar tema claro ou escuro">
+                <svg class="icon icon-sm theme-icon-sun" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M579-381q41-41 41-99t-41-99q-41-41-99-41t-99 41q-41 41-41 99t41 99q41 41 99 41t99-41Zm-240.5 42.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM200-450H40v-60h160v60Zm720 0H760v-60h160v60ZM450-760v-160h60v160h-60Zm0 720v-160h60v160h-60ZM262-658l-100-97 43-44 96 100-39 41Zm494 496-98-100 41-41 99 98-42 43Zm-99-537 98-99 44 42-99 98-43-41ZM162-205l99-98 42 42-98 99-43-43Zm318-275Z"/></svg>
+                <svg class="icon icon-sm theme-icon-moon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q8 0 17 .5t23 1.5q-36 32-56 79t-20 99q0 90 63 153t153 63q52 0 99-18.5t79-51.5q1 12 1.5 19.5t.5 14.5q0 150-105 255T480-120Zm0-60q109 0 190-67.5T771-406q-25 11-53.67 16.5Q688.67-384 660-384q-114.69 0-195.34-80.66Q384-545.31 384-660q0-24 5-51.5t18-62.5q-98 27-162.5 109.5T180-480q0 125 87.5 212.5T480-180Zm-4-297Z"/></svg>
+                <span>Tema</span>
             </button>
         </div>
 
         <div class="home-center">
             <div class="home-header">
-                <div class="home-eyebrow">
-                    <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="9"/>
-                        <circle cx="12" cy="12" r="3"/>
-                    </svg>
-                    <span>Bingo 90 Bolas</span>
+                <div class="home-welcome-mark" aria-hidden="true">
+                    <svg class="icon icon-lg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M551-409.24q29-29.23 29-71Q580-522 550.76-551q-29.23-29-71-29Q438-580 409-550.76q-29 29.23-29 71Q380-438 409.24-409q29.23 29 71 29Q522-380 551-409.24ZM480.27-80q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z"/></svg>
                 </div>
-                <h1 id="home-heading" tabindex="-1">Você será apresentador ou jogador?</h1>
+                <h1 id="home-heading" tabindex="-1">Bem-vindo ao Bingo</h1>
+                <p class="home-subtitle">Toque na opção desejada para começar</p>
             </div>
 
             <div class="role-grid">
                 <button type="button" class="role-card" id="choose-presenter-btn">
-                    <div class="role-card-head">
-                        <span class="role-card-title-row">
-                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="3" y="4" width="18" height="14" rx="2"/>
-                                <path d="M8 20h8M12 18v2"/>
-                            </svg>
-                            <span>Apresentador</span>
+                    <span class="role-card-icon" aria-hidden="true">
+                        <svg class="icon icon-lg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M408-453.92q-29-30.91-29-75.08v-251q0-41.67 29.44-70.83Q437.88-880 479.94-880t71.56 29.17Q581-821.67 581-780v251q0 44.17-29 75.08Q523-423 480-423t-72-30.92ZM480-651Zm-30 531v-136q-106-11-178-89t-72-184h60q0 91 64.29 153t155.5 62q91.21 0 155.71-62Q700-438 700-529h60q0 106-72 184t-178 89v136h-60Zm59.5-376.5Q521-510 521-529v-251q0-17-11.79-28.5T480-820q-17.42 0-29.21 11.5T439-780v251q0 19 11.5 32.5T480-483q18 0 29.5-13.5Z"/></svg>
+                    </span>
+                    <span class="role-card-title">Apresentador</span>
+                    <span class="role-card-desc">Sorteie e confira os números.</span>
+                    <span class="role-card-footer">
+                        <span class="role-card-cta">
+                            <span>Entrar</span>
+                            <svg class="icon icon-sm role-card-arrow" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M686-450H160v-60h526L438-758l42-42 320 320-320 320-42-42 248-248Z"/></svg>
                         </span>
-                        <svg class="icon icon-sm role-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M5 12h14"/>
-                            <path d="m12 5 7 7-7 7"/>
-                        </svg>
-                    </div>
-                    <span class="role-card-desc">Conduza o sorteio ou marcação manual com quadro 9x10 e leitor de QR Code.</span>
-                    <span class="role-card-status hidden-control" id="home-presenter-status"></span>
+                        <span class="role-card-status hidden-control" id="home-presenter-status"></span>
+                    </span>
                 </button>
 
                 <button type="button" class="role-card" id="choose-player-btn">
-                    <div class="role-card-head">
-                        <span class="role-card-title-row">
-                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="3" y="3" width="7" height="7" rx="1"/>
-                                <rect x="14" y="3" width="7" height="7" rx="1"/>
-                                <rect x="3" y="14" width="7" height="7" rx="1"/>
-                                <path d="M14 14h3v3h-3zM20 14v7M14 20h3"/>
-                            </svg>
-                            <span>Jogador</span>
+                    <span class="role-card-icon" aria-hidden="true">
+                        <svg class="icon icon-lg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M372-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42ZM160-160v-94q0-38 19-65t49-41q67-30 128.5-45T480-420q62 0 123 15.5T731-360q31 14 50 41t19 65v94H160Zm60-60h520v-34q0-16-9.5-30.5T707-306q-64-31-117-42.5T480-360q-57 0-111 11.5T252-306q-14 7-23 21.5t-9 30.5v34Zm324.5-346.5Q570-592 570-631t-25.5-64.5Q519-721 480-721t-64.5 25.5Q390-670 390-631t25.5 64.5Q441-541 480-541t64.5-25.5ZM480-631Zm0 411Z"/></svg>
+                    </span>
+                    <span class="role-card-title">Jogador</span>
+                    <span class="role-card-desc">Monte e marque suas cartelas.</span>
+                    <span class="role-card-footer">
+                        <span class="role-card-cta">
+                            <span>Entrar</span>
+                            <svg class="icon icon-sm role-card-arrow" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M686-450H160v-60h526L438-758l42-42 320 320-320 320-42-42 248-248Z"/></svg>
                         </span>
-                        <svg class="icon icon-sm role-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M5 12h14"/>
-                            <path d="m12 5 7 7-7 7"/>
-                        </svg>
-                    </div>
-                    <span class="role-card-desc">Monte suas cartelas com 15 números, gere o QR Code e acompanhe o jogo.</span>
-                    <span class="role-card-status hidden-control" id="home-player-status"></span>
+                        <span class="role-card-status hidden-control" id="home-player-status"></span>
+                    </span>
                 </button>
             </div>
         </div>
@@ -2386,15 +2505,9 @@
     <div id="view-presenter" hidden>
         <!-- 1a DOBRA (100dvh, ZERO ROLAGEM) -->
         <section id="presenter-stage" class="presenter-stage" aria-labelledby="presenter-heading">
-            <!-- Row 1: Topbar Minimalista -->
+            <!-- Row 1: Topbar Minimalista (informativa) -->
             <header class="presenter-topbar">
                 <div class="topbar-left">
-                    <button type="button" class="btn-ghost" id="presenter-home-btn" aria-label="Voltar à tela inicial">
-                        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="m15 18-6-6 6-6"/>
-                        </svg>
-                        <span class="btn-label">Início</span>
-                    </button>
                     <div class="topbar-title-group">
                         <h1 id="presenter-heading" tabindex="-1">Bingo</h1>
                         <span id="presenter-mode-label" class="topbar-mode-label">· Sorteio</span>
@@ -2402,80 +2515,12 @@
                 </div>
 
                 <div class="topbar-right">
-                    <button type="button" class="btn-ghost" id="open-scanner-header-btn" aria-label="Ler QR Code de jogador">
-                        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="3" y="3" width="7" height="7" rx="1"/>
-                            <rect x="14" y="3" width="7" height="7" rx="1"/>
-                            <rect x="3" y="14" width="7" height="7" rx="1"/>
-                            <path d="M14 14h3v3h-3zM20 14v7M14 20h3"/>
-                        </svg>
-                        <span>Ler QR</span>
-                        <span class="qr-count-badge hidden-control" id="header-players-badge">0</span>
-                    </button>
-
-                    <button type="button" class="btn-ghost" id="presenter-options-btn" popovertarget="presenter-options-popover" aria-haspopup="menu" aria-expanded="false">
-                        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <line x1="4" y1="21" x2="4" y2="14"/>
-                            <line x1="4" y1="10" x2="4" y2="3"/>
-                            <line x1="12" y1="21" x2="12" y2="12"/>
-                            <line x1="12" y1="8" x2="12" y2="3"/>
-                            <line x1="20" y1="21" x2="20" y2="16"/>
-                            <line x1="20" y1="12" x2="20" y2="3"/>
-                            <line x1="2" y1="14" x2="6" y2="14"/>
-                            <line x1="10" y1="8" x2="14" y2="8"/>
-                            <line x1="18" y1="16" x2="22" y2="16"/>
-                        </svg>
-                        <span>Opções</span>
-                    </button>
-
-                    <div id="presenter-options-popover" popover="auto" class="popover-menu" aria-label="Opções do apresentador">
-                        <div class="popover-section-label">Modo de jogo</div>
-                        <div role="radiogroup" aria-label="Modo de jogo">
-                            <button type="button" id="mode-sorteio-btn" class="popover-item" role="radio" aria-checked="true">
-                                <span class="popover-item-left">Sorteio automático</span>
-                                <svg class="icon icon-sm popover-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <polyline points="20 6 9 17 4 12"/>
-                                </svg>
-                            </button>
-                            <button type="button" id="mode-manual-btn" class="popover-item" role="radio" aria-checked="false">
-                                <span class="popover-item-left">Marcação manual</span>
-                                <svg class="icon icon-sm popover-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <polyline points="20 6 9 17 4 12"/>
-                                </svg>
-                            </button>
-                        </div>
-
-                        <hr class="popover-divider">
-
-                        <button type="button" class="popover-item js-theme-toggle">
-                            <span class="popover-item-left">
-                                <svg class="icon icon-sm theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="4"/>
-                                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-                                </svg>
-                                <svg class="icon icon-sm theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-                                </svg>
-                                <span class="js-theme-label">Alternar para tema escuro</span>
-                            </span>
-                        </button>
-
-                        <hr class="popover-divider">
-
-                        <button type="button" id="reset-btn" class="popover-item danger">
-                            <span class="popover-item-left">
-                                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-                                    <path d="M3 3v5h5"/>
-                                </svg>
-                                <span>Reiniciar partida</span>
-                            </span>
-                        </button>
-                    </div>
+                    <span class="manual-hint-text hidden-control" id="board-hint">Toque em uma bola para marcar</span>
+                    <span class="topbar-cards-count" id="scroll-cue-title">47 cartelas</span>
                 </div>
             </header>
 
-            <!-- Row 2: Linha de Resumo Tipográfica -->
+            <!-- Row 2: Linha de Resumo Tipográfica (exclusivamente bolas e progresso) -->
             <div class="game-summary-strip" aria-label="Resumo da partida">
                 <div class="recent-balls" id="recent-balls-container" aria-label="Últimas 5 bolas"></div>
 
@@ -2484,13 +2529,6 @@
                         <span class="counter-text"><span id="counter-val">0</span> / 90</span>
                         <progress id="game-progress" value="0" max="90" aria-label="Progresso do sorteio"></progress>
                     </div>
-
-                    <button type="button" class="summary-cards-trigger js-scroll-to-cards" id="summary-cards-status-btn" aria-label="Ver cartelas e ganhadores">
-                        <span class="status-dot hidden-control" id="summary-win-dot" aria-hidden="true"></span>
-                        <span class="summary-win-text" id="summary-win-text" data-state="idle">0 ganhadores</span>
-                        <span class="summary-near-text hidden-control" id="summary-near-text" data-state="idle"></span>
-                        <span class="summary-filter-tag hidden-control" id="summary-filter-chip"></span>
-                    </button>
                 </div>
             </div>
 
@@ -2504,46 +2542,90 @@
 
                 <aside class="stage-leaders" id="stage-leaders" aria-labelledby="stage-leaders-heading">
                     <div class="stage-leaders-head">
-                        <span class="stage-leaders-title" id="stage-leaders-heading">Mais próximas</span>
-                        <span class="stage-leaders-extra hidden-control" id="stage-leaders-extra"></span>
+                        <div class="stage-leaders-title-group">
+                            <span class="stage-leaders-title" id="stage-leaders-heading">Liderança</span>
+                            <span class="stage-leaders-filter-tag hidden-control" id="stage-leaders-filter-tag"></span>
+                        </div>
+                        <span class="stage-leaders-metrics" id="stage-leaders-metrics">0 ganhadores</span>
                     </div>
                     <div class="stage-leaders-grid" id="stage-leaders-grid"></div>
                 </aside>
             </div>
+        </section>
 
-            <!-- Row 4: Ação Única da Rodada -->
-            <div class="presenter-action-row" role="region" aria-label="Ação da rodada">
-                <button type="button" class="btn-primary" id="draw-btn">
-                    <span id="draw-btn-label">Sortear</span>
+        <!-- BARRA FLUTUANTE DE AÇÕES DO APRESENTADOR (APENAS ÍCONES) -->
+        <nav class="presenter-fab-dock" aria-label="Ações do apresentador">
+            <button type="button" class="fab-btn" id="presenter-home-btn" aria-label="Voltar à tela inicial" title="Início">
+                <svg class="icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M220-180h150v-250h220v250h150v-390L480-765 220-570v390Zm-60 60v-480l320-240 320 240v480H530v-250H430v250H160Zm320-353Z"/></svg>
+            </button>
+
+            <button type="button" class="fab-btn" id="open-scanner-header-btn" aria-label="Ler QR Code de jogador" title="Ler QR Code">
+                <svg class="icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M80-707v-173h173v60H140v113H80Zm0 627v-173h60v113h113v60H80Zm627 0v-60h113v-113h60v173H707Zm113-627v-113H707v-60h173v173h-60ZM708-251h63v63h-63v-63Zm0-126h63v63h-63v-63Zm-63 63h63v63h-63v-63Zm-63 63h63v63h-63v-63Zm-63-63h63v63h-63v-63Zm126-126h63v63h-63v-63Zm-63 63h63v63h-63v-63Zm-63-63h63v63h-63v-63Zm252-332v252H519v-252h252ZM440-440v252H188v-252h252Zm0-332v252H188v-252h252Zm-50 534v-152H238v152h152Zm0-332v-152H238v152h152Zm331 0v-152H569v152h152Z"/></svg>
+                <span class="fab-badge hidden-control" id="header-players-badge">0</span>
+            </button>
+
+            <button type="button" class="fab-btn" id="presenter-toggle-cards-btn" aria-label="Ver cartelas" title="Ver cartelas">
+                <svg id="toggle-cards-icon-down" class="icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M120-510v-330h330v330H120Zm0 390v-330h330v330H120Zm390-390v-330h330v330H510Zm0 390v-330h330v330H510ZM180-570h210v-210H180v210Zm390 0h210v-210H570v210Zm0 390h210v-210H570v210Zm-390 0h210v-210H180v210Zm390-390Zm0 180Zm-180 0Zm0-180Z"/></svg>
+                <svg id="toggle-cards-icon-up" class="icon hidden-control" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M450-160v-526L202-438l-42-42 320-320 320 320-42 42-248-248v526h-60Z"/></svg>
+            </button>
+
+            <button type="button" class="fab-btn" id="presenter-options-btn" popovertarget="presenter-options-popover" aria-haspopup="menu" aria-expanded="false" aria-label="Opções do apresentador" title="Opções">
+                <svg class="icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M427-120v-225h60v83h353v60H487v82h-60Zm-307-82v-60h247v60H120Zm187-166v-82H120v-60h187v-84h60v226h-60Zm120-82v-60h413v60H427Zm166-165v-225h60v82h187v60H653v83h-60Zm-473-83v-60h413v60H120Z"/></svg>
+            </button>
+
+            <div id="presenter-options-popover" popover="auto" class="popover-menu" aria-label="Opções do apresentador">
+                <div class="popover-section-label">Modo de jogo</div>
+                <div role="radiogroup" aria-label="Modo de jogo">
+                    <button type="button" id="mode-sorteio-btn" class="popover-item" role="radio" aria-checked="true">
+                        <span class="popover-item-left">Sorteio automático</span>
+                        <svg class="icon icon-sm popover-check" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M378-246 154-470l43-43 181 181 384-384 43 43-427 427Z"/></svg>
+                    </button>
+                    <button type="button" id="mode-manual-btn" class="popover-item" role="radio" aria-checked="false">
+                        <span class="popover-item-left">Marcação manual</span>
+                        <svg class="icon icon-sm popover-check" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M378-246 154-470l43-43 181 181 384-384 43 43-427 427Z"/></svg>
+                    </button>
+                </div>
+
+                <hr class="popover-divider">
+
+                <button type="button" class="popover-item js-theme-toggle">
+                    <span class="popover-item-left">
+                        <svg class="icon icon-sm theme-icon-sun" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M579-381q41-41 41-99t-41-99q-41-41-99-41t-99 41q-41 41-41 99t41 99q41 41 99 41t99-41Zm-240.5 42.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM200-450H40v-60h160v60Zm720 0H760v-60h160v60ZM450-760v-160h60v160h-60Zm0 720v-160h60v160h-60ZM262-658l-100-97 43-44 96 100-39 41Zm494 496-98-100 41-41 99 98-42 43Zm-99-537 98-99 44 42-99 98-43-41ZM162-205l99-98 42 42-98 99-43-43Zm318-275Z"/></svg>
+                        <svg class="icon icon-sm theme-icon-moon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q8 0 17 .5t23 1.5q-36 32-56 79t-20 99q0 90 63 153t153 63q52 0 99-18.5t79-51.5q1 12 1.5 19.5t.5 14.5q0 150-105 255T480-120Zm0-60q109 0 190-67.5T771-406q-25 11-53.67 16.5Q688.67-384 660-384q-114.69 0-195.34-80.66Q384-545.31 384-660q0-24 5-51.5t18-62.5q-98 27-162.5 109.5T180-480q0 125 87.5 212.5T480-180Zm-4-297Z"/></svg>
+                        <span class="js-theme-label">Alternar para tema escuro</span>
+                    </span>
                 </button>
 
-                <span class="manual-hint-text hidden-control" id="board-hint">Toque em uma bola para marcar</span>
+                <hr class="popover-divider">
 
-                <button type="button" class="btn-secondary hidden-control" id="undo-btn" aria-disabled="true">
-                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M9 14 4 9l5-5"/>
-                        <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>
-                    </svg>
-                    <span>Desfazer</span>
+                <button type="button" id="share-custom-cards-btn" class="popover-item" disabled>
+                    <span class="popover-item-left">
+                        <svg class="icon icon-sm" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33T80-480q0-48 33.25-81T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM724.5-727.54q15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5 22.96 0 38.46-15.54ZM686-194ZM194-480Zm492-286Z"/></svg>
+                        <span>Compartilhar cartelas</span>
+                    </span>
+                    <span class="popover-count-badge" id="share-custom-count">0</span>
+                </button>
+
+                <hr class="popover-divider">
+
+                <button type="button" id="reset-btn" class="popover-item danger">
+                    <span class="popover-item-left">
+                        <svg class="icon icon-sm" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M451-122q-123-10-207-101t-84-216q0-77 35.5-145T295-695l43 43q-56 33-87 90.5T220-439q0 100 66 173t165 84v60Zm60 0v-60q100-12 165-84.5T741-439q0-109-75.5-184.5T481-699h-20l60 60-43 43-133-133 133-133 43 43-60 60h20q134 0 227 93.5T801-439q0 125-83.5 216T511-122Z"/></svg>
+                        <span>Reiniciar partida</span>
+                    </span>
                 </button>
             </div>
 
-            <!-- Row 5: Alça Hairline Minimalista -->
-            <button type="button" class="cards-scroll-cue js-scroll-to-cards" id="cards-scroll-cue" aria-label="Rolar para visualizar as cartelas">
-                <span class="scroll-cue-handle" aria-hidden="true"></span>
-                <span class="scroll-cue-line">
-                    <span id="scroll-cue-title">Cartelas (47)</span>
-                    <span class="scroll-cue-winners hidden-control" id="scroll-cue-winners">
-                        <span class="status-dot" aria-hidden="true"></span>
-                        <span id="scroll-cue-winners-text"></span>
-                    </span>
-                    <span class="scroll-cue-near hidden-control" id="scroll-cue-near"></span>
-                    <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="m6 9 6 6 6-6"/>
-                    </svg>
-                </span>
+            <span class="fab-divider" aria-hidden="true"></span>
+
+            <button type="button" class="fab-btn fab-btn-primary" id="draw-btn" aria-label="Sortear bola" title="Sortear">
+                <svg class="icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M335.5-264.62q14.5-14.62 14.5-35.5 0-20.88-14.62-35.38-14.62-14.5-35.5-14.5-20.88 0-35.38 14.62-14.5 14.62-14.5 35.5 0 20.88 14.62 35.38 14.62 14.5 35.5 14.5 20.88 0 35.38-14.62Zm0-360q14.5-14.62 14.5-35.5 0-20.88-14.62-35.38-14.62-14.5-35.5-14.5-20.88 0-35.38 14.62-14.5 14.62-14.5 35.5 0 20.88 14.62 35.38 14.62 14.5 35.5 14.5 20.88 0 35.38-14.62Zm180 180q14.5-14.62 14.5-35.5 0-20.88-14.62-35.38-14.62-14.5-35.5-14.5-20.88 0-35.38 14.62-14.5 14.62-14.5 35.5 0 20.88 14.62 35.38 14.62 14.5 35.5 14.5 20.88 0 35.38-14.62Zm180 180q14.5-14.62 14.5-35.5 0-20.88-14.62-35.38-14.62-14.5-35.5-14.5-20.88 0-35.38 14.62-14.5 14.62-14.5 35.5 0 20.88 14.62 35.38 14.62 14.5 35.5 14.5 20.88 0 35.38-14.62Zm0-360q14.5-14.62 14.5-35.5 0-20.88-14.62-35.38-14.62-14.5-35.5-14.5-20.88 0-35.38 14.62-14.5 14.62-14.5 35.5 0 20.88 14.62 35.38 14.62 14.5 35.5 14.5 20.88 0 35.38-14.62ZM180-120q-24 0-42-18t-18-42v-600q0-24 18-42t42-18h600q24 0 42 18t18 42v600q0 24-18 42t-42 18H180Zm0-60h600v-600H180v600Zm0-600v600-600Z"/></svg>
             </button>
-        </section>
+
+            <button type="button" class="fab-btn hidden-control" id="undo-btn" aria-disabled="true" aria-label="Desfazer última marcação" title="Desfazer">
+                <svg class="icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M259-200v-60h310q70 0 120.5-46.5T740-422q0-69-50.5-115.5T569-584H274l114 114-42 42-186-186 186-186 42 42-114 114h294q95 0 163.5 64T800-422q0 94-68.5 158T568-200H259Z"/></svg>
+            </button>
+        </nav>
 
         <!-- 2a DOBRA: CARTELAS -->
         <section id="presenter-cards-section" class="presenter-cards-section" aria-labelledby="cards-section-heading">
@@ -2552,35 +2634,16 @@
                     <h2 id="cards-section-heading">Cartelas</h2>
                     <p class="cards-section-summary" id="cards-summary-line">47 no jogo · 0 ganhadores · 0 próximas</p>
                 </div>
-                <div class="cards-section-actions">
-                    <button type="button" class="btn-ghost" id="open-scanner-panel-btn">
-                        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="3" y="3" width="7" height="7" rx="1"/>
-                            <rect x="14" y="3" width="7" height="7" rx="1"/>
-                            <rect x="3" y="14" width="7" height="7" rx="1"/>
-                            <path d="M14 14h3v3h-3zM20 14v7M14 20h3"/>
-                        </svg>
-                        <span>Ler QR</span>
-                    </button>
-                    <button type="button" class="btn-ghost" id="scroll-to-board-btn">
-                        <span>↑ Quadro</span>
-                    </button>
-                </div>
             </div>
 
             <div class="cards-toolbar">
                 <div class="filter-tabs" role="group" aria-label="Filtrar conjunto de cartelas">
                     <button type="button" class="filter-pill" id="filter-all-btn" data-group="all" aria-pressed="true">Todas (47)</button>
                     <button type="button" class="filter-pill" id="filter-custom-btn" data-group="custom" aria-pressed="false">Só Jogadores (0)</button>
-                    <button type="button" class="filter-pill" data-group="AD" aria-pressed="false">A–D (24)</button>
-                    <button type="button" class="filter-pill" data-group="EH" aria-pressed="false">E–H (23)</button>
                 </div>
 
                 <search class="search-wrap">
-                    <svg class="icon icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="11" cy="11" r="8"/>
-                        <path d="m21 21-4.3-4.3"/>
-                    </svg>
+                    <svg class="icon icon-sm search-icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M796-121 533-384q-30 26-70 40.5T378-329q-108 0-183-75t-75-181q0-106 75-181t182-75q106 0 180.5 75T632-585q0 43-14 83t-42 75l264 262-44 44ZM377-389q81 0 138-57.5T572-585q0-81-57-138.5T377-781q-82 0-139.5 57.5T180-585q0 81 57.5 138.5T377-389Z"/></svg>
                     <label for="card-search" class="visually-hidden">Buscar cartela por nome, código ou número</label>
                     <input id="card-search" name="card_search" class="card-search-input" type="search" placeholder="Buscar código, nome ou nº..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
                 </search>
@@ -2597,9 +2660,7 @@
         <header class="player-topbar">
             <div class="topbar-left">
                 <button type="button" class="btn-ghost" id="player-home-btn" aria-label="Voltar à tela inicial">
-                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="m15 18-6-6 6-6"/>
-                    </svg>
+                    <svg class="icon icon-sm" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m274-450 248 248-42 42-320-320 320-320 42 42-248 248h526v60H274Z"/></svg>
                     <span>Início</span>
                 </button>
                 <h1 id="player-heading" tabindex="-1">Nova Cartela</h1>
@@ -2608,13 +2669,8 @@
             <div class="player-topbar-right">
                 <button type="button" class="btn-ghost hidden-control" id="player-switch-tab-btn"></button>
                 <button type="button" class="btn-ghost icon-only js-theme-toggle" aria-label="Alternar tema claro ou escuro">
-                    <svg class="icon icon-sm theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="4"/>
-                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-                    </svg>
-                    <svg class="icon icon-sm theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-                    </svg>
+                    <svg class="icon icon-sm theme-icon-sun" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M579-381q41-41 41-99t-41-99q-41-41-99-41t-99 41q-41 41-41 99t41 99q41 41 99 41t99-41Zm-240.5 42.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM200-450H40v-60h160v60Zm720 0H760v-60h160v60ZM450-760v-160h60v160h-60Zm0 720v-160h60v160h-60ZM262-658l-100-97 43-44 96 100-39 41Zm494 496-98-100 41-41 99 98-42 43Zm-99-537 98-99 44 42-99 98-43-41ZM162-205l99-98 42 42-98 99-43-43Zm318-275Z"/></svg>
+                    <svg class="icon icon-sm theme-icon-moon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q8 0 17 .5t23 1.5q-36 32-56 79t-20 99q0 90 63 153t153 63q52 0 99-18.5t79-51.5q1 12 1.5 19.5t.5 14.5q0 150-105 255T480-120Zm0-60q109 0 190-67.5T771-406q-25 11-53.67 16.5Q688.67-384 660-384q-114.69 0-195.34-80.66Q384-545.31 384-660q0-24 5-51.5t18-62.5q-98 27-162.5 109.5T180-480q0 125 87.5 212.5T480-180Zm-4-297Z"/></svg>
                 </button>
             </div>
         </header>
@@ -2673,11 +2729,7 @@
                                 </div>
 
                                 <button type="button" class="btn-ghost icon-only" id="player-card-menu-btn" popovertarget="player-card-menu-popover" aria-haspopup="menu" aria-expanded="false" aria-label="Ações da cartela">
-                                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <circle cx="12" cy="12" r="1"/>
-                                        <circle cx="19" cy="12" r="1"/>
-                                        <circle cx="5" cy="12" r="1"/>
-                                    </svg>
+                                    <svg class="icon icon-sm" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M207.86-432Q188-432 174-446.14t-14-34Q160-500 174.14-514t34-14Q228-528 242-513.86t14 34Q256-460 241.86-446t-34 14Zm272 0Q460-432 446-446.14t-14-34Q432-500 446.14-514t34-14Q500-528 514-513.86t14 34Q528-460 513.86-446t-34 14Zm272 0Q732-432 718-446.14t-14-34Q704-500 718.14-514t34-14Q772-528 786-513.86t14 34Q800-460 785.86-446t-34 14Z"/></svg>
                                 </button>
 
                                 <div id="player-card-menu-popover" popover="auto" class="popover-menu" aria-label="Ações da cartela">
@@ -2704,14 +2756,7 @@
                             <div class="player-play-counter"><span id="player-marked-count">0</span> / 15 marcados</div>
                             <div class="player-play-grid" id="player-play-grid" role="group" aria-label="Números da cartela"></div>
                             <div id="player-bingo-banner" class="winning-banner hidden-control">
-                                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
-                                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
-                                    <path d="M4 22h16"/>
-                                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
-                                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
-                                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
-                                </svg>
+                                <svg class="icon icon-sm" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M298-120v-60h152v-148q-54-11-96-46.5T296-463q-74-8-125-60t-51-125v-44q0-25 17.5-42.5T180-752h104v-88h392v88h104q25 0 42.5 17.5T840-692v44q0 73-51 125t-125 60q-16 53-58 88.5T510-328v148h152v60H298Zm-14-406v-166H180v44q0 45 29.5 78.5T284-526Zm292.5 101q39.5-40 39.5-97v-258H344v258q0 57 39.5 97t96.5 40q57 0 96.5-40ZM676-526q45-10 74.5-43.5T780-648v-44H676v166Zm-196-57Z"/></svg>
                                 <span>BINGO</span>
                             </div>
                         </div>
@@ -2776,6 +2821,24 @@
 
         <form method="dialog" class="dialog-actions">
             <button type="submit" value="done" class="dialog-btn-confirm" autofocus>Concluir</button>
+        </form>
+    </dialog>
+
+    <!-- MODAL: COMPARTILHAR CARTELAS PERSONALIZADAS -->
+    <dialog id="share-cards-dialog" closedby="any" aria-labelledby="share-cards-dialog-title">
+        <h1 id="share-cards-dialog-title">Compartilhar cartelas personalizadas</h1>
+        <p id="share-cards-desc">Outro apresentador pode ler este QR Code pelo botão Ler QR para importar todas as cartelas personalizadas.</p>
+        <div class="share-qr-wrap">
+            <div class="qr-box" id="share-qr-box" role="img" aria-label="QR Code com as cartelas personalizadas"></div>
+            <p class="share-qr-meta" id="share-qr-meta"></p>
+            <div class="share-qr-pager hidden-control" id="share-qr-pager">
+                <button type="button" class="btn-secondary btn-compact" id="share-qr-prev-btn">Anterior</button>
+                <span class="share-qr-page-label" id="share-qr-page-label">QR 1 de 1</span>
+                <button type="button" class="btn-secondary btn-compact" id="share-qr-next-btn">Próximo</button>
+            </div>
+        </div>
+        <form method="dialog" class="dialog-actions">
+            <button type="submit" value="close" class="dialog-btn-confirm" autofocus>Fechar</button>
         </form>
     </dialog>
 
@@ -2891,11 +2954,119 @@
             return `${cleanName}|${sorted.join(',')}`;
         }
 
+        function encodeNumbersBitset(numbers) {
+            const valid = validateCardNumbers(numbers);
+            if (!valid) return null;
+            const bytes = new Uint8Array(12);
+            for (let i = 0; i < valid.length; i++) {
+                const idx = valid[i] - 1;
+                bytes[idx >> 3] |= (1 << (idx & 7));
+            }
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) {
+                bin += String.fromCharCode(bytes[i]);
+            }
+            return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function decodeNumbersBitset(b64) {
+            if (typeof b64 !== 'string' || !/^[A-Za-z0-9_-]{16}$/.test(b64)) return null;
+            const std = b64.replace(/-/g, '+').replace(/_/g, '/');
+            let bin;
+            try {
+                bin = atob(std);
+            } catch (err) {
+                return null;
+            }
+            if (bin.length !== 12) return null;
+            const bytes = new Uint8Array(12);
+            for (let i = 0; i < 12; i++) {
+                bytes[i] = bin.charCodeAt(i);
+            }
+            if ((bytes[11] & 0xfc) !== 0) return null;
+            const numbers = [];
+            for (let idx = 0; idx < TOTAL_BALLS; idx++) {
+                if (bytes[idx >> 3] & (1 << (idx & 7))) {
+                    numbers.push(idx + 1);
+                }
+            }
+            return validateCardNumbers(numbers);
+        }
+
+        function getUtf8ByteLength(str) {
+            if (typeof TextEncoder !== 'undefined') {
+                return new TextEncoder().encode(str).length;
+            }
+            return unescape(encodeURIComponent(str)).length;
+        }
+
         function buildQrPayload(name, numbers) {
             const cleanName = sanitizePlayerName(name);
             const validNumbers = validateCardNumbers(numbers);
             if (!cleanName || !validNumbers) return null;
             return JSON.stringify({ v: 1, n: cleanName, b: validNumbers });
+        }
+
+        function buildBatchQrPayloads(cards, maxBytes = 1100) {
+            if (!Array.isArray(cards) || cards.length === 0) {
+                return { payloads: [], chunks: [] };
+            }
+
+            const entries = [];
+            const validCards = [];
+            for (let i = 0; i < cards.length; i++) {
+                const item = cards[i];
+                if (!item || typeof item !== 'object') continue;
+                const cleanName = sanitizePlayerName(item.name);
+                const validNumbers = validateCardNumbers(item.numbers);
+                const bitset = validNumbers ? encodeNumbersBitset(validNumbers) : null;
+                if (!cleanName || !bitset) continue;
+                entries.push([cleanName, bitset]);
+                validCards.push({ name: cleanName, numbers: validNumbers });
+            }
+
+            if (entries.length === 0) {
+                return { payloads: [], chunks: [] };
+            }
+
+            const singlePayload = JSON.stringify({ v: 2, c: entries });
+            if (getUtf8ByteLength(singlePayload) <= maxBytes) {
+                return { payloads: [singlePayload], chunks: [validCards] };
+            }
+
+            const entryChunks = [];
+            const cardChunks = [];
+            let currentEntries = [];
+            let currentCards = [];
+
+            for (let i = 0; i < entries.length; i++) {
+                const candidateEntries = [...currentEntries, entries[i]];
+                const candidatePayload = JSON.stringify({ v: 2, p: 99, t: 99, c: candidateEntries });
+                if (currentEntries.length > 0 && getUtf8ByteLength(candidatePayload) > maxBytes) {
+                    entryChunks.push(currentEntries);
+                    cardChunks.push(currentCards);
+                    currentEntries = [entries[i]];
+                    currentCards = [validCards[i]];
+                } else {
+                    currentEntries = candidateEntries;
+                    currentCards.push(validCards[i]);
+                }
+            }
+
+            if (currentEntries.length > 0) {
+                entryChunks.push(currentEntries);
+                cardChunks.push(currentCards);
+            }
+
+            const totalParts = entryChunks.length;
+            const payloads = entryChunks.map((chunkEntries, idx) => JSON.stringify({
+                v: 2,
+                p: idx + 1,
+                t: totalParts,
+                c: chunkEntries
+            }));
+
+            return { payloads, chunks: cardChunks };
         }
 
         function parseQrPayload(rawText) {
@@ -2906,11 +3077,32 @@
             } catch (err) {
                 return null;
             }
-            if (!parsed || typeof parsed !== 'object' || parsed.v !== 1) return null;
-            const cleanName = sanitizePlayerName(parsed.n);
-            const validNumbers = validateCardNumbers(parsed.b);
-            if (!cleanName || !validNumbers) return null;
-            return { name: cleanName, numbers: validNumbers };
+            if (!parsed || typeof parsed !== 'object') return null;
+
+            if (parsed.v === 1) {
+                const cleanName = sanitizePlayerName(parsed.n);
+                const validNumbers = validateCardNumbers(parsed.b);
+                if (!cleanName || !validNumbers) return null;
+                return { type: 'single', cards: [{ name: cleanName, numbers: validNumbers }] };
+            }
+
+            if (parsed.v === 2) {
+                if (!Array.isArray(parsed.c) || parsed.c.length === 0) return null;
+                const cards = [];
+                for (let i = 0; i < parsed.c.length; i++) {
+                    const entry = parsed.c[i];
+                    if (!Array.isArray(entry) || entry.length !== 2) return null;
+                    const cleanName = sanitizePlayerName(entry[0]);
+                    const validNumbers = decodeNumbersBitset(entry[1]);
+                    if (!cleanName || !validNumbers) return null;
+                    cards.push({ name: cleanName, numbers: validNumbers });
+                }
+                const totalParts = Number.isInteger(parsed.t) && parsed.t >= 1 ? parsed.t : 1;
+                const part = Number.isInteger(parsed.p) && parsed.p >= 1 && parsed.p <= totalParts ? parsed.p : 1;
+                return { type: 'batch', part, totalParts, cards };
+            }
+
+            return null;
         }
 
         // Theme Manager (2-state toggle)
@@ -2999,38 +3191,33 @@
         const presenterModeLabel = document.getElementById('presenter-mode-label');
         const presenterOptionsBtn = document.getElementById('presenter-options-btn');
         const presenterOptionsPopover = document.getElementById('presenter-options-popover');
-        const scrollToBoardBtn = document.getElementById('scroll-to-board-btn');
+        const presenterToggleCardsBtn = document.getElementById('presenter-toggle-cards-btn');
+        const toggleCardsIconDown = document.getElementById('toggle-cards-icon-down');
+        const toggleCardsIconUp = document.getElementById('toggle-cards-icon-up');
         const boardEl = document.getElementById('bingo-board');
         const boardHintEl = document.getElementById('board-hint');
         const recentBallsContainer = document.getElementById('recent-balls-container');
-        const stageLeadersHeading = document.getElementById('stage-leaders-heading');
-        const stageLeadersExtra = document.getElementById('stage-leaders-extra');
+        const stageLeadersFilterTag = document.getElementById('stage-leaders-filter-tag');
+        const stageLeadersMetrics = document.getElementById('stage-leaders-metrics');
         const stageLeadersGrid = document.getElementById('stage-leaders-grid');
         const cardsContainer = document.getElementById('cards-container');
         const cardsSummaryLine = document.getElementById('cards-summary-line');
-        const summaryWinDot = document.getElementById('summary-win-dot');
-        const summaryWinText = document.getElementById('summary-win-text');
-        const summaryNearText = document.getElementById('summary-near-text');
-        const summaryFilterChip = document.getElementById('summary-filter-chip');
         const headerPlayersBadge = document.getElementById('header-players-badge');
         const scrollCueTitleEl = document.getElementById('scroll-cue-title');
-        const scrollCueWinnersEl = document.getElementById('scroll-cue-winners');
-        const scrollCueWinnersTextEl = document.getElementById('scroll-cue-winners-text');
-        const scrollCueNearEl = document.getElementById('scroll-cue-near');
         const counterValEl = document.getElementById('counter-val');
         const progressEl = document.getElementById('game-progress');
         const drawBtn = document.getElementById('draw-btn');
-        const drawBtnLabel = document.getElementById('draw-btn-label');
         const undoBtn = document.getElementById('undo-btn');
         const resetBtn = document.getElementById('reset-btn');
         const modeSorteioBtn = document.getElementById('mode-sorteio-btn');
         const modeManualBtn = document.getElementById('mode-manual-btn');
+        const shareCustomCardsBtn = document.getElementById('share-custom-cards-btn');
+        const shareCustomCountEl = document.getElementById('share-custom-count');
         const cardSearchInput = document.getElementById('card-search');
         const filterAllBtn = document.getElementById('filter-all-btn');
         const filterCustomBtn = document.getElementById('filter-custom-btn');
         const filterButtons = Array.from(document.querySelectorAll('.filter-pill'));
         const openScannerHeaderBtn = document.getElementById('open-scanner-header-btn');
-        const openScannerPanelBtn = document.getElementById('open-scanner-panel-btn');
         const srAnnouncer = document.getElementById('sr-announcer');
 
         // DOM References: Dialogs
@@ -3049,6 +3236,13 @@
         const scannerSessionList = document.getElementById('scanner-session-list');
         const removeCardDialog = document.getElementById('remove-card-dialog');
         const removeCardDialogDesc = document.getElementById('remove-card-dialog-desc');
+        const shareCardsDialog = document.getElementById('share-cards-dialog');
+        const shareQrBox = document.getElementById('share-qr-box');
+        const shareQrMeta = document.getElementById('share-qr-meta');
+        const shareQrPager = document.getElementById('share-qr-pager');
+        const shareQrPrevBtn = document.getElementById('share-qr-prev-btn');
+        const shareQrPageLabel = document.getElementById('share-qr-page-label');
+        const shareQrNextBtn = document.getElementById('share-qr-next-btn');
         const deletePlayerCardDialog = document.getElementById('delete-player-card-dialog');
         const deletePlayerCardDesc = document.getElementById('delete-player-card-desc');
 
@@ -3243,7 +3437,7 @@
                     currentMode = parsed.mode;
                 }
 
-                if (['all', 'custom', 'AD', 'EH'].includes(parsed.groupFilter)) {
+                if (['all', 'custom'].includes(parsed.groupFilter)) {
                     groupFilter = parsed.groupFilter;
                 }
 
@@ -3415,7 +3609,7 @@
 
             if (playerState.cards.length > 0) {
                 homePlayerStatus.textContent = playerState.cards.length === 1
-                    ? `1 cartela salva · ${playerState.cards[0].name}`
+                    ? '1 cartela salva'
                     : `${playerState.cards.length} cartelas salvas`;
                 homePlayerStatus.classList.remove('hidden-control');
             } else {
@@ -3436,10 +3630,11 @@
             if (viewName === 'home') {
                 updateHomeBadges();
                 document.title = 'Bingo — Início';
-                homeHeading.focus();
+                homeHeading.focus({ preventScroll: true });
             } else if (viewName === 'presenter') {
                 updateUI();
-                presenterHeading.focus();
+                updateToggleCardsButton();
+                presenterHeading.focus({ preventScroll: true });
             } else if (viewName === 'player') {
                 if (playerState.cards.length > 0 && playerState.draftNumbers.length === 0) {
                     playerState.activeTab = 'cards';
@@ -3448,7 +3643,7 @@
                 }
                 renderPlayerView();
                 document.title = 'Bingo — Jogador';
-                playerHeading.focus();
+                playerHeading.focus({ preventScroll: true });
             }
         }
 
@@ -3492,8 +3687,6 @@
 
         function matchesGroup(card) {
             if (groupFilter === 'custom') return Boolean(card.isCustom);
-            if (groupFilter === 'AD') return !card.isCustom && /^[A-D]/i.test(card.id);
-            if (groupFilter === 'EH') return !card.isCustom && /^[E-H]/i.test(card.id);
             return true;
         }
 
@@ -3566,36 +3759,48 @@
         }
 
         function createTrophySvg(className) {
-            return `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`;
+            return `<svg class="${className}" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M298-120v-60h152v-148q-54-11-96-46.5T296-463q-74-8-125-60t-51-125v-44q0-25 17.5-42.5T180-752h104v-88h392v88h104q25 0 42.5 17.5T840-692v44q0 73-51 125t-125 60q-16 53-58 88.5T510-328v148h152v60H298Zm-14-406v-166H180v44q0 45 29.5 78.5T284-526Zm292.5 101q39.5-40 39.5-97v-258H344v258q0 57 39.5 97t96.5 40q57 0 96.5-40ZM676-526q45-10 74.5-43.5T780-648v-44H676v166Zm-196-57Z"/></svg>`;
         }
 
         function getFilterDisplayName() {
             if (groupFilter === 'custom') return 'Só Jogadores';
-            if (groupFilter === 'AD') return 'A–D';
-            if (groupFilter === 'EH') return 'E–H';
             return 'Todas';
         }
 
-        function renderStageLeaders(rankedGroupCards, winnersCount, latestBall) {
-            if (winnersCount > 0) {
-                stageLeadersHeading.textContent = winnersCount === 1 ? 'Ganhador' : 'Ganhadores';
-            } else if (drawnBalls.length > 0) {
-                stageLeadersHeading.textContent = 'Mais próximas';
+        function renderStageLeaders(rankedGroupCards, winnersCount, nearWinsCount, latestBall) {
+            if (groupFilter !== 'all') {
+                stageLeadersFilterTag.textContent = getFilterDisplayName();
+                stageLeadersFilterTag.classList.remove('hidden-control');
             } else {
-                stageLeadersHeading.textContent = 'Cartelas em destaque';
+                stageLeadersFilterTag.classList.add('hidden-control');
             }
 
-            if (winnersCount > 2) {
-                const extraWinners = winnersCount - 2;
-                stageLeadersExtra.textContent = `+${extraWinners} ${extraWinners === 1 ? 'ganhador' : 'ganhadores'} abaixo`;
-                stageLeadersExtra.className = 'stage-leaders-extra has-winners';
-                stageLeadersExtra.classList.remove('hidden-control');
-            } else if (rankedGroupCards.length > 2) {
-                stageLeadersExtra.textContent = `Top 2 de ${rankedGroupCards.length}`;
-                stageLeadersExtra.className = 'stage-leaders-extra';
-                stageLeadersExtra.classList.remove('hidden-control');
+            const winLabel = winnersCount === 1 ? 'ganhador' : 'ganhadores';
+            const nearLabel = nearWinsCount === 1 ? 'próxima' : 'próximas';
+
+            stageLeadersMetrics.innerHTML = '';
+            if (winnersCount === 0 && nearWinsCount === 0) {
+                stageLeadersMetrics.textContent = '0 ganhadores';
             } else {
-                stageLeadersExtra.classList.add('hidden-control');
+                if (winnersCount > 0) {
+                    const winSpan = document.createElement('span');
+                    winSpan.className = 'metric-winners';
+                    const dot = document.createElement('span');
+                    dot.className = 'status-dot';
+                    dot.setAttribute('aria-hidden', 'true');
+                    winSpan.appendChild(dot);
+                    winSpan.appendChild(document.createTextNode(`${winnersCount} ${winLabel}`));
+                    stageLeadersMetrics.appendChild(winSpan);
+                }
+                if (nearWinsCount > 0) {
+                    if (winnersCount > 0) {
+                        stageLeadersMetrics.appendChild(document.createTextNode(' · '));
+                    }
+                    const nearSpan = document.createElement('span');
+                    nearSpan.className = 'metric-near';
+                    nearSpan.textContent = `${nearWinsCount} ${nearLabel}`;
+                    stageLeadersMetrics.appendChild(nearSpan);
+                }
             }
 
             stageLeadersGrid.innerHTML = '';
@@ -3683,7 +3888,7 @@
                 return a.card.id.localeCompare(b.card.id);
             });
 
-            renderStageLeaders(rankedGroupCards, winnersCount, latestBall);
+            renderStageLeaders(rankedGroupCards, winnersCount, nearWinsCount, latestBall);
 
             const filteredCards = rankedGroupCards.filter(({ card }) => matchesSearch(card));
 
@@ -3721,7 +3926,7 @@
                         : `<h3 class="bingo-card-title">${safeId}</h3>`;
 
                     const removeBtnHtml = card.isCustom
-                        ? `<button type="button" class="card-remove-btn" data-remove-id="${safeId}" aria-label="Remover cartela de ${safeName}" title="Remover cartela"><svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>`
+                        ? `<button type="button" class="card-remove-btn" data-remove-id="${safeId}" aria-label="Remover cartela de ${safeName}" title="Remover cartela"><svg class="icon icon-xs" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M261-120q-24.75 0-42.37-17.63Q201-155.25 201-180v-570h-41v-60h188v-30h264v30h188v60h-41v570q0 24-18 42t-42 18H261Zm438-630H261v570h438v-570ZM367-266h60v-399h-60v399Zm166 0h60v-399h-60v399ZM261-750v570-570Z"/></svg></button>`
                         : '';
 
                     const missingText = isWinner ? 'Completa' : `Restam ${missing}`;
@@ -3743,17 +3948,16 @@
                 cardsContainer.appendChild(fragment);
             }
 
-            // Resumo 2a dobra
+            // Resumo 2a dobra (sem repetir o total das abas quando não há busca)
             const winLabel = winnersCount === 1 ? 'ganhador' : 'ganhadores';
             const nearLabel = nearWinsCount === 1 ? 'próxima' : 'próximas';
-            const countPrefix = filteredCards.length !== groupCards.length
-                ? `${filteredCards.length} de ${groupCards.length} no jogo`
-                : `${groupCards.length} no jogo`;
 
             cardsSummaryLine.innerHTML = '';
-            const baseSpan = document.createElement('span');
-            baseSpan.textContent = `${countPrefix} · `;
-            cardsSummaryLine.appendChild(baseSpan);
+            if (filteredCards.length !== groupCards.length) {
+                const filterSpan = document.createElement('span');
+                filterSpan.textContent = `Mostrando ${filteredCards.length} de ${groupCards.length} · `;
+                cardsSummaryLine.appendChild(filterSpan);
+            }
 
             const winSpan = document.createElement('span');
             winSpan.className = winnersCount > 0 ? 'has-winners' : '';
@@ -3780,44 +3984,17 @@
                 headerPlayersBadge.classList.add('hidden-control');
             }
 
-            // Resumo 1a dobra (Row 2)
-            summaryWinDot.classList.toggle('hidden-control', winnersCount === 0);
-            summaryWinText.textContent = `${winnersCount} ${winLabel}`;
-            summaryWinText.dataset.state = winnersCount > 0 ? 'active' : 'idle';
-
-            if (nearWinsCount > 0) {
-                summaryNearText.textContent = `· ${nearWinsCount} ${nearLabel}`;
-                summaryNearText.dataset.state = 'active';
-                summaryNearText.classList.remove('hidden-control');
+            // Total discreto no topo (fonte única do total de cartelas)
+            const totalInGroup = groupCards.length;
+            if (groupFilter === 'all') {
+                scrollCueTitleEl.textContent = totalInGroup === 1
+                    ? '1 cartela'
+                    : `${totalInGroup} cartelas`;
             } else {
-                summaryNearText.dataset.state = 'idle';
-                summaryNearText.classList.add('hidden-control');
-            }
-
-            if (groupFilter !== 'all') {
-                summaryFilterChip.textContent = getFilterDisplayName();
-                summaryFilterChip.classList.remove('hidden-control');
-            } else {
-                summaryFilterChip.classList.add('hidden-control');
-            }
-
-            // Alça inferior (Row 5)
-            scrollCueTitleEl.textContent = groupFilter === 'all'
-                ? `Cartelas (${groupCards.length})`
-                : `${getFilterDisplayName()} (${groupCards.length})`;
-
-            if (winnersCount > 0) {
-                scrollCueWinnersTextEl.textContent = `${winnersCount} ${winLabel}`;
-                scrollCueWinnersEl.classList.remove('hidden-control');
-            } else {
-                scrollCueWinnersEl.classList.add('hidden-control');
-            }
-
-            if (nearWinsCount > 0) {
-                scrollCueNearEl.textContent = `· ${nearWinsCount} ${nearLabel}`;
-                scrollCueNearEl.classList.remove('hidden-control');
-            } else {
-                scrollCueNearEl.classList.add('hidden-control');
+                const filterName = getFilterDisplayName();
+                scrollCueTitleEl.textContent = totalInGroup === 1
+                    ? `1 cartela (${filterName})`
+                    : `${totalInGroup} cartelas (${filterName})`;
             }
 
             return { winnersCount, newWinners };
@@ -3837,8 +4014,13 @@
             boardHintEl.classList.toggle('hidden-control', isSorteio);
             undoBtn.classList.toggle('hidden-control', isSorteio);
 
-            drawBtnLabel.textContent = count >= TOTAL_BALLS ? 'Concluído' : 'Sortear';
+            const drawText = count >= TOTAL_BALLS ? 'Concluído' : 'Sortear bola';
+            drawBtn.setAttribute('aria-label', drawText);
+            drawBtn.setAttribute('title', count >= TOTAL_BALLS ? 'Concluído' : 'Sortear');
             undoBtn.setAttribute('aria-disabled', drawnBalls.length === 0 ? 'true' : 'false');
+
+            shareCustomCountEl.textContent = String(customCards.length);
+            shareCustomCardsBtn.disabled = customCards.length === 0;
 
             if (activeView === 'presenter') {
                 document.title = isSorteio
@@ -3877,7 +4059,7 @@
         }
 
         function setGroupFilter(group) {
-            if (!['all', 'custom', 'AD', 'EH'].includes(group)) return;
+            if (!['all', 'custom'].includes(group)) return;
             groupFilter = group;
             savePresenterState();
             updateUI();
@@ -3975,6 +4157,38 @@
             return { status: 'added', card: newCard };
         }
 
+        function addScannedBatch(cards) {
+            const existingFps = new Set(customCards.map(c => c.fingerprint));
+            const added = [];
+            let duplicatesCount = 0;
+
+            for (let i = 0; i < cards.length; i++) {
+                const item = cards[i];
+                const fp = getCardFingerprint(item.name, item.numbers);
+                if (existingFps.has(fp)) {
+                    duplicatesCount++;
+                    continue;
+                }
+                existingFps.add(fp);
+                const newCard = {
+                    id: `J${nextCustomSeq++}`,
+                    name: item.name,
+                    numbers: item.numbers,
+                    fingerprint: fp,
+                    isCustom: true
+                };
+                added.push(newCard);
+            }
+
+            if (added.length > 0) {
+                customCards = [...added.reverse(), ...customCards];
+                savePresenterState();
+                updateUI(`${added.length} ${added.length === 1 ? 'cartela importada' : 'cartelas importadas'}.`);
+            }
+
+            return { added, duplicatesCount };
+        }
+
         function playBeep() {
             try {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -4031,12 +4245,31 @@
             const parsed = parseQrPayload(rawText);
             if (!parsed) {
                 scannerCooldownUntil = now + 1200;
-                setScannerFeedback('QR Code inválido para este Bingo. Peça ao jogador para gerar novamente.', 'error');
+                setScannerFeedback('QR Code inválido para este Bingo. Peça para gerar novamente.', 'error');
                 return;
             }
 
             scannerCooldownUntil = now + 1500;
-            const result = addScannedCard(parsed);
+            if (parsed.type === 'batch') {
+                const { added, duplicatesCount } = addScannedBatch(parsed.cards);
+                const partTag = parsed.totalParts > 1 ? ` (Parte ${parsed.part}/${parsed.totalParts})` : '';
+                if (added.length === 0) {
+                    setScannerFeedback(`Todas as ${duplicatesCount} cartelas deste QR já estavam adicionadas${partTag}.`, 'warning');
+                    updateScannerSessionUI();
+                } else {
+                    playBeep();
+                    added.forEach(c => scannerSessionNames.push(c.name));
+                    const dupNote = duplicatesCount > 0 ? ` (${duplicatesCount} já existiam)` : '';
+                    const msg = added.length === 1
+                        ? `1 cartela importada${partTag}: ${added[0].name}${dupNote}.`
+                        : `${added.length} cartelas importadas${partTag}${dupNote}!`;
+                    setScannerFeedback(msg, 'success');
+                    updateScannerSessionUI();
+                }
+                return;
+            }
+
+            const result = addScannedCard(parsed.cards[0]);
             if (result.status === 'duplicate') {
                 setScannerFeedback(`Cartela de ${result.card.name} já foi adicionada.`, 'warning');
                 updateScannerSessionUI();
@@ -4234,15 +4467,18 @@
             renderPlayerBuilder();
         }
 
-        function renderQrSvgIntoBox(payload) {
-            playerQrBox.innerHTML = '';
+        let shareState = null;
+        let sharePageIndex = 0;
+
+        function renderQrSvgIntoElement(targetEl, payload, ecLevel = 'M') {
+            targetEl.innerHTML = '';
             if (typeof window.qrcode !== 'function') {
                 const msg = document.createElement('p');
                 msg.style.margin = '0';
                 msg.style.fontSize = '0.875rem';
                 msg.style.color = '#991b1b';
                 msg.textContent = 'Biblioteca de QR Code indisponível sem conexão. Recarregue a página online.';
-                playerQrBox.appendChild(msg);
+                targetEl.appendChild(msg);
                 return;
             }
 
@@ -4250,16 +4486,58 @@
                 if (window.qrcode.stringToBytesFuncs && window.qrcode.stringToBytesFuncs['UTF-8']) {
                     window.qrcode.stringToBytes = window.qrcode.stringToBytesFuncs['UTF-8'];
                 }
-                const qr = window.qrcode(0, 'M');
+                const qr = window.qrcode(0, ecLevel);
                 qr.addData(payload, 'Byte');
                 qr.make();
-                playerQrBox.innerHTML = qr.createSvgTag({ scalable: true, margin: 4 });
+                targetEl.innerHTML = qr.createSvgTag({ scalable: true, margin: 4 });
             } catch (err) {
                 const msg = document.createElement('p');
                 msg.style.margin = '0';
+                msg.style.fontSize = '0.875rem';
+                msg.style.color = '#991b1b';
                 msg.textContent = 'Não foi possível gerar o QR Code.';
-                playerQrBox.appendChild(msg);
+                targetEl.appendChild(msg);
             }
+        }
+
+        function renderQrSvgIntoBox(payload) {
+            renderQrSvgIntoElement(playerQrBox, payload, 'M');
+        }
+
+        function renderShareCardsPage() {
+            if (!shareState || shareState.payloads.length === 0) return;
+            const totalPages = shareState.payloads.length;
+            const idx = Math.max(0, Math.min(sharePageIndex, totalPages - 1));
+            sharePageIndex = idx;
+
+            const payload = shareState.payloads[idx];
+            const chunk = shareState.chunks[idx];
+            const totalCards = customCards.length;
+
+            renderQrSvgIntoElement(shareQrBox, payload, 'L');
+
+            if (totalPages === 1) {
+                shareQrMeta.textContent = totalCards === 1
+                    ? '1 cartela personalizada neste QR Code.'
+                    : `Todas as ${totalCards} cartelas em um único QR Code.`;
+                shareQrPager.classList.add('hidden-control');
+            } else {
+                shareQrMeta.textContent = `Parte ${idx + 1} de ${totalPages} · ${chunk.length} de ${totalCards} cartelas neste QR.`;
+                shareQrPageLabel.textContent = `QR ${idx + 1} de ${totalPages}`;
+                shareQrPrevBtn.disabled = idx === 0;
+                shareQrNextBtn.disabled = idx === totalPages - 1;
+                shareQrPager.classList.remove('hidden-control');
+            }
+        }
+
+        function openShareCardsDialog() {
+            if (customCards.length === 0) return;
+            closePopoverSafe(presenterOptionsPopover);
+            shareState = buildBatchQrPayloads(customCards);
+            if (!shareState || shareState.payloads.length === 0) return;
+            sharePageIndex = 0;
+            renderShareCardsPage();
+            shareCardsDialog.showModal();
         }
 
         function getSelectedPlayerCard() {
@@ -4446,22 +4724,50 @@
         drawBtn.addEventListener('click', drawBall);
         undoBtn.addEventListener('click', undoLastBall);
         openScannerHeaderBtn.addEventListener('click', openScannerDialog);
-        openScannerPanelBtn.addEventListener('click', openScannerDialog);
-
-        document.querySelectorAll('.js-scroll-to-cards').forEach(el => {
-            el.addEventListener('click', () => {
-                presenterCardsSectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
+        shareCustomCardsBtn.addEventListener('click', openShareCardsDialog);
+        shareQrPrevBtn.addEventListener('click', () => {
+            if (sharePageIndex > 0) {
+                sharePageIndex--;
+                renderShareCardsPage();
+            }
         });
+        shareQrNextBtn.addEventListener('click', () => {
+            if (shareState && sharePageIndex < shareState.payloads.length - 1) {
+                sharePageIndex++;
+                renderShareCardsPage();
+            }
+        });
+        shareCardsDialog.addEventListener('close', () => {
+            shareCardsDialog.returnValue = '';
+        });
+
+        let isInCardsSection = false;
+        function updateToggleCardsButton() {
+            if (activeView !== 'presenter') return;
+            const cardsTop = presenterCardsSectionEl.getBoundingClientRect().top;
+            isInCardsSection = cardsTop <= window.innerHeight * 0.45;
+            toggleCardsIconDown.classList.toggle('hidden-control', isInCardsSection);
+            toggleCardsIconUp.classList.toggle('hidden-control', !isInCardsSection);
+            const label = isInCardsSection ? 'Voltar ao quadro' : 'Ver cartelas';
+            presenterToggleCardsBtn.setAttribute('aria-label', label);
+            presenterToggleCardsBtn.setAttribute('title', label);
+        }
+
+        presenterToggleCardsBtn.addEventListener('click', () => {
+            if (isInCardsSection) {
+                presenterStageEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                presenterCardsSectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+
+        window.addEventListener('scroll', updateToggleCardsButton, { passive: true });
+        window.addEventListener('resize', updateToggleCardsButton, { passive: true });
 
         stageLeadersGrid.addEventListener('click', (e) => {
             if (e.target.closest('.leader-card')) {
                 presenterCardsSectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
-        });
-
-        scrollToBoardBtn.addEventListener('click', () => {
-            presenterStageEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
 
         resetBtn.addEventListener('click', () => {
