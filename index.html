@@ -517,6 +517,24 @@
             margin-left: 0.75rem;
         }
 
+        .popover-subbadge {
+            font-size: 0.7rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-muted);
+            padding: 0.1rem 0.45rem;
+            border-radius: 9999px;
+            background-color: var(--bg-subtle);
+            white-space: nowrap;
+        }
+
+        .popover-item-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-shrink: 0;
+        }
+
         .share-qr-wrap {
             display: flex;
             flex-direction: column;
@@ -1347,19 +1365,39 @@
             min-height: 0;
         }
 
+        .board-grid-box.board-scrollable {
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
         .bingo-board {
+            --board-cols: 10;
+            --board-rows: 9;
             --ball-gap: clamp(3px, min(1cqw, 1cqh), 10px);
             --ball-size: min(
-                calc((100cqw - 9 * var(--ball-gap)) / 10),
-                calc((100cqh - 8 * var(--ball-gap)) / 9)
+                calc((100cqw - (var(--board-cols) - 1) * var(--ball-gap)) / var(--board-cols)),
+                calc((100cqh - (var(--board-rows) - 1) * var(--ball-gap)) / var(--board-rows))
             );
             width: 100%;
             height: 100%;
             display: grid;
-            grid-template-columns: repeat(10, var(--ball-size));
-            grid-template-rows: repeat(9, var(--ball-size));
+            grid-template-columns: repeat(var(--board-cols), var(--ball-size));
+            grid-template-rows: repeat(var(--board-rows), var(--ball-size));
             gap: var(--ball-gap);
             place-content: center;
+        }
+
+        .bingo-board.board-scrollable {
+            height: auto;
+            grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+            grid-template-rows: none;
+            place-content: start;
+            gap: 6px;
+        }
+
+        .bingo-board.board-scrollable .board-ball {
+            aspect-ratio: 1 / 1;
+            font-size: 0.875rem;
         }
 
         .board-ball {
@@ -1882,6 +1920,37 @@
             gap: clamp(3px, 0.8vw, 7px);
         }
 
+        .player-picker-grid.compact-3digits {
+            grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+        }
+
+        .player-mode-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.625rem 0.875rem;
+            margin-bottom: 1rem;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            flex-wrap: wrap;
+        }
+
+        .player-mode-summary {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .player-mode-bar .btn-ghost {
+            min-height: 36px;
+            padding: 0 0.625rem;
+            font-size: 0.8125rem;
+            color: var(--accent);
+        }
+
         .picker-ball {
             width: 100%;
             aspect-ratio: 1 / 1;
@@ -2343,6 +2412,74 @@
         .dialog-actions {
             display: flex;
             justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .custom-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 0.875rem;
+        }
+
+        .custom-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .custom-field.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .custom-field label {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .custom-field input {
+            width: 100%;
+            min-height: var(--target-size);
+            padding: 0.5rem 0.75rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-strong);
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            font-size: 0.9375rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .custom-field-hint {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .custom-reset-note {
+            margin: 0 0 0.875rem;
+            padding: 0.55rem 0.75rem;
+            border-radius: var(--radius-sm);
+            background-color: var(--signal-near-bg);
+            border: 1px solid var(--signal-near-border);
+            color: var(--signal-near-text);
+            font-size: 0.8125rem;
+            line-height: 1.4;
+        }
+
+        .custom-dialog-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .custom-dialog-actions .btn-switch-standard {
+            margin-right: auto;
+        }
             gap: 0.5rem;
         }
 
@@ -2562,7 +2699,7 @@
             <header class="presenter-topbar">
                 <div class="topbar-left">
                     <div class="topbar-title-group">
-                        <h1 id="presenter-heading" tabindex="-1">Bingo</h1>
+                        <h1 id="presenter-heading" tabindex="-1">Bingo Padrão</h1>
                         <span id="presenter-mode-label" class="topbar-mode-label">· Sorteio</span>
                     </div>
                 </div>
@@ -2579,7 +2716,7 @@
 
                 <div class="summary-right">
                     <div class="summary-progress-group">
-                        <span class="counter-text"><span id="counter-val">0</span> / 90</span>
+                        <span class="counter-text"><span id="counter-val">0</span> / <span id="counter-max">90</span></span>
                         <progress id="game-progress" value="0" max="90" aria-label="Progresso do sorteio"></progress>
                     </div>
                 </div>
@@ -2629,6 +2766,33 @@
             <div id="presenter-options-popover" popover="auto" class="popover-menu" aria-label="Opções do apresentador">
                 <div class="popover-section-label">Modo de jogo</div>
                 <div role="radiogroup" aria-label="Modo de jogo">
+                    <button type="button" id="game-type-standard-btn" class="popover-item" role="radio" aria-checked="true">
+                        <span class="popover-item-left">Bingo Padrão</span>
+                        <span class="popover-item-right">
+                            <span class="popover-subbadge">1–90</span>
+                            <svg class="icon icon-sm popover-check" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M378-246 154-470l43-43 181 181 384-384 43 43-427 427Z"/></svg>
+                        </span>
+                    </button>
+                    <button type="button" id="game-type-custom-btn" class="popover-item" role="radio" aria-checked="false">
+                        <span class="popover-item-left">Personalizado</span>
+                        <span class="popover-item-right">
+                            <span class="popover-subbadge" id="custom-mode-badge">Configurar</span>
+                            <svg class="icon icon-sm popover-check" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M378-246 154-470l43-43 181 181 384-384 43 43-427 427Z"/></svg>
+                        </span>
+                    </button>
+                </div>
+
+                <button type="button" id="edit-custom-game-btn" class="popover-item hidden-control">
+                    <span class="popover-item-left">
+                        <svg class="icon icon-sm" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M427-120v-225h60v83h353v60H487v82h-60Zm-307-82v-60h247v60H120Zm187-166v-82H120v-60h187v-84h60v226h-60Zm120-82v-60h413v60H427Zm166-165v-225h60v82h187v60H653v83h-60Zm-473-83v-60h413v60H120Z"/></svg>
+                        <span>Configurar personalizado</span>
+                    </span>
+                </button>
+
+                <hr class="popover-divider">
+
+                <div class="popover-section-label">Forma de sorteio</div>
+                <div role="radiogroup" aria-label="Forma de sorteio">
                     <button type="button" id="mode-sorteio-btn" class="popover-item" role="radio" aria-checked="true">
                         <span class="popover-item-left">Sorteio automático</span>
                         <svg class="icon icon-sm popover-check" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M378-246 154-470l43-43 181 181 384-384 43 43-427 427Z"/></svg>
@@ -2731,6 +2895,10 @@
         <main class="player-main">
             <!-- Sub-tela A: Montar Cartela -->
             <section id="player-builder" aria-label="Montar cartela personalizada">
+                <div class="player-mode-bar" id="player-mode-bar">
+                    <span class="player-mode-summary" id="player-mode-summary">Bingo Padrão · 1 a 90 · 15 números</span>
+                    <button type="button" class="btn-ghost" id="player-change-mode-btn">Alterar modo</button>
+                </div>
                 <form id="player-card-form" class="player-builder-grid" novalidate>
                     <div class="builder-name-block">
                         <label for="player-name">Nome na cartela</label>
@@ -2763,7 +2931,7 @@
             <section id="player-cards-view" aria-label="Cartelas salvas do jogador" hidden>
                 <div id="player-empty-saved" class="empty-state" hidden>
                     <strong>Nenhuma cartela salva neste aparelho</strong>
-                    <p>Monte sua primeira cartela com 15 números para gerar o QR Code e acompanhar o sorteio.</p>
+                    <p id="player-empty-saved-desc">Monte sua primeira cartela com 15 números para gerar o QR Code e acompanhar o sorteio.</p>
                     <button type="button" class="btn-primary" id="player-empty-create-btn">Montar cartela</button>
                 </div>
 
@@ -2814,7 +2982,7 @@
 
                         <!-- Aba Marcar -->
                         <div id="player-play-panel" class="player-play-surface" hidden>
-                            <div class="player-play-counter"><span id="player-marked-count">0</span> / 15 marcados</div>
+                            <div class="player-play-counter"><span id="player-marked-count">0</span> / <span id="player-marked-total">15</span> marcados</div>
                             <div class="player-play-grid" id="player-play-grid" role="group" aria-label="Números da cartela"></div>
                             <div id="player-bingo-banner" class="winning-banner hidden-control">
                                 <svg class="icon icon-sm" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M298-120v-60h152v-148q-54-11-96-46.5T296-463q-74-8-125-60t-51-125v-44q0-25 17.5-42.5T180-752h104v-88h392v88h104q25 0 42.5 17.5T840-692v44q0 73-51 125t-125 60q-16 53-58 88.5T510-328v148h152v60H298Zm-14-406v-166H180v44q0 45 29.5 78.5T284-526Zm292.5 101q39.5-40 39.5-97v-258H344v258q0 57 39.5 97t96.5 40q57 0 96.5-40ZM676-526q45-10 74.5-43.5T780-648v-44H676v166Zm-196-57Z"/></svg>
@@ -2923,9 +3091,50 @@
         </form>
     </dialog>
 
+    <!-- MODAL: CONFIGURAR MODO PERSONALIZADO -->
+    <dialog id="custom-game-dialog" closedby="any" aria-labelledby="custom-game-dialog-title">
+        <h1 id="custom-game-dialog-title">Modo Personalizado</h1>
+        <p>Defina o intervalo de números, o limite total sorteado na partida e quantos números cada cartela deve ter.</p>
+        <form id="custom-game-form" novalidate>
+            <div class="custom-form-grid">
+                <div class="custom-field">
+                    <label for="custom-min-input">Número inicial</label>
+                    <input id="custom-min-input" type="number" inputmode="numeric" min="1" max="998" required value="1">
+                </div>
+                <div class="custom-field">
+                    <label for="custom-max-input">Número final</label>
+                    <input id="custom-max-input" type="number" inputmode="numeric" min="2" max="999" required value="75">
+                </div>
+                <div class="custom-field full-width">
+                    <label for="custom-max-draws-input">Quantidade máxima sorteada na partida</label>
+                    <input id="custom-max-draws-input" type="number" inputmode="numeric" min="1" max="999" required value="75">
+                    <span class="custom-field-hint" id="custom-draws-hint">Disponíveis no intervalo: 75 números.</span>
+                </div>
+                <div class="custom-field full-width">
+                    <label for="custom-card-size-input">Números por cartela de jogador</label>
+                    <input id="custom-card-size-input" type="number" inputmode="numeric" min="1" max="30" required value="15">
+                    <span class="custom-field-hint" id="custom-card-size-hint">De 1 até 30 números (limitado à quantidade sorteada).</span>
+                </div>
+            </div>
+            <p class="custom-reset-note hidden-control" id="custom-reset-warning">Alterar o intervalo ou o tamanho da cartela reiniciará os números sorteados e as cartelas incompatíveis do modo personalizado.</p>
+            <div id="custom-game-error" class="form-feedback error hidden-control" role="alert"></div>
+            <div class="custom-dialog-actions">
+                <button type="button" id="custom-switch-standard-btn" class="btn-ghost btn-switch-standard hidden-control">Usar Bingo Padrão</button>
+                <button type="button" id="custom-game-cancel-btn" class="dialog-btn-cancel">Cancelar</button>
+                <button type="submit" id="custom-game-apply-btn" class="dialog-btn-confirm">Aplicar</button>
+            </div>
+        </form>
+    </dialog>
+
     <script>
         const TOTAL_BALLS = 90;
         const CARD_NUMBERS_COUNT = 15;
+        const DEFAULT_CUSTOM_CONFIG = {
+            min: 1,
+            max: 75,
+            maxDraws: 75,
+            cardSize: 15
+        };
         const STORAGE_KEY = 'bingo_unificado_state_v1';
         const PLAYER_STORAGE_KEY_V2 = 'bingo_unificado_player_v2';
         const PLAYER_STORAGE_KEY_V1 = 'bingo_unificado_player_v1';
@@ -2996,17 +3205,52 @@
             return name.trim().replace(/\s+/g, ' ').slice(0, 40);
         }
 
-        function validateCardNumbers(numbers) {
-            if (!Array.isArray(numbers) || numbers.length !== CARD_NUMBERS_COUNT) return null;
+        function normalizeCustomConfig(raw) {
+            const src = raw && typeof raw === 'object' ? raw : {};
+            let min = Number.parseInt(src.min, 10);
+            let max = Number.parseInt(src.max, 10);
+            if (!Number.isInteger(min)) min = DEFAULT_CUSTOM_CONFIG.min;
+            if (!Number.isInteger(max)) max = DEFAULT_CUSTOM_CONFIG.max;
+            min = Math.max(1, Math.min(998, min));
+            max = Math.max(min + 1, Math.min(999, max));
+            const rangeSize = max - min + 1;
+
+            let maxDraws = Number.parseInt(src.maxDraws, 10);
+            if (!Number.isInteger(maxDraws)) maxDraws = Math.min(DEFAULT_CUSTOM_CONFIG.maxDraws, rangeSize);
+            maxDraws = Math.max(1, Math.min(rangeSize, maxDraws));
+
+            const maxCardSize = Math.min(30, maxDraws);
+            let cardSize = Number.parseInt(src.cardSize, 10);
+            if (!Number.isInteger(cardSize)) cardSize = Math.min(DEFAULT_CUSTOM_CONFIG.cardSize, maxCardSize);
+            cardSize = Math.max(1, Math.min(maxCardSize, cardSize));
+
+            return { min, max, maxDraws, cardSize };
+        }
+
+        function validateCardNumbers(numbers, cfg) {
+            const min = cfg && Number.isInteger(cfg.min) ? cfg.min : 1;
+            const max = cfg && Number.isInteger(cfg.max) ? cfg.max : TOTAL_BALLS;
+            const count = cfg && Number.isInteger(cfg.cardSize)
+                ? cfg.cardSize
+                : (cfg && Number.isInteger(cfg.count) ? cfg.count : CARD_NUMBERS_COUNT);
+            if (!Array.isArray(numbers) || numbers.length !== count) return null;
             const seen = new Set();
             for (let i = 0; i < numbers.length; i++) {
                 const n = numbers[i];
-                if (!Number.isInteger(n) || n < 1 || n > TOTAL_BALLS || seen.has(n)) {
+                if (!Number.isInteger(n) || n < min || n > max || seen.has(n)) {
                     return null;
                 }
                 seen.add(n);
             }
             return Array.from(seen).sort((a, b) => a - b);
+        }
+
+        function isCardCompatibleWithConfig(numbers, cfg) {
+            return validateCardNumbers(numbers, cfg) !== null;
+        }
+
+        function getNearWinThreshold(cardLen) {
+            return Math.min(3, Math.max(1, Math.ceil(cardLen * 0.25)));
         }
 
         function getCardFingerprint(name, numbers) {
@@ -3068,21 +3312,79 @@
             return JSON.stringify({ v: 1, n: cleanName, b: validNumbers });
         }
 
-        function buildBatchQrPayloads(cards, maxBytes = 1100) {
+        function buildBatchQrPayloads(cards, maxBytes = 1100, cfg) {
             if (!Array.isArray(cards) || cards.length === 0) {
                 return { payloads: [], chunks: [] };
             }
 
+            const isStandard = !cfg || (!cfg.isCustom && cfg.min === 1 && cfg.max === TOTAL_BALLS && cfg.cardSize === CARD_NUMBERS_COUNT);
             const entries = [];
             const validCards = [];
+
+            if (isStandard) {
+                for (let i = 0; i < cards.length; i++) {
+                    const item = cards[i];
+                    if (!item || typeof item !== 'object') continue;
+                    const cleanName = sanitizePlayerName(item.name);
+                    const validNumbers = validateCardNumbers(item.numbers);
+                    const bitset = validNumbers ? encodeNumbersBitset(validNumbers) : null;
+                    if (!cleanName || !bitset) continue;
+                    entries.push([cleanName, bitset]);
+                    validCards.push({ name: cleanName, numbers: validNumbers });
+                }
+
+                if (entries.length === 0) {
+                    return { payloads: [], chunks: [] };
+                }
+
+                const singlePayload = JSON.stringify({ v: 2, c: entries });
+                if (getUtf8ByteLength(singlePayload) <= maxBytes) {
+                    return { payloads: [singlePayload], chunks: [validCards] };
+                }
+
+                const entryChunks = [];
+                const cardChunks = [];
+                let currentEntries = [];
+                let currentCards = [];
+
+                for (let i = 0; i < entries.length; i++) {
+                    const candidateEntries = [...currentEntries, entries[i]];
+                    const candidatePayload = JSON.stringify({ v: 2, p: 99, t: 99, c: candidateEntries });
+                    if (currentEntries.length > 0 && getUtf8ByteLength(candidatePayload) > maxBytes) {
+                        entryChunks.push(currentEntries);
+                        cardChunks.push(currentCards);
+                        currentEntries = [entries[i]];
+                        currentCards = [validCards[i]];
+                    } else {
+                        currentEntries = candidateEntries;
+                        currentCards.push(validCards[i]);
+                    }
+                }
+
+                if (currentEntries.length > 0) {
+                    entryChunks.push(currentEntries);
+                    cardChunks.push(currentCards);
+                }
+
+                const totalParts = entryChunks.length;
+                const payloads = entryChunks.map((chunkEntries, idx) => JSON.stringify({
+                    v: 2,
+                    p: idx + 1,
+                    t: totalParts,
+                    c: chunkEntries
+                }));
+
+                return { payloads, chunks: cardChunks };
+            }
+
+            const rangeArr = [cfg.min, cfg.max];
             for (let i = 0; i < cards.length; i++) {
                 const item = cards[i];
                 if (!item || typeof item !== 'object') continue;
                 const cleanName = sanitizePlayerName(item.name);
-                const validNumbers = validateCardNumbers(item.numbers);
-                const bitset = validNumbers ? encodeNumbersBitset(validNumbers) : null;
-                if (!cleanName || !bitset) continue;
-                entries.push([cleanName, bitset]);
+                const validNumbers = validateCardNumbers(item.numbers, cfg);
+                if (!cleanName || !validNumbers) continue;
+                entries.push([cleanName, validNumbers]);
                 validCards.push({ name: cleanName, numbers: validNumbers });
             }
 
@@ -3090,7 +3392,7 @@
                 return { payloads: [], chunks: [] };
             }
 
-            const singlePayload = JSON.stringify({ v: 2, c: entries });
+            const singlePayload = JSON.stringify({ v: 3, r: rangeArr, c: entries });
             if (getUtf8ByteLength(singlePayload) <= maxBytes) {
                 return { payloads: [singlePayload], chunks: [validCards] };
             }
@@ -3102,7 +3404,7 @@
 
             for (let i = 0; i < entries.length; i++) {
                 const candidateEntries = [...currentEntries, entries[i]];
-                const candidatePayload = JSON.stringify({ v: 2, p: 99, t: 99, c: candidateEntries });
+                const candidatePayload = JSON.stringify({ v: 3, r: rangeArr, p: 99, t: 99, c: candidateEntries });
                 if (currentEntries.length > 0 && getUtf8ByteLength(candidatePayload) > maxBytes) {
                     entryChunks.push(currentEntries);
                     cardChunks.push(currentCards);
@@ -3121,7 +3423,8 @@
 
             const totalParts = entryChunks.length;
             const payloads = entryChunks.map((chunkEntries, idx) => JSON.stringify({
-                v: 2,
+                v: 3,
+                r: rangeArr,
                 p: idx + 1,
                 t: totalParts,
                 c: chunkEntries
@@ -3144,7 +3447,7 @@
                 const cleanName = sanitizePlayerName(parsed.n);
                 const validNumbers = validateCardNumbers(parsed.b);
                 if (!cleanName || !validNumbers) return null;
-                return { type: 'single', cards: [{ name: cleanName, numbers: validNumbers }] };
+                return { type: 'single', version: 1, cards: [{ name: cleanName, numbers: validNumbers }] };
             }
 
             if (parsed.v === 2) {
@@ -3160,7 +3463,29 @@
                 }
                 const totalParts = Number.isInteger(parsed.t) && parsed.t >= 1 ? parsed.t : 1;
                 const part = Number.isInteger(parsed.p) && parsed.p >= 1 && parsed.p <= totalParts ? parsed.p : 1;
-                return { type: 'batch', part, totalParts, cards };
+                return { type: 'batch', version: 2, part, totalParts, cards };
+            }
+
+            if (parsed.v === 3) {
+                if (!Array.isArray(parsed.c) || parsed.c.length === 0) return null;
+                let range = null;
+                if (Array.isArray(parsed.r) && parsed.r.length === 2 && Number.isInteger(parsed.r[0]) && Number.isInteger(parsed.r[1]) && parsed.r[0] >= 1 && parsed.r[1] <= 999 && parsed.r[1] > parsed.r[0]) {
+                    range = [parsed.r[0], parsed.r[1]];
+                }
+                const cards = [];
+                for (let i = 0; i < parsed.c.length; i++) {
+                    const entry = parsed.c[i];
+                    if (!Array.isArray(entry) || entry.length !== 2) return null;
+                    const cleanName = sanitizePlayerName(entry[0]);
+                    const rawNums = entry[1];
+                    if (!cleanName || !Array.isArray(rawNums) || rawNums.length < 1 || rawNums.length > 30) return null;
+                    const validNumbers = validateCardNumbers(rawNums, { min: 1, max: 999, cardSize: rawNums.length });
+                    if (!validNumbers) return null;
+                    cards.push({ name: cleanName, numbers: validNumbers });
+                }
+                const totalParts = Number.isInteger(parsed.t) && parsed.t >= 1 ? parsed.t : 1;
+                const part = Number.isInteger(parsed.p) && parsed.p >= 1 && parsed.p <= totalParts ? parsed.p : 1;
+                return { type: 'batch', version: 3, range, part, totalParts, cards };
             }
 
             return null;
@@ -3255,6 +3580,7 @@
         const presenterToggleCardsBtn = document.getElementById('presenter-toggle-cards-btn');
         const toggleCardsIconDown = document.getElementById('toggle-cards-icon-down');
         const toggleCardsIconUp = document.getElementById('toggle-cards-icon-up');
+        const boardGridBoxEl = document.querySelector('.board-grid-box');
         const boardEl = document.getElementById('bingo-board');
         const boardHintEl = document.getElementById('board-hint');
         const recentBallsContainer = document.getElementById('recent-balls-container');
@@ -3266,10 +3592,15 @@
         const headerPlayersBadge = document.getElementById('header-players-badge');
         const scrollCueTitleEl = document.getElementById('scroll-cue-title');
         const counterValEl = document.getElementById('counter-val');
+        const counterMaxEl = document.getElementById('counter-max');
         const progressEl = document.getElementById('game-progress');
         const drawBtn = document.getElementById('draw-btn');
         const undoBtn = document.getElementById('undo-btn');
         const resetBtn = document.getElementById('reset-btn');
+        const gameTypeStandardBtn = document.getElementById('game-type-standard-btn');
+        const gameTypeCustomBtn = document.getElementById('game-type-custom-btn');
+        const customModeBadgeEl = document.getElementById('custom-mode-badge');
+        const editCustomGameBtn = document.getElementById('edit-custom-game-btn');
         const modeSorteioBtn = document.getElementById('mode-sorteio-btn');
         const modeManualBtn = document.getElementById('mode-manual-btn');
         const shareCustomCardsBtn = document.getElementById('share-custom-cards-btn');
@@ -3287,6 +3618,7 @@
         const resetClearCustomCheckbox = document.getElementById('reset-clear-custom');
         const resetClearCustomLabel = document.getElementById('reset-clear-custom-label');
         const endDialog = document.getElementById('end-dialog');
+        const endDialogTitle = document.getElementById('end-dialog-title');
         const endDialogSummary = document.getElementById('end-dialog-summary');
         const scannerDialog = document.getElementById('scanner-dialog');
         const scannerVideo = document.getElementById('scanner-video');
@@ -3306,12 +3638,27 @@
         const shareQrNextBtn = document.getElementById('share-qr-next-btn');
         const deletePlayerCardDialog = document.getElementById('delete-player-card-dialog');
         const deletePlayerCardDesc = document.getElementById('delete-player-card-desc');
+        const customGameDialog = document.getElementById('custom-game-dialog');
+        const customGameForm = document.getElementById('custom-game-form');
+        const customMinInput = document.getElementById('custom-min-input');
+        const customMaxInput = document.getElementById('custom-max-input');
+        const customMaxDrawsInput = document.getElementById('custom-max-draws-input');
+        const customCardSizeInput = document.getElementById('custom-card-size-input');
+        const customDrawsHint = document.getElementById('custom-draws-hint');
+        const customCardSizeHint = document.getElementById('custom-card-size-hint');
+        const customResetWarning = document.getElementById('custom-reset-warning');
+        const customGameError = document.getElementById('custom-game-error');
+        const customSwitchStandardBtn = document.getElementById('custom-switch-standard-btn');
+        const customGameCancelBtn = document.getElementById('custom-game-cancel-btn');
 
         // DOM References: Player
         const playerSwitchTabBtn = document.getElementById('player-switch-tab-btn');
         const playerBuilderEl = document.getElementById('player-builder');
+        const playerModeSummaryEl = document.getElementById('player-mode-summary');
+        const playerChangeModeBtn = document.getElementById('player-change-mode-btn');
         const playerCardsViewEl = document.getElementById('player-cards-view');
         const playerEmptySavedEl = document.getElementById('player-empty-saved');
+        const playerEmptySavedDesc = document.getElementById('player-empty-saved-desc');
         const playerEmptyCreateBtn = document.getElementById('player-empty-create-btn');
         const playerSavedWorkspaceEl = document.getElementById('player-saved-workspace');
         const playerSavedListEl = document.getElementById('player-saved-list');
@@ -3344,11 +3691,18 @@
         const playerQrNumbersGrid = document.getElementById('player-qr-numbers-grid');
         const goToPlayBtn = document.getElementById('go-to-play-btn');
         const playerMarkedCountEl = document.getElementById('player-marked-count');
+        const playerMarkedTotalEl = document.getElementById('player-marked-total');
         const playerPlayGrid = document.getElementById('player-play-grid');
         const playerBingoBanner = document.getElementById('player-bingo-banner');
 
         // Presenter State
         let activeView = 'home';
+        let gameType = 'standard';
+        let customConfig = { ...DEFAULT_CUSTOM_CONFIG };
+        const presenterSessions = {
+            standard: { mode: 'sorteio', drawnBalls: [], groupFilter: 'all', customCards: [], nextCustomSeq: 1 },
+            custom: { mode: 'sorteio', drawnBalls: [], groupFilter: 'custom', customCards: [], nextCustomSeq: 1 }
+        };
         let currentMode = 'sorteio';
         let drawnBalls = [];
         let drawnSet = new Set();
@@ -3359,17 +3713,100 @@
         let announcedWinners = new Set();
         let pendingRemoveCardId = null;
 
-        // Player State (multi-card)
+        // Player State (multi-card, isolated per game type)
         let playerState = {
             cards: [],
             selectedCardId: null,
+            customCards: [],
+            selectedCustomCardId: null,
             activeTab: 'builder',
             cardViewMode: 'qr',
             draftName: '',
             draftNumbers: [],
+            customDraftNumbers: [],
             nextLocalSeq: 1
         };
         let pendingDeletePlayerCardId = null;
+
+        function getActiveGameConfig() {
+            if (gameType === 'custom') {
+                return { isCustom: true, ...customConfig };
+            }
+            return {
+                isCustom: false,
+                min: 1,
+                max: TOTAL_BALLS,
+                maxDraws: TOTAL_BALLS,
+                cardSize: CARD_NUMBERS_COUNT
+            };
+        }
+
+        function syncRuntimeToSession() {
+            presenterSessions[gameType] = {
+                mode: currentMode,
+                drawnBalls: [...drawnBalls],
+                groupFilter,
+                customCards: [...customCards],
+                nextCustomSeq
+            };
+        }
+
+        function loadSessionIntoRuntime(targetType) {
+            const session = presenterSessions[targetType] || {
+                mode: 'sorteio',
+                drawnBalls: [],
+                groupFilter: targetType === 'custom' ? 'custom' : 'all',
+                customCards: [],
+                nextCustomSeq: 1
+            };
+            currentMode = session.mode === 'manual' ? 'manual' : 'sorteio';
+            drawnBalls = [...session.drawnBalls];
+            drawnSet = new Set(drawnBalls);
+            groupFilter = targetType === 'custom' ? 'custom' : (['all', 'custom'].includes(session.groupFilter) ? session.groupFilter : 'all');
+            customCards = [...session.customCards];
+            nextCustomSeq = Number.isInteger(session.nextCustomSeq) && session.nextCustomSeq > 0 ? session.nextCustomSeq : customCards.length + 1;
+            announcedWinners.clear();
+        }
+
+        function getActivePlayerCards() {
+            if (gameType === 'custom') {
+                const cfg = getActiveGameConfig();
+                return playerState.customCards.filter(c => isCardCompatibleWithConfig(c.numbers, cfg));
+            }
+            return playerState.cards;
+        }
+
+        function setActivePlayerCards(nextList) {
+            if (gameType === 'custom') {
+                playerState.customCards = nextList;
+            } else {
+                playerState.cards = nextList;
+            }
+        }
+
+        function getActiveSelectedCardId() {
+            return gameType === 'custom' ? playerState.selectedCustomCardId : playerState.selectedCardId;
+        }
+
+        function setActiveSelectedCardId(id) {
+            if (gameType === 'custom') {
+                playerState.selectedCustomCardId = id;
+            } else {
+                playerState.selectedCardId = id;
+            }
+        }
+
+        function getActiveDraftNumbers() {
+            return gameType === 'custom' ? playerState.customDraftNumbers : playerState.draftNumbers;
+        }
+
+        function setActiveDraftNumbers(nums) {
+            if (gameType === 'custom') {
+                playerState.customDraftNumbers = nums;
+            } else {
+                playerState.draftNumbers = nums;
+            }
+        }
 
         // Scanner Runtime State
         let scannerStream = null;
@@ -3482,16 +3919,66 @@
         // PERSISTENCE
         // =========================================================
         function savePresenterState() {
+            syncRuntimeToSession();
+            const std = presenterSessions.standard;
+            const cst = presenterSessions.custom;
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    mode: currentMode,
-                    drawnBalls: drawnBalls,
-                    groupFilter: groupFilter,
-                    customCards: customCards,
-                    nextCustomSeq: nextCustomSeq
+                    gameType,
+                    customConfig,
+                    mode: std.mode,
+                    drawnBalls: std.drawnBalls,
+                    groupFilter: std.groupFilter,
+                    customCards: std.customCards,
+                    nextCustomSeq: std.nextCustomSeq,
+                    customSession: {
+                        mode: cst.mode,
+                        drawnBalls: cst.drawnBalls,
+                        customCards: cst.customCards,
+                        nextCustomSeq: cst.nextCustomSeq
+                    }
                 }));
             } catch (err) {}
             updateHomeBadges();
+        }
+
+        function sanitizeStoredCustomCards(rawList, cfg) {
+            const validCustom = [];
+            if (!Array.isArray(rawList)) return validCustom;
+            const seenIds = new Set();
+            const seenFingerprints = new Set();
+            for (const item of rawList) {
+                if (!item || typeof item !== 'object') continue;
+                const name = sanitizePlayerName(item.name);
+                const numbers = validateCardNumbers(item.numbers, cfg);
+                const id = typeof item.id === 'string' && item.id.trim() ? item.id.trim().slice(0, 12) : `J${validCustom.length + 1}`;
+                if (!name || !numbers || seenIds.has(id)) continue;
+                const fp = getCardFingerprint(name, numbers);
+                if (seenFingerprints.has(fp)) continue;
+                seenIds.add(id);
+                seenFingerprints.add(fp);
+                validCustom.push({
+                    id,
+                    name,
+                    numbers,
+                    fingerprint: fp,
+                    isCustom: true
+                });
+            }
+            return validCustom;
+        }
+
+        function sanitizeStoredBalls(rawBalls, min, max, maxDraws) {
+            const seen = new Set();
+            const validBalls = [];
+            if (!Array.isArray(rawBalls)) return validBalls;
+            for (const val of rawBalls) {
+                if (Number.isInteger(val) && val >= min && val <= max && !seen.has(val) && validBalls.length < maxDraws) {
+                    seen.add(val);
+                    validBalls.push(val);
+                }
+            }
+            return validBalls;
         }
 
         function loadPresenterState() {
@@ -3501,57 +3988,36 @@
                 const parsed = JSON.parse(raw);
                 if (!parsed || typeof parsed !== 'object') return;
 
-                if (parsed.mode === 'sorteio' || parsed.mode === 'manual') {
-                    currentMode = parsed.mode;
+                customConfig = normalizeCustomConfig(parsed.customConfig);
+                gameType = parsed.gameType === 'custom' ? 'custom' : 'standard';
+
+                const stdCfg = { min: 1, max: TOTAL_BALLS, maxDraws: TOTAL_BALLS, cardSize: CARD_NUMBERS_COUNT };
+                const stdCustomCards = sanitizeStoredCustomCards(parsed.customCards, stdCfg);
+                presenterSessions.standard = {
+                    mode: parsed.mode === 'manual' ? 'manual' : 'sorteio',
+                    drawnBalls: sanitizeStoredBalls(parsed.drawnBalls, 1, TOTAL_BALLS, TOTAL_BALLS),
+                    groupFilter: ['all', 'custom'].includes(parsed.groupFilter) ? parsed.groupFilter : 'all',
+                    customCards: stdCustomCards,
+                    nextCustomSeq: Number.isInteger(parsed.nextCustomSeq) && parsed.nextCustomSeq > 0
+                        ? parsed.nextCustomSeq
+                        : stdCustomCards.length + 1
+                };
+
+                if (parsed.customSession && typeof parsed.customSession === 'object') {
+                    const cs = parsed.customSession;
+                    const cstCards = sanitizeStoredCustomCards(cs.customCards, customConfig);
+                    presenterSessions.custom = {
+                        mode: cs.mode === 'manual' ? 'manual' : 'sorteio',
+                        drawnBalls: sanitizeStoredBalls(cs.drawnBalls, customConfig.min, customConfig.max, customConfig.maxDraws),
+                        groupFilter: 'custom',
+                        customCards: cstCards,
+                        nextCustomSeq: Number.isInteger(cs.nextCustomSeq) && cs.nextCustomSeq > 0
+                            ? cs.nextCustomSeq
+                            : cstCards.length + 1
+                    };
                 }
 
-                if (['all', 'custom'].includes(parsed.groupFilter)) {
-                    groupFilter = parsed.groupFilter;
-                }
-
-                if (Array.isArray(parsed.drawnBalls)) {
-                    const seen = new Set();
-                    const validBalls = [];
-                    for (const val of parsed.drawnBalls) {
-                        if (Number.isInteger(val) && val >= 1 && val <= TOTAL_BALLS && !seen.has(val)) {
-                            seen.add(val);
-                            validBalls.push(val);
-                        }
-                    }
-                    drawnBalls = validBalls;
-                    drawnSet = seen;
-                }
-
-                if (Array.isArray(parsed.customCards)) {
-                    const validCustom = [];
-                    const seenIds = new Set();
-                    const seenFingerprints = new Set();
-                    for (const item of parsed.customCards) {
-                        if (!item || typeof item !== 'object') continue;
-                        const name = sanitizePlayerName(item.name);
-                        const numbers = validateCardNumbers(item.numbers);
-                        const id = typeof item.id === 'string' && item.id.trim() ? item.id.trim().slice(0, 12) : `J${validCustom.length + 1}`;
-                        if (!name || !numbers || seenIds.has(id)) continue;
-                        const fp = getCardFingerprint(name, numbers);
-                        if (seenFingerprints.has(fp)) continue;
-                        seenIds.add(id);
-                        seenFingerprints.add(fp);
-                        validCustom.push({
-                            id,
-                            name,
-                            numbers,
-                            fingerprint: fp,
-                            isCustom: true
-                        });
-                    }
-                    customCards = validCustom;
-                }
-
-                if (Number.isInteger(parsed.nextCustomSeq) && parsed.nextCustomSeq > 0) {
-                    nextCustomSeq = parsed.nextCustomSeq;
-                } else {
-                    nextCustomSeq = customCards.length + 1;
-                }
+                loadSessionIntoRuntime(gameType);
             } catch (err) {}
         }
 
@@ -3562,10 +4028,10 @@
             updateHomeBadges();
         }
 
-        function normalizeSavedPlayerCard(rawCard, fallbackId) {
+        function normalizeSavedPlayerCard(rawCard, fallbackId, cfg) {
             if (!rawCard || typeof rawCard !== 'object') return null;
             const name = sanitizePlayerName(rawCard.name);
-            const numbers = validateCardNumbers(rawCard.numbers);
+            const numbers = validateCardNumbers(rawCard.numbers, cfg);
             if (!name || !numbers) return null;
             const allowedSet = new Set(numbers);
             const markedSet = new Set();
@@ -3583,29 +4049,35 @@
             };
         }
 
+        function sanitizeDraftNumbers(rawDraft, cfg) {
+            if (!Array.isArray(rawDraft)) return [];
+            const seen = new Set();
+            const validDraft = [];
+            for (const n of rawDraft) {
+                if (Number.isInteger(n) && n >= cfg.min && n <= cfg.max && !seen.has(n) && validDraft.length < cfg.cardSize) {
+                    seen.add(n);
+                    validDraft.push(n);
+                }
+            }
+            return validDraft.sort((a, b) => a - b);
+        }
+
         function loadPlayerState() {
+            const stdCfg = { min: 1, max: TOTAL_BALLS, maxDraws: TOTAL_BALLS, cardSize: CARD_NUMBERS_COUNT };
             try {
                 const rawV2 = localStorage.getItem(PLAYER_STORAGE_KEY_V2);
                 if (rawV2) {
                     const parsed = JSON.parse(rawV2);
                     if (parsed && typeof parsed === 'object') {
                         playerState.draftName = typeof parsed.draftName === 'string' ? parsed.draftName.slice(0, 40) : '';
-                        if (Array.isArray(parsed.draftNumbers)) {
-                            const seen = new Set();
-                            const validDraft = [];
-                            for (const n of parsed.draftNumbers) {
-                                if (Number.isInteger(n) && n >= 1 && n <= TOTAL_BALLS && !seen.has(n) && validDraft.length < CARD_NUMBERS_COUNT) {
-                                    seen.add(n);
-                                    validDraft.push(n);
-                                }
-                            }
-                            playerState.draftNumbers = validDraft.sort((a, b) => a - b);
-                        }
+                        playerState.draftNumbers = sanitizeDraftNumbers(parsed.draftNumbers, stdCfg);
+                        playerState.customDraftNumbers = sanitizeDraftNumbers(parsed.customDraftNumbers, customConfig);
+
                         if (Array.isArray(parsed.cards)) {
                             const seenIds = new Set();
                             const validCards = [];
                             parsed.cards.forEach((c, idx) => {
-                                const normalized = normalizeSavedPlayerCard(c, `P${idx + 1}`);
+                                const normalized = normalizeSavedPlayerCard(c, `P${idx + 1}`, stdCfg);
                                 if (normalized && !seenIds.has(normalized.id)) {
                                     seenIds.add(normalized.id);
                                     validCards.push(normalized);
@@ -3613,18 +4085,41 @@
                             });
                             playerState.cards = validCards;
                         }
+
+                        if (Array.isArray(parsed.customCards)) {
+                            const seenIds = new Set();
+                            const validCustomCards = [];
+                            parsed.customCards.forEach((c, idx) => {
+                                const normalized = normalizeSavedPlayerCard(c, `PC${idx + 1}`, customConfig);
+                                if (normalized && !seenIds.has(normalized.id)) {
+                                    seenIds.add(normalized.id);
+                                    validCustomCards.push(normalized);
+                                }
+                            });
+                            playerState.customCards = validCustomCards;
+                        }
+
                         playerState.nextLocalSeq = Number.isInteger(parsed.nextLocalSeq) && parsed.nextLocalSeq > 0
                             ? parsed.nextLocalSeq
-                            : playerState.cards.length + 1;
+                            : (playerState.cards.length + playerState.customCards.length + 1);
                         playerState.cardViewMode = parsed.cardViewMode === 'play' ? 'play' : 'qr';
+
                         if (playerState.cards.length > 0) {
                             const exists = playerState.cards.some(c => c.id === parsed.selectedCardId);
                             playerState.selectedCardId = exists ? parsed.selectedCardId : playerState.cards[0].id;
-                            playerState.activeTab = parsed.activeTab === 'builder' ? 'builder' : 'cards';
                         } else {
                             playerState.selectedCardId = null;
-                            playerState.activeTab = 'builder';
                         }
+
+                        if (playerState.customCards.length > 0) {
+                            const existsC = playerState.customCards.some(c => c.id === parsed.selectedCustomCardId);
+                            playerState.selectedCustomCardId = existsC ? parsed.selectedCustomCardId : playerState.customCards[0].id;
+                        } else {
+                            playerState.selectedCustomCardId = null;
+                        }
+
+                        const activeCards = getActivePlayerCards();
+                        playerState.activeTab = activeCards.length > 0 && parsed.activeTab !== 'builder' ? 'cards' : 'builder';
                         return;
                     }
                 }
@@ -3635,18 +4130,8 @@
                     const parsedV1 = JSON.parse(rawV1);
                     if (parsedV1 && typeof parsedV1 === 'object') {
                         playerState.draftName = typeof parsedV1.draftName === 'string' ? parsedV1.draftName.slice(0, 40) : '';
-                        if (Array.isArray(parsedV1.draftNumbers)) {
-                            const seen = new Set();
-                            const validDraft = [];
-                            for (const n of parsedV1.draftNumbers) {
-                                if (Number.isInteger(n) && n >= 1 && n <= TOTAL_BALLS && !seen.has(n) && validDraft.length < CARD_NUMBERS_COUNT) {
-                                    seen.add(n);
-                                    validDraft.push(n);
-                                }
-                            }
-                            playerState.draftNumbers = validDraft.sort((a, b) => a - b);
-                        }
-                        const migrated = normalizeSavedPlayerCard(parsedV1.savedCard, 'P1');
+                        playerState.draftNumbers = sanitizeDraftNumbers(parsedV1.draftNumbers, stdCfg);
+                        const migrated = normalizeSavedPlayerCard(parsedV1.savedCard, 'P1', stdCfg);
                         if (migrated) {
                             playerState.cards = [migrated];
                             playerState.selectedCardId = migrated.id;
@@ -3662,6 +4147,9 @@
 
         function updateHomeBadges() {
             const parts = [];
+            if (gameType === 'custom') {
+                parts.push(`Personalizado (${customConfig.min}–${customConfig.max})`);
+            }
             if (drawnBalls.length > 0) {
                 parts.push(`${drawnBalls.length} ${drawnBalls.length === 1 ? 'bola' : 'bolas'}`);
             }
@@ -3675,13 +4163,45 @@
                 homePresenterStatus.classList.add('hidden-control');
             }
 
-            if (playerState.cards.length > 0) {
-                homePlayerStatus.textContent = playerState.cards.length === 1
+            const activePlayerCards = getActivePlayerCards();
+            if (activePlayerCards.length > 0) {
+                homePlayerStatus.textContent = activePlayerCards.length === 1
                     ? '1 cartela salva'
-                    : `${playerState.cards.length} cartelas salvas`;
+                    : `${activePlayerCards.length} cartelas salvas`;
                 homePlayerStatus.classList.remove('hidden-control');
             } else {
                 homePlayerStatus.classList.add('hidden-control');
+            }
+        }
+
+        function setGameType(nextType, announcementText) {
+            if (nextType !== 'standard' && nextType !== 'custom') return;
+            syncRuntimeToSession();
+            gameType = nextType;
+            loadSessionIntoRuntime(nextType);
+            playerQrState = null;
+            playerQrCacheKey = '';
+            playerQrPageIndex = 0;
+
+            initBoard();
+            initPlayerPickerBoard();
+            savePresenterState();
+            savePlayerState();
+
+            if (activeView === 'presenter') {
+                updateUI(announcementText);
+                updateToggleCardsButton();
+            } else if (activeView === 'player') {
+                const activeCards = getActivePlayerCards();
+                if (activeCards.length === 0) {
+                    playerState.activeTab = 'builder';
+                } else if (getActiveDraftNumbers().length === 0) {
+                    playerState.activeTab = 'cards';
+                }
+                renderPlayerView();
+                if (announcementText) announce(announcementText);
+            } else if (announcementText) {
+                announce(announcementText);
             }
         }
 
@@ -3704,9 +4224,10 @@
                 updateToggleCardsButton();
                 presenterHeading.focus({ preventScroll: true });
             } else if (viewName === 'player') {
-                if (playerState.cards.length > 0 && playerState.draftNumbers.length === 0) {
+                const activeCards = getActivePlayerCards();
+                if (activeCards.length > 0 && getActiveDraftNumbers().length === 0) {
                     playerState.activeTab = 'cards';
-                } else if (playerState.cards.length === 0) {
+                } else if (activeCards.length === 0) {
                     playerState.activeTab = 'builder';
                 }
                 renderPlayerView();
@@ -3719,8 +4240,26 @@
         // PRESENTER LOGIC
         // =========================================================
         function initBoard() {
+            const cfg = getActiveGameConfig();
+            const rangeSize = cfg.max - cfg.min + 1;
+            const isScrollable = rangeSize > 120;
+
+            boardGridBoxEl.classList.toggle('board-scrollable', isScrollable);
+            boardEl.classList.toggle('board-scrollable', isScrollable);
+            boardEl.setAttribute('aria-label', `Quadro de bolas de ${cfg.min} a ${cfg.max}`);
+
+            if (!isScrollable) {
+                const cols = rangeSize <= 25 ? 5 : (rangeSize <= 48 ? 8 : (rangeSize <= 100 ? 10 : 12));
+                const rows = Math.ceil(rangeSize / cols);
+                boardEl.style.setProperty('--board-cols', String(cols));
+                boardEl.style.setProperty('--board-rows', String(rows));
+            } else {
+                boardEl.style.removeProperty('--board-cols');
+                boardEl.style.removeProperty('--board-rows');
+            }
+
             const fragment = document.createDocumentFragment();
-            for (let i = 1; i <= TOTAL_BALLS; i++) {
+            for (let i = cfg.min; i <= cfg.max; i++) {
                 const ballBtn = document.createElement('button');
                 ballBtn.type = 'button';
                 ballBtn.id = `ball-${i}`;
@@ -3744,6 +4283,9 @@
         }
 
         function getAllPresenterCards() {
+            if (gameType === 'custom') {
+                return [...customCards];
+            }
             const physical = cardsData.map(c => ({
                 id: c.id,
                 name: c.id,
@@ -3754,7 +4296,7 @@
         }
 
         function matchesGroup(card) {
-            if (groupFilter === 'custom') return Boolean(card.isCustom);
+            if (gameType === 'custom' || groupFilter === 'custom') return Boolean(card.isCustom);
             return true;
         }
 
@@ -3770,10 +4312,11 @@
         }
 
         function updateBoard() {
+            const cfg = getActiveGameConfig();
             const latestBall = drawnBalls.length > 0 ? drawnBalls[drawnBalls.length - 1] : null;
             const isManual = currentMode === 'manual';
 
-            for (let i = 1; i <= TOTAL_BALLS; i++) {
+            for (let i = cfg.min; i <= cfg.max; i++) {
                 const ballBtn = document.getElementById(`ball-${i}`);
                 if (!ballBtn) continue;
 
@@ -3836,7 +4379,7 @@
         }
 
         function renderStageLeaders(rankedGroupCards, winnersCount, nearWinsCount, latestBall) {
-            if (groupFilter !== 'all') {
+            if (gameType !== 'custom' && groupFilter !== 'all') {
                 stageLeadersFilterTag.textContent = getFilterDisplayName();
                 stageLeadersFilterTag.classList.remove('hidden-control');
             } else {
@@ -3887,7 +4430,8 @@
             const fragment = document.createDocumentFragment();
             topTwo.forEach(({ card, missing }) => {
                 const isWinner = missing === 0;
-                const isNear = missing > 0 && missing <= 3;
+                const nearThreshold = getNearWinThreshold(card.numbers.length);
+                const isNear = missing > 0 && missing <= nearThreshold;
 
                 const btn = document.createElement('button');
                 btn.type = 'button';
@@ -3913,6 +4457,8 @@
                     return `<div class="${cls.join(' ')}">${num}</div>`;
                 }).join('');
 
+                const colsStyle = card.numbers.length < 5 ? ` style="grid-template-columns: repeat(${card.numbers.length}, minmax(0, 1fr));"` : '';
+
                 btn.innerHTML = `
                     <div class="leader-card-head">
                         <div class="leader-card-title-wrap">
@@ -3921,7 +4467,7 @@
                         </div>
                         <span class="leader-card-status ${statusClass}">${statusHtml}</span>
                     </div>
-                    <div class="leader-card-numbers">${numsHtml}</div>
+                    <div class="leader-card-numbers"${colsStyle}>${numsHtml}</div>
                 `;
                 fragment.appendChild(btn);
             });
@@ -3939,6 +4485,7 @@
 
             const rankedGroupCards = groupCards.map(card => {
                 const missing = calculateMissing(card.numbers);
+                const nearThreshold = getNearWinThreshold(card.numbers.length);
                 if (missing === 0) {
                     winnersCount++;
                     if (!announcedWinners.has(card.id)) {
@@ -3947,7 +4494,7 @@
                     }
                 } else {
                     announcedWinners.delete(card.id);
-                    if (missing <= 3) nearWinsCount++;
+                    if (missing <= nearThreshold) nearWinsCount++;
                 }
                 return { card, missing };
             }).sort((a, b) => {
@@ -3997,8 +4544,10 @@
                         ? `<button type="button" class="card-remove-btn" data-remove-id="${safeId}" aria-label="Remover cartela de ${safeName}" title="Remover cartela"><svg class="icon icon-xs" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M261-120q-24.75 0-42.37-17.63Q201-155.25 201-180v-570h-41v-60h188v-30h264v30h188v60h-41v570q0 24-18 42t-42 18H261Zm438-630H261v570h438v-570ZM367-266h60v-399h-60v399Zm166 0h60v-399h-60v399ZM261-750v570-570Z"/></svg></button>`
                         : '';
 
+                    const nearThreshold = getNearWinThreshold(card.numbers.length);
                     const missingText = isWinner ? 'Completa' : `Restam ${missing}`;
-                    const missingClass = `bingo-card-missing${missing > 0 && missing <= 3 ? ' near-win' : ''}`;
+                    const missingClass = `bingo-card-missing${missing > 0 && missing <= nearThreshold ? ' near-win' : ''}`;
+                    const colsStyle = card.numbers.length < 5 ? ` style="grid-template-columns: repeat(${card.numbers.length}, minmax(0, 1fr));"` : '';
 
                     cardEl.innerHTML = `
                         <div class="bingo-card-header">
@@ -4008,7 +4557,7 @@
                                 ${removeBtnHtml}
                             </div>
                         </div>
-                        <div class="bingo-card-numbers">${numbersHtml}</div>
+                        <div class="bingo-card-numbers"${colsStyle}>${numbersHtml}</div>
                         ${isWinner ? `<div class="winning-banner">${createTrophySvg('icon icon-xs')}<span>BINGO</span></div>` : ''}
                     `;
                     fragment.appendChild(cardEl);
@@ -4042,8 +4591,12 @@
             cardsSummaryLine.appendChild(nearSpan);
 
             // Abas e badge no header
+            const isCustomGame = gameType === 'custom';
+            filterAllBtn.hidden = isCustomGame;
             filterAllBtn.textContent = `Todas (${cardsData.length + customCards.length})`;
-            filterCustomBtn.textContent = `Só Jogadores (${customCards.length})`;
+            filterCustomBtn.textContent = isCustomGame
+                ? `Jogadores (${customCards.length})`
+                : `Só Jogadores (${customCards.length})`;
 
             if (customCards.length > 0) {
                 headerPlayersBadge.textContent = String(customCards.length);
@@ -4054,7 +4607,7 @@
 
             // Total discreto no topo (fonte única do total de cartelas)
             const totalInGroup = groupCards.length;
-            if (groupFilter === 'all') {
+            if (isCustomGame || groupFilter === 'all') {
                 scrollCueTitleEl.textContent = totalInGroup === 1
                     ? '1 cartela'
                     : `${totalInGroup} cartelas`;
@@ -4069,12 +4622,27 @@
         }
 
         function updateControls() {
+            const cfg = getActiveGameConfig();
+            const isCustomGame = cfg.isCustom;
             const count = drawnSet.size;
             counterValEl.textContent = String(count);
+            counterMaxEl.textContent = String(cfg.maxDraws);
+            progressEl.max = cfg.maxDraws;
             progressEl.value = count;
 
             const isSorteio = currentMode === 'sorteio';
-            presenterModeLabel.textContent = isSorteio ? '· Sorteio' : '· Manual';
+            presenterHeading.textContent = isCustomGame ? 'Personalizado' : 'Bingo Padrão';
+            presenterModeLabel.textContent = isCustomGame
+                ? `· ${cfg.min}–${cfg.max} · ${isSorteio ? 'Sorteio' : 'Manual'}`
+                : (isSorteio ? '· Sorteio' : '· Manual');
+
+            gameTypeStandardBtn.setAttribute('aria-checked', !isCustomGame ? 'true' : 'false');
+            gameTypeCustomBtn.setAttribute('aria-checked', isCustomGame ? 'true' : 'false');
+            customModeBadgeEl.textContent = isCustomGame
+                ? `${customConfig.min}–${customConfig.max} · ${customConfig.maxDraws}b`
+                : 'Configurar';
+            editCustomGameBtn.classList.toggle('hidden-control', !isCustomGame);
+
             modeSorteioBtn.setAttribute('aria-checked', isSorteio ? 'true' : 'false');
             modeManualBtn.setAttribute('aria-checked', !isSorteio ? 'true' : 'false');
 
@@ -4082,22 +4650,25 @@
             boardHintEl.classList.toggle('hidden-control', isSorteio);
             undoBtn.classList.toggle('hidden-control', isSorteio);
 
-            const drawText = count >= TOTAL_BALLS ? 'Concluído' : 'Sortear bola';
+            const drawText = count >= cfg.maxDraws ? 'Concluído' : 'Sortear bola';
             drawBtn.setAttribute('aria-label', drawText);
-            drawBtn.setAttribute('title', count >= TOTAL_BALLS ? 'Concluído' : 'Sortear');
+            drawBtn.setAttribute('title', count >= cfg.maxDraws ? 'Concluído' : 'Sortear');
             undoBtn.setAttribute('aria-disabled', drawnBalls.length === 0 ? 'true' : 'false');
 
             shareCustomCountEl.textContent = String(customCards.length);
             shareCustomCardsBtn.disabled = customCards.length === 0;
 
             if (activeView === 'presenter') {
-                document.title = isSorteio
-                    ? 'Bingo — Sorteio'
-                    : 'Bingo — Manual';
+                document.title = isCustomGame
+                    ? `Personalizado (${cfg.min}–${cfg.max}) — ${isSorteio ? 'Sorteio' : 'Manual'}`
+                    : (isSorteio ? 'Bingo Padrão — Sorteio' : 'Bingo Padrão — Manual');
             }
 
             filterButtons.forEach(btn => {
-                btn.setAttribute('aria-pressed', btn.dataset.group === groupFilter ? 'true' : 'false');
+                const pressed = isCustomGame
+                    ? btn.dataset.group === 'custom'
+                    : btn.dataset.group === groupFilter;
+                btn.setAttribute('aria-pressed', pressed ? 'true' : 'false');
             });
         }
 
@@ -4134,14 +4705,20 @@
         }
 
         function drawBall() {
-            if (drawnSet.size >= TOTAL_BALLS) {
+            const cfg = getActiveGameConfig();
+            if (drawnSet.size >= cfg.maxDraws) {
                 openEndDialog();
                 return;
             }
 
             const remaining = [];
-            for (let i = 1; i <= TOTAL_BALLS; i++) {
+            for (let i = cfg.min; i <= cfg.max; i++) {
                 if (!drawnSet.has(i)) remaining.push(i);
+            }
+
+            if (remaining.length === 0) {
+                openEndDialog();
+                return;
             }
 
             const randomIndex = Math.floor(Math.random() * remaining.length);
@@ -4152,18 +4729,24 @@
             savePresenterState();
             updateUI(`Bola sorteada: ${newBall}.`);
 
-            if (drawnSet.size === TOTAL_BALLS) {
+            if (drawnSet.size >= cfg.maxDraws) {
                 openEndDialog();
             }
         }
 
         function toggleBall(num) {
+            const cfg = getActiveGameConfig();
+            if (num < cfg.min || num > cfg.max) return;
             if (drawnSet.has(num)) {
                 drawnSet.delete(num);
                 drawnBalls = drawnBalls.filter(b => b !== num);
                 savePresenterState();
                 updateUI(`Bola ${num} desmarcada.`);
             } else {
+                if (drawnSet.size >= cfg.maxDraws) {
+                    announce(`Limite de ${cfg.maxDraws} ${cfg.maxDraws === 1 ? 'número sorteado' : 'números sorteados'} atingido. Desmarque algum antes de marcar outro.`);
+                    return;
+                }
                 drawnSet.add(num);
                 drawnBalls.push(num);
                 savePresenterState();
@@ -4186,7 +4769,7 @@
             if (clearCustom) {
                 customCards = [];
                 nextCustomSeq = 1;
-                if (groupFilter === 'custom') {
+                if (gameType !== 'custom' && groupFilter === 'custom') {
                     groupFilter = 'all';
                 }
             }
@@ -4195,13 +4778,23 @@
         }
 
         function openEndDialog() {
+            const cfg = getActiveGameConfig();
             const winnersCount = getAllPresenterCards()
                 .filter(matchesGroup)
                 .filter(card => calculateMissing(card.numbers) === 0).length;
 
-            endDialogSummary.textContent = winnersCount > 0
-                ? `As 90 bolas já saíram. Cartelas premiadas no filtro atual: ${winnersCount}.`
+            const ballLabel = cfg.maxDraws === 1 ? 'número foi sorteado' : 'números foram sorteados';
+            endDialogTitle.textContent = cfg.isCustom
+                ? `Limite de ${cfg.maxDraws} ${ballLabel}`
+                : 'Todas as bolas foram sorteadas';
+
+            const baseSummary = cfg.isCustom
+                ? `Os ${cfg.maxDraws} ${cfg.maxDraws === 1 ? 'número permitido já saiu' : 'números permitidos já saíram'} (intervalo ${cfg.min}–${cfg.max}).`
                 : 'As 90 bolas do quadro já saíram.';
+
+            endDialogSummary.textContent = winnersCount > 0
+                ? `${baseSummary} Cartelas premiadas: ${winnersCount}.`
+                : baseSummary;
             endDialog.showModal();
         }
 
@@ -4318,26 +4911,37 @@
             }
 
             scannerCooldownUntil = now + 1500;
+            const cfg = getActiveGameConfig();
+            const incompatible = parsed.cards.filter(c => !isCardCompatibleWithConfig(c.numbers, cfg));
+            const compatible = parsed.cards.filter(c => isCardCompatibleWithConfig(c.numbers, cfg));
+
+            if (compatible.length === 0) {
+                const modeLabel = cfg.isCustom ? `Personalizado (${cfg.min}–${cfg.max})` : 'Bingo Padrão (1–90)';
+                setScannerFeedback(`QR incompatível com o modo ${modeLabel}: esperado ${cfg.cardSize} ${cfg.cardSize === 1 ? 'número' : 'números'} entre ${cfg.min} e ${cfg.max}.`, 'error');
+                return;
+            }
+
             if (parsed.type === 'batch') {
-                const { added, duplicatesCount } = addScannedBatch(parsed.cards);
+                const { added, duplicatesCount } = addScannedBatch(compatible);
                 const partTag = parsed.totalParts > 1 ? ` (Parte ${parsed.part}/${parsed.totalParts})` : '';
+                const ignNote = incompatible.length > 0 ? ` (${incompatible.length} incompatíveis ignoradas)` : '';
                 if (added.length === 0) {
-                    setScannerFeedback(`Todas as ${duplicatesCount} cartelas deste QR já estavam adicionadas${partTag}.`, 'warning');
+                    setScannerFeedback(`Todas as ${duplicatesCount} cartelas compatíveis deste QR já estavam adicionadas${partTag}${ignNote}.`, 'warning');
                     updateScannerSessionUI();
                 } else {
                     playBeep();
                     added.forEach(c => scannerSessionNames.push(c.name));
                     const dupNote = duplicatesCount > 0 ? ` (${duplicatesCount} já existiam)` : '';
                     const msg = added.length === 1
-                        ? `1 cartela importada${partTag}: ${added[0].name}${dupNote}.`
-                        : `${added.length} cartelas importadas${partTag}${dupNote}!`;
+                        ? `1 cartela importada${partTag}: ${added[0].name}${dupNote}${ignNote}.`
+                        : `${added.length} cartelas importadas${partTag}${dupNote}${ignNote}!`;
                     setScannerFeedback(msg, 'success');
                     updateScannerSessionUI();
                 }
                 return;
             }
 
-            const result = addScannedCard(parsed.cards[0]);
+            const result = addScannedCard(compatible[0]);
             if (result.status === 'duplicate') {
                 setScannerFeedback(`Cartela de ${result.card.name} já foi adicionada.`, 'warning');
                 updateScannerSessionUI();
@@ -4449,8 +5053,12 @@
         // PLAYER LOGIC
         // =========================================================
         function initPlayerPickerBoard() {
+            const cfg = getActiveGameConfig();
+            playerPickerBoard.classList.toggle('compact-3digits', cfg.max >= 100);
+            playerPickerBoard.setAttribute('aria-label', `Escolha ${cfg.cardSize} ${cfg.cardSize === 1 ? 'número' : 'números'} de ${cfg.min} a ${cfg.max}`);
+
             const fragment = document.createDocumentFragment();
-            for (let i = 1; i <= TOTAL_BALLS; i++) {
+            for (let i = cfg.min; i <= cfg.max; i++) {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'picker-ball';
@@ -4475,20 +5083,27 @@
         }
 
         function renderPlayerBuilder() {
+            const cfg = getActiveGameConfig();
+            const draftNums = getActiveDraftNumbers();
             playerNameInput.value = playerState.draftName;
-            const selectedSet = new Set(playerState.draftNumbers);
 
+            const numWord = cfg.cardSize === 1 ? 'número' : 'números';
+            playerModeSummaryEl.textContent = cfg.isCustom
+                ? `Personalizado · ${cfg.min} a ${cfg.max} · ${cfg.cardSize} ${numWord}`
+                : `Bingo Padrão · 1 a ${TOTAL_BALLS} · ${CARD_NUMBERS_COUNT} números`;
+
+            const selectedSet = new Set(draftNums);
             const buttons = playerPickerBoard.querySelectorAll('.picker-ball');
             buttons.forEach(btn => {
                 const num = Number(btn.dataset.num);
                 btn.setAttribute('aria-pressed', selectedSet.has(num) ? 'true' : 'false');
             });
 
-            playerSelectedCountEl.textContent = `${playerState.draftNumbers.length} / ${CARD_NUMBERS_COUNT}`;
-            playerClearBtn.classList.toggle('hidden-control', playerState.draftNumbers.length === 0);
+            playerSelectedCountEl.textContent = `${draftNums.length} / ${cfg.cardSize}`;
+            playerClearBtn.classList.toggle('hidden-control', draftNums.length === 0);
 
-            if (playerState.draftNumbers.length > 0) {
-                const sorted = [...playerState.draftNumbers].sort((a, b) => a - b)
+            if (draftNums.length > 0) {
+                const sorted = [...draftNums].sort((a, b) => a - b)
                     .map(n => String(n).padStart(2, '0'))
                     .join(', ');
                 playerSelectedPreviewText.textContent = `Selecionados: ${sorted}`;
@@ -4500,36 +5115,41 @@
         }
 
         function toggleDraftNumber(num) {
-            const idx = playerState.draftNumbers.indexOf(num);
+            const cfg = getActiveGameConfig();
+            const draftNums = [...getActiveDraftNumbers()];
+            const idx = draftNums.indexOf(num);
             if (idx >= 0) {
-                playerState.draftNumbers.splice(idx, 1);
+                draftNums.splice(idx, 1);
                 showPlayerFormMessage('', 'error');
             } else {
-                if (playerState.draftNumbers.length >= CARD_NUMBERS_COUNT) {
-                    showPlayerFormMessage('Você já escolheu 15 números. Desmarque algum antes de escolher outro.', 'info');
+                if (draftNums.length >= cfg.cardSize) {
+                    showPlayerFormMessage(`Você já escolheu ${cfg.cardSize} ${cfg.cardSize === 1 ? 'número' : 'números'}. Desmarque algum antes de escolher outro.`, 'info');
                     return;
                 }
-                playerState.draftNumbers.push(num);
-                playerState.draftNumbers.sort((a, b) => a - b);
+                draftNums.push(num);
+                draftNums.sort((a, b) => a - b);
                 showPlayerFormMessage('', 'error');
             }
+            setActiveDraftNumbers(draftNums);
             savePlayerState();
             renderPlayerBuilder();
         }
 
         function completeDraftRandomly() {
+            const cfg = getActiveGameConfig();
+            const draftNums = getActiveDraftNumbers();
             const currentSet = new Set(
-                playerState.draftNumbers.length >= CARD_NUMBERS_COUNT ? [] : playerState.draftNumbers
+                draftNums.length >= cfg.cardSize ? [] : draftNums
             );
             const pool = [];
-            for (let i = 1; i <= TOTAL_BALLS; i++) {
+            for (let i = cfg.min; i <= cfg.max; i++) {
                 if (!currentSet.has(i)) pool.push(i);
             }
-            while (currentSet.size < CARD_NUMBERS_COUNT && pool.length > 0) {
+            while (currentSet.size < cfg.cardSize && pool.length > 0) {
                 const pickIdx = Math.floor(Math.random() * pool.length);
                 currentSet.add(pool.splice(pickIdx, 1)[0]);
             }
-            playerState.draftNumbers = Array.from(currentSet).sort((a, b) => a - b);
+            setActiveDraftNumbers(Array.from(currentSet).sort((a, b) => a - b));
             showPlayerFormMessage('', 'error');
             savePlayerState();
             renderPlayerBuilder();
@@ -4572,7 +5192,9 @@
         }
 
         function renderPlayerQrPage(activeCard) {
-            const totalCards = playerState.cards.length;
+            const cfg = getActiveGameConfig();
+            const activeCards = getActivePlayerCards();
+            const totalCards = activeCards.length;
             if (totalCards === 0) {
                 playerQrState = null;
                 playerQrCacheKey = '';
@@ -4585,9 +5207,9 @@
                 return;
             }
 
-            const cacheKey = playerState.cards.map(c => c.id).join(',');
+            const cacheKey = `${gameType}:${cfg.min}-${cfg.max}:${cfg.cardSize}:${activeCards.map(c => c.id).join(',')}`;
             if (cacheKey !== playerQrCacheKey || !playerQrState) {
-                playerQrState = buildBatchQrPayloads(playerState.cards);
+                playerQrState = buildBatchQrPayloads(activeCards, 1100, cfg);
                 playerQrCacheKey = cacheKey;
                 playerQrPageIndex = 0;
             }
@@ -4632,10 +5254,13 @@
             }
 
             if (totalCards === 1) {
-                const singleCard = activeCard || playerState.cards[0];
+                const singleCard = activeCard || activeCards[0];
+                const cols = Math.min(5, singleCard.numbers.length);
                 playerQrCardsList.hidden = true;
                 playerQrCardsList.innerHTML = '';
                 playerQrNumbersGrid.hidden = false;
+                playerQrNumbersGrid.setAttribute('aria-label', `${singleCard.numbers.length} ${singleCard.numbers.length === 1 ? 'número' : 'números'} da cartela`);
+                playerQrNumbersGrid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
                 playerQrNumbersGrid.innerHTML = '';
                 const summaryFrag = document.createDocumentFragment();
                 singleCard.numbers.forEach(num => {
@@ -4690,7 +5315,7 @@
         function openShareCardsDialog() {
             if (customCards.length === 0) return;
             closePopoverSafe(presenterOptionsPopover);
-            shareState = buildBatchQrPayloads(customCards);
+            shareState = buildBatchQrPayloads(customCards, 1100, getActiveGameConfig());
             if (!shareState || shareState.payloads.length === 0) return;
             sharePageIndex = 0;
             renderShareCardsPage();
@@ -4698,12 +5323,14 @@
         }
 
         function getSelectedPlayerCard() {
-            if (playerState.cards.length === 0) return null;
-            return playerState.cards.find(c => c.id === playerState.selectedCardId) || playerState.cards[0];
+            const activeCards = getActivePlayerCards();
+            if (activeCards.length === 0) return null;
+            const selectedId = getActiveSelectedCardId();
+            return activeCards.find(c => c.id === selectedId) || activeCards[0];
         }
 
         function askDeletePlayerCard(cardId) {
-            const card = playerState.cards.find(c => c.id === cardId);
+            const card = getActivePlayerCards().find(c => c.id === cardId);
             if (!card) return;
             closePopoverSafe(playerCardMenuPopover);
             pendingDeletePlayerCardId = card.id;
@@ -4712,10 +5339,15 @@
         }
 
         function renderPlayerCardsView() {
-            const hasCards = playerState.cards.length > 0;
+            const cfg = getActiveGameConfig();
+            const activeCards = getActivePlayerCards();
+            const hasCards = activeCards.length > 0;
             playerEmptySavedEl.hidden = hasCards;
             playerSavedWorkspaceEl.hidden = !hasCards;
             if (!hasCards) {
+                playerEmptySavedDesc.textContent = cfg.isCustom
+                    ? `Monte sua primeira cartela com ${cfg.cardSize} ${cfg.cardSize === 1 ? 'número' : 'números'} entre ${cfg.min} e ${cfg.max} para gerar o QR Code.`
+                    : 'Monte sua primeira cartela com 15 números para gerar o QR Code e acompanhar o sorteio.';
                 playerQrState = null;
                 playerQrCacheKey = '';
                 playerQrPageIndex = 0;
@@ -4723,15 +5355,16 @@
             }
 
             const activeCard = getSelectedPlayerCard();
-            playerState.selectedCardId = activeCard.id;
+            setActiveSelectedCardId(activeCard.id);
 
             // Lista de cartelas (abas no mobile, sidebar no desktop, sem lixeiras repetidas)
             playerSavedListEl.innerHTML = '';
             const listFragment = document.createDocumentFragment();
-            playerState.cards.forEach(card => {
+            activeCards.forEach(card => {
                 const isSelected = card.id === activeCard.id;
                 const markedCount = card.markedNumbers.length;
-                const isBingo = markedCount === CARD_NUMBERS_COUNT;
+                const totalNums = card.numbers.length;
+                const isBingo = markedCount === totalNums;
 
                 const tabBtn = document.createElement('button');
                 tabBtn.type = 'button';
@@ -4752,12 +5385,12 @@
 
                 const subMobile = document.createElement('span');
                 subMobile.className = 'saved-card-sub-mobile';
-                subMobile.textContent = `· ${markedCount}/15`;
+                subMobile.textContent = `· ${markedCount}/${totalNums}`;
                 tabBtn.appendChild(subMobile);
 
                 const subDesktop = document.createElement('span');
                 subDesktop.className = 'saved-card-sub-desktop';
-                subDesktop.textContent = `${markedCount} / 15 marcados`;
+                subDesktop.textContent = `${markedCount} / ${totalNums} marcados`;
                 tabBtn.appendChild(subDesktop);
 
                 listFragment.appendChild(tabBtn);
@@ -4766,7 +5399,7 @@
 
             // Cabeçalho da cartela ativa
             const isPlay = playerState.cardViewMode === 'play';
-            const totalCards = playerState.cards.length;
+            const totalCards = activeCards.length;
             playerDetailNameEl.textContent = isPlay || totalCards === 1 ? activeCard.name : 'Todas as cartelas';
             const hideCardMenu = !isPlay && totalCards > 1;
             if (hideCardMenu) closePopoverSafe(playerCardMenuPopover);
@@ -4784,13 +5417,17 @@
             // Aba Marcar
             const markedSet = new Set(activeCard.markedNumbers);
             const markedCount = markedSet.size;
-            const isBingo = markedCount === CARD_NUMBERS_COUNT;
+            const totalNums = activeCard.numbers.length;
+            const isBingo = markedCount === totalNums;
 
             playerMarkedCountEl.textContent = String(markedCount);
+            playerMarkedTotalEl.textContent = String(totalNums);
             playerClearMarksBtn.disabled = markedCount === 0;
             playerPlayPanel.classList.toggle('winning-card', isBingo);
             playerBingoBanner.classList.toggle('hidden-control', !isBingo);
 
+            const playCols = Math.min(5, totalNums);
+            playerPlayGrid.style.gridTemplateColumns = `repeat(${playCols}, minmax(0, 1fr))`;
             playerPlayGrid.innerHTML = '';
             const playFrag = document.createDocumentFragment();
             activeCard.numbers.forEach(num => {
@@ -4808,14 +5445,15 @@
         }
 
         function renderPlayerView() {
+            const activeCards = getActivePlayerCards();
             const isCardsTab = playerState.activeTab === 'cards';
             playerHeading.textContent = isCardsTab ? 'Minhas Cartelas' : 'Nova Cartela';
 
             if (isCardsTab) {
                 playerSwitchTabBtn.textContent = '+ Nova';
                 playerSwitchTabBtn.classList.remove('hidden-control');
-            } else if (playerState.cards.length > 0) {
-                playerSwitchTabBtn.textContent = `Minhas (${playerState.cards.length})`;
+            } else if (activeCards.length > 0) {
+                playerSwitchTabBtn.textContent = `Minhas (${activeCards.length})`;
                 playerSwitchTabBtn.classList.remove('hidden-control');
             } else {
                 playerSwitchTabBtn.classList.add('hidden-control');
@@ -4865,15 +5503,164 @@
         presenterHomeBtn.addEventListener('click', () => showView('home'));
         playerHomeBtn.addEventListener('click', () => showView('home'));
 
-        // Event Delegation no quadro 9x10 (Apresentador)
+        // Event Delegation no quadro (Apresentador)
         boardEl.addEventListener('click', (e) => {
             if (currentMode !== 'manual') return;
             const btn = e.target.closest('.board-ball');
             if (!btn) return;
             const num = Number(btn.dataset.ball);
-            if (Number.isInteger(num) && num >= 1 && num <= TOTAL_BALLS) {
+            const cfg = getActiveGameConfig();
+            if (Number.isInteger(num) && num >= cfg.min && num <= cfg.max) {
                 toggleBall(num);
             }
+        });
+
+        function showCustomDialogError(text) {
+            if (!text) {
+                customGameError.textContent = '';
+                customGameError.classList.add('hidden-control');
+                return;
+            }
+            customGameError.textContent = text;
+            customGameError.classList.remove('hidden-control');
+        }
+
+        function updateCustomDialogHints() {
+            const minVal = Number.parseInt(customMinInput.value, 10);
+            const maxVal = Number.parseInt(customMaxInput.value, 10);
+            if (!Number.isInteger(minVal) || !Number.isInteger(maxVal) || minVal < 1 || maxVal > 999 || maxVal <= minVal) {
+                customDrawsHint.textContent = 'Informe um intervalo válido entre 1 e 999 (final maior que inicial).';
+                customCardSizeHint.textContent = 'De 1 até 30 números (limitado à quantidade sorteada).';
+                customResetWarning.classList.add('hidden-control');
+                return;
+            }
+            const rangeSize = maxVal - minVal + 1;
+            customMaxDrawsInput.max = String(rangeSize);
+            customDrawsHint.textContent = `Disponíveis no intervalo: ${rangeSize} números.`;
+
+            const drawsVal = Number.parseInt(customMaxDrawsInput.value, 10);
+            const effectiveDraws = Number.isInteger(drawsVal) ? Math.max(1, Math.min(rangeSize, drawsVal)) : rangeSize;
+            const maxCardSize = Math.min(30, effectiveDraws);
+            customCardSizeInput.max = String(maxCardSize);
+            customCardSizeHint.textContent = `De 1 até ${maxCardSize} ${maxCardSize === 1 ? 'número' : 'números'} (limitado à quantidade sorteada).`;
+
+            const cardVal = Number.parseInt(customCardSizeInput.value, 10);
+            const willChangeShape = gameType === 'custom' && (
+                minVal !== customConfig.min ||
+                maxVal !== customConfig.max ||
+                (Number.isInteger(cardVal) && cardVal !== customConfig.cardSize)
+            );
+            const hasActiveData = presenterSessions.custom.drawnBalls.length > 0
+                || presenterSessions.custom.customCards.length > 0
+                || playerState.customCards.length > 0
+                || (gameType === 'custom' && (drawnBalls.length > 0 || customCards.length > 0));
+            customResetWarning.classList.toggle('hidden-control', !(willChangeShape && hasActiveData));
+        }
+
+        function openCustomGameDialog() {
+            closePopoverSafe(presenterOptionsPopover);
+            showCustomDialogError('');
+            customMinInput.value = String(customConfig.min);
+            customMaxInput.value = String(customConfig.max);
+            customMaxDrawsInput.value = String(customConfig.maxDraws);
+            customCardSizeInput.value = String(customConfig.cardSize);
+            customSwitchStandardBtn.classList.toggle('hidden-control', gameType !== 'custom');
+            updateCustomDialogHints();
+            customGameDialog.showModal();
+        }
+
+        gameTypeStandardBtn.addEventListener('click', () => {
+            closePopoverSafe(presenterOptionsPopover);
+            if (gameType !== 'standard') {
+                setGameType('standard', 'Modo Bingo Padrão ativado.');
+            }
+        });
+
+        gameTypeCustomBtn.addEventListener('click', () => {
+            closePopoverSafe(presenterOptionsPopover);
+            if (gameType !== 'custom') {
+                if (presenterSessions.custom.drawnBalls.length > 0 || presenterSessions.custom.customCards.length > 0) {
+                    setGameType('custom', `Modo Personalizado ativado (${customConfig.min} a ${customConfig.max}).`);
+                } else {
+                    openCustomGameDialog();
+                }
+            }
+        });
+
+        editCustomGameBtn.addEventListener('click', openCustomGameDialog);
+        playerChangeModeBtn.addEventListener('click', openCustomGameDialog);
+
+        [customMinInput, customMaxInput, customMaxDrawsInput, customCardSizeInput].forEach(inp => {
+            inp.addEventListener('input', () => {
+                showCustomDialogError('');
+                updateCustomDialogHints();
+            });
+        });
+
+        customGameCancelBtn.addEventListener('click', () => {
+            customGameDialog.close('cancel');
+        });
+
+        customSwitchStandardBtn.addEventListener('click', () => {
+            customGameDialog.close('standard');
+            setGameType('standard', 'Modo Bingo Padrão ativado.');
+        });
+
+        customGameForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const rawMin = Number.parseInt(customMinInput.value, 10);
+            const rawMax = Number.parseInt(customMaxInput.value, 10);
+            const rawDraws = Number.parseInt(customMaxDrawsInput.value, 10);
+            const rawCardSize = Number.parseInt(customCardSizeInput.value, 10);
+
+            if (!Number.isInteger(rawMin) || !Number.isInteger(rawMax)) {
+                showCustomDialogError('Informe números inteiros para o intervalo.');
+                return;
+            }
+            if (rawMin < 1 || rawMax > 999 || rawMax <= rawMin) {
+                showCustomDialogError('O intervalo deve ficar entre 1 e 999, com o número final maior que o inicial.');
+                return;
+            }
+            const rangeSize = rawMax - rawMin + 1;
+            if (!Number.isInteger(rawDraws) || rawDraws < 1 || rawDraws > rangeSize) {
+                showCustomDialogError(`A quantidade sorteada deve estar entre 1 e ${rangeSize}.`);
+                return;
+            }
+            const maxCardSize = Math.min(30, rawDraws);
+            if (!Number.isInteger(rawCardSize) || rawCardSize < 1 || rawCardSize > maxCardSize) {
+                showCustomDialogError(`Os números por cartela devem estar entre 1 e ${maxCardSize}.`);
+                return;
+            }
+
+            syncRuntimeToSession();
+            const prevCfg = customConfig;
+            const nextCfg = { min: rawMin, max: rawMax, maxDraws: rawDraws, cardSize: rawCardSize };
+            const rangeChanged = nextCfg.min !== prevCfg.min || nextCfg.max !== prevCfg.max;
+            const cardSizeChanged = nextCfg.cardSize !== prevCfg.cardSize;
+
+            customConfig = nextCfg;
+
+            if (rangeChanged || cardSizeChanged) {
+                if (rangeChanged) {
+                    presenterSessions.custom.drawnBalls = [];
+                    playerState.customDraftNumbers = [];
+                }
+                presenterSessions.custom.customCards = presenterSessions.custom.customCards.filter(c => isCardCompatibleWithConfig(c.numbers, nextCfg));
+                playerState.customCards = playerState.customCards.filter(c => isCardCompatibleWithConfig(c.numbers, nextCfg));
+                if (playerState.customCards.length > 0 && !playerState.customCards.some(c => c.id === playerState.selectedCustomCardId)) {
+                    playerState.selectedCustomCardId = playerState.customCards[0].id;
+                } else if (playerState.customCards.length === 0) {
+                    playerState.selectedCustomCardId = null;
+                }
+                if (rangeChanged || cardSizeChanged) {
+                    playerState.customDraftNumbers = sanitizeDraftNumbers(playerState.customDraftNumbers, nextCfg);
+                }
+            } else if (presenterSessions.custom.drawnBalls.length > nextCfg.maxDraws) {
+                presenterSessions.custom.drawnBalls = presenterSessions.custom.drawnBalls.slice(0, nextCfg.maxDraws);
+            }
+
+            customGameDialog.close('apply');
+            setGameType('custom', `Modo Personalizado configurado: ${nextCfg.min} a ${nextCfg.max}, até ${nextCfg.maxDraws} sorteados.`);
         });
 
         modeSorteioBtn.addEventListener('click', () => setMode('sorteio'));
@@ -5021,7 +5808,8 @@
             const btn = e.target.closest('.picker-ball');
             if (!btn) return;
             const num = Number(btn.dataset.num);
-            if (Number.isInteger(num) && num >= 1 && num <= TOTAL_BALLS) {
+            const cfg = getActiveGameConfig();
+            if (Number.isInteger(num) && num >= cfg.min && num <= cfg.max) {
                 toggleDraftNumber(num);
             }
         });
@@ -5036,7 +5824,7 @@
         playerRandomBtn.addEventListener('click', completeDraftRandomly);
 
         playerClearBtn.addEventListener('click', () => {
-            playerState.draftNumbers = [];
+            setActiveDraftNumbers([]);
             showPlayerFormMessage('', 'error');
             savePlayerState();
             renderPlayerBuilder();
@@ -5044,6 +5832,8 @@
 
         playerCardForm.addEventListener('submit', (e) => {
             e.preventDefault();
+            const cfg = getActiveGameConfig();
+            const draftNums = getActiveDraftNumbers();
             const cleanName = sanitizePlayerName(playerNameInput.value);
             if (!cleanName) {
                 playerNameInput.setAttribute('aria-invalid', 'true');
@@ -5051,9 +5841,9 @@
                 playerNameInput.focus();
                 return;
             }
-            if (playerState.draftNumbers.length !== CARD_NUMBERS_COUNT) {
-                const missing = CARD_NUMBERS_COUNT - playerState.draftNumbers.length;
-                showPlayerFormMessage(`Escolha mais ${missing} ${missing === 1 ? 'número' : 'números'} para completar 15 bolas.`, 'error');
+            if (draftNums.length !== cfg.cardSize) {
+                const missing = cfg.cardSize - draftNums.length;
+                showPlayerFormMessage(`Escolha mais ${missing} ${missing === 1 ? 'número' : 'números'} para completar ${cfg.cardSize} ${cfg.cardSize === 1 ? 'bola' : 'bolas'}.`, 'error');
                 return;
             }
 
@@ -5061,20 +5851,22 @@
             showPlayerFormMessage('', 'error');
 
             const newCard = {
-                id: `P${playerState.nextLocalSeq++}`,
+                id: `${cfg.isCustom ? 'PC' : 'P'}${playerState.nextLocalSeq++}`,
                 name: cleanName,
-                numbers: [...playerState.draftNumbers].sort((a, b) => a - b),
+                numbers: [...draftNums].sort((a, b) => a - b),
                 markedNumbers: []
             };
-            playerState.cards.unshift(newCard);
-            playerState.selectedCardId = newCard.id;
-            playerState.draftNumbers = [];
+            const list = [...getActivePlayerCards()];
+            list.unshift(newCard);
+            setActivePlayerCards(list);
+            setActiveSelectedCardId(newCard.id);
+            setActiveDraftNumbers([]);
             playerState.draftName = '';
             playerState.activeTab = 'cards';
             playerState.cardViewMode = 'qr';
             savePlayerState();
             renderPlayerView();
-            const totalSaved = playerState.cards.length;
+            const totalSaved = list.length;
             announce(totalSaved === 1
                 ? `Cartela de ${cleanName} salva com sucesso. QR Code pronto para leitura.`
                 : `Cartela de ${cleanName} salva com sucesso. QR Code atualizado com todas as ${totalSaved} cartelas.`);
@@ -5084,8 +5876,8 @@
             const tab = e.target.closest('.saved-card-tab');
             if (!tab) return;
             const id = tab.dataset.cardId;
-            if (!id || id === playerState.selectedCardId) return;
-            playerState.selectedCardId = id;
+            if (!id || id === getActiveSelectedCardId()) return;
+            setActiveSelectedCardId(id);
             savePlayerState();
             renderPlayerCardsView();
         });
@@ -5093,7 +5885,8 @@
         function updatePlayerPlayMetrics(activeCard) {
             const markedSet = new Set(activeCard.markedNumbers);
             const markedCount = markedSet.size;
-            const isBingo = markedCount === CARD_NUMBERS_COUNT;
+            const totalNums = activeCard.numbers.length;
+            const isBingo = markedCount === totalNums;
 
             playerMarkedCountEl.textContent = String(markedCount);
             playerClearMarksBtn.disabled = markedCount === 0;
@@ -5104,8 +5897,8 @@
             if (activeTab) {
                 const subM = activeTab.querySelector('.saved-card-sub-mobile');
                 const subD = activeTab.querySelector('.saved-card-sub-desktop');
-                if (subM) subM.textContent = `· ${markedCount}/15`;
-                if (subD) subD.textContent = `${markedCount} / 15 marcados`;
+                if (subM) subM.textContent = `· ${markedCount}/${totalNums}`;
+                if (subD) subD.textContent = `${markedCount} / ${totalNums} marcados`;
                 let dot = activeTab.querySelector('.saved-card-bingo-dot');
                 if (isBingo && !dot) {
                     dot = document.createElement('span');
@@ -5136,7 +5929,7 @@
             cell.setAttribute('aria-pressed', willMark ? 'true' : 'false');
             savePlayerState();
             updatePlayerPlayMetrics(activeCard);
-            if (currentMarked.size === CARD_NUMBERS_COUNT) {
+            if (currentMarked.size === activeCard.numbers.length) {
                 announce(`Bingo na cartela de ${activeCard.name}!`);
             }
         });
@@ -5192,12 +5985,14 @@
             const action = deletePlayerCardDialog.returnValue;
             deletePlayerCardDialog.returnValue = '';
             if (action === 'delete' && pendingDeletePlayerCardId) {
-                const target = playerState.cards.find(c => c.id === pendingDeletePlayerCardId);
-                playerState.cards = playerState.cards.filter(c => c.id !== pendingDeletePlayerCardId);
-                if (playerState.selectedCardId === pendingDeletePlayerCardId) {
-                    playerState.selectedCardId = playerState.cards.length > 0 ? playerState.cards[0].id : null;
+                const list = getActivePlayerCards();
+                const target = list.find(c => c.id === pendingDeletePlayerCardId);
+                const updated = list.filter(c => c.id !== pendingDeletePlayerCardId);
+                setActivePlayerCards(updated);
+                if (getActiveSelectedCardId() === pendingDeletePlayerCardId) {
+                    setActiveSelectedCardId(updated.length > 0 ? updated[0].id : null);
                 }
-                if (playerState.cards.length === 0) {
+                if (updated.length === 0) {
                     playerState.activeTab = 'builder';
                 }
                 savePlayerState();
