@@ -10,6 +10,29 @@
             if (savedScheme === 'light' || savedScheme === 'dark') {
                 document.querySelector('meta[name="color-scheme"]').content = savedScheme;
             }
+            var qs = new URLSearchParams(window.location.search);
+            var urlSeason = (qs.get('tema') || '').toLowerCase();
+            var prefSeason = localStorage.getItem('bingo_season_theme') || 'auto';
+            var effectiveSeason = 'default';
+            if (urlSeason === 'natal' || urlSeason === 'christmas') {
+                effectiveSeason = 'christmas';
+            } else if (urlSeason === 'anonovo' || urlSeason === 'newyear') {
+                effectiveSeason = 'newyear';
+            } else if (urlSeason === 'padrao' || urlSeason === 'default') {
+                effectiveSeason = 'default';
+            } else if (prefSeason === 'christmas' || prefSeason === 'newyear' || prefSeason === 'default') {
+                effectiveSeason = prefSeason;
+            } else {
+                var now = new Date();
+                var m = now.getMonth() + 1;
+                var d = now.getDate();
+                if (m === 12 && d >= 15 && d <= 25) {
+                    effectiveSeason = 'christmas';
+                } else if ((m === 12 && d >= 26) || (m === 1 && d <= 2)) {
+                    effectiveSeason = 'newyear';
+                }
+            }
+            document.documentElement.dataset.season = effectiveSeason;
         } catch (e) {}
     </script>
     <title>Bingo — Início</title>
@@ -62,6 +85,83 @@
             --radius-md: 10px;
             --radius-lg: 14px;
             --target-size: 36px;
+
+            --season-gold: #9c6d12;
+            --season-ribbon: none;
+        }
+
+        /* Tema Comemorativo: Natal (15/12 a 25/12) — WCAG AA >= 4.5:1 */
+        :root[data-season="christmas"] {
+            --bg-canvas: #f3efe7;
+            --bg-surface: #faf7f1;
+            --bg-subtle: #e9e2d5;
+            --bg-hover: #ded5c5;
+            --text-primary: #1a2e22;
+            --text-secondary: #3b4f42;
+            --text-muted: #4c5f53;
+            --border-hairline: #d7cebd;
+            --border-strong: #b9ae98;
+
+            --ink-solid: #1e5b3a;
+            --ink-on-solid: #f7faf8;
+            --cell-unmarked-bg: #ece6da;
+            --cell-marked-bg: #1e5b3a;
+            --cell-marked-text: #ffffff;
+
+            --accent: #a62626;
+            --accent-hover: #8c1d1d;
+            --on-accent: #ffffff;
+
+            --signal-win-bg: #f6e8c2;
+            --signal-win-text: #684107;
+            --signal-win-border: #c5933b;
+            --signal-near-bg: #f9e3e1;
+            --signal-near-text: #8a1f1a;
+            --signal-near-border: #d9938c;
+            --signal-ok-bg: #e1efe7;
+            --signal-ok-text: #14532d;
+            --signal-danger-text: #8a1f1a;
+            --signal-danger-bg: #a62626;
+
+            --season-gold: #9c6d12;
+            --season-ribbon: linear-gradient(90deg, #1e5b3a, #a62626, #c5933b);
+        }
+
+        /* Tema Comemorativo: Ano-Novo (26/12 a 02/01) — WCAG AA >= 4.5:1 */
+        :root[data-season="newyear"] {
+            --bg-canvas: #f1f0eb;
+            --bg-surface: #f9f8f4;
+            --bg-subtle: #e6e4dc;
+            --bg-hover: #dad7cd;
+            --text-primary: #162033;
+            --text-secondary: #3c485e;
+            --text-muted: #4e5a70;
+            --border-hairline: #d4d1c7;
+            --border-strong: #b4b0a2;
+
+            --ink-solid: #243b63;
+            --ink-on-solid: #f8fafc;
+            --cell-unmarked-bg: #eae8e0;
+            --cell-marked-bg: #243b63;
+            --cell-marked-text: #ffffff;
+
+            --accent: #8a6209;
+            --accent-hover: #6f4e06;
+            --on-accent: #ffffff;
+
+            --signal-win-bg: #f7eac3;
+            --signal-win-text: #613f05;
+            --signal-win-border: #c5933b;
+            --signal-near-bg: #f8e3e1;
+            --signal-near-text: #8c221b;
+            --signal-near-border: #d9938c;
+            --signal-ok-bg: #e1efe7;
+            --signal-ok-text: #14532d;
+            --signal-danger-text: #8c221b;
+            --signal-danger-bg: #a62626;
+
+            --season-gold: #8a6209;
+            --season-ribbon: linear-gradient(90deg, #243b63, #8a6209, #47689e);
         }
 
         @media (prefers-color-scheme: dark) {
@@ -96,6 +196,79 @@
                 --signal-ok-text: #86d3a5;
                 --signal-danger-text: #f28b82;
                 --signal-danger-bg: #dc2626;
+                --season-gold: #e0b348;
+            }
+
+            :root[data-season="christmas"] {
+                --bg-canvas: #0f1b15;
+                --bg-surface: #16251d;
+                --bg-subtle: #1f3328;
+                --bg-hover: #284134;
+                --text-primary: #ecf3ee;
+                --text-secondary: #b2c5b8;
+                --text-muted: #92ab9b;
+                --border-hairline: #294033;
+                --border-strong: #3d5c4a;
+
+                --ink-solid: #276a45;
+                --ink-on-solid: #f4faf6;
+                --cell-unmarked-bg: #1d2f25;
+                --cell-marked-bg: #276a45;
+                --cell-marked-text: #f4faf6;
+
+                --accent: #e8645e;
+                --accent-hover: #f07973;
+                --on-accent: #190909;
+
+                --signal-win-bg: #362a11;
+                --signal-win-text: #f4d37c;
+                --signal-win-border: #9a7124;
+                --signal-near-bg: #3a1a1d;
+                --signal-near-text: #f7b2ac;
+                --signal-near-border: #8a2c27;
+                --signal-ok-bg: #152b20;
+                --signal-ok-text: #86d3a5;
+                --signal-danger-text: #f7b2ac;
+                --signal-danger-bg: #e8645e;
+
+                --season-gold: #e0b348;
+                --season-ribbon: linear-gradient(90deg, #276a45, #e8645e, #e0b348);
+            }
+
+            :root[data-season="newyear"] {
+                --bg-canvas: #0e1422;
+                --bg-surface: #151e31;
+                --bg-subtle: #1e2a42;
+                --bg-hover: #273654;
+                --text-primary: #eef1f7;
+                --text-secondary: #b4bfd4;
+                --text-muted: #93a2bd;
+                --border-hairline: #283652;
+                --border-strong: #3e527a;
+
+                --ink-solid: #2e4a7d;
+                --ink-on-solid: #f5f7fb;
+                --cell-unmarked-bg: #1c273e;
+                --cell-marked-bg: #2e4a7d;
+                --cell-marked-text: #f5f7fb;
+
+                --accent: #d4a334;
+                --accent-hover: #e2b54c;
+                --on-accent: #111827;
+
+                --signal-win-bg: #332910;
+                --signal-win-text: #f5d784;
+                --signal-win-border: #9a7426;
+                --signal-near-bg: #381b22;
+                --signal-near-text: #f6b1ab;
+                --signal-near-border: #892e2e;
+                --signal-ok-bg: #152b20;
+                --signal-ok-text: #86d3a5;
+                --signal-danger-text: #f6b1ab;
+                --signal-danger-bg: #dc2626;
+
+                --season-gold: #e2b54c;
+                --season-ribbon: linear-gradient(90deg, #2e4a7d, #d4a334, #6b8cc7);
             }
         }
 
@@ -131,6 +304,85 @@
                 --signal-ok-text: light-dark(#14532d, #86d3a5);
                 --signal-danger-text: light-dark(#a6261e, #f28b82);
                 --signal-danger-bg: light-dark(#b91c1c, #dc2626);
+                --season-gold: light-dark(#9c6d12, #e0b348);
+            }
+
+            :root[data-season="christmas"] {
+                --bg-canvas: light-dark(#f3efe7, #0f1b15);
+                --bg-surface: light-dark(#faf7f1, #16251d);
+                --bg-subtle: light-dark(#e9e2d5, #1f3328);
+                --bg-hover: light-dark(#ded5c5, #284134);
+                --text-primary: light-dark(#1a2e22, #ecf3ee);
+                --text-secondary: light-dark(#3b4f42, #b2c5b8);
+                --text-muted: light-dark(#4c5f53, #92ab9b);
+                --border-hairline: light-dark(#d7cebd, #294033);
+                --border-strong: light-dark(#b9ae98, #3d5c4a);
+
+                --ink-solid: light-dark(#1e5b3a, #276a45);
+                --ink-on-solid: light-dark(#f7faf8, #f4faf6);
+                --cell-unmarked-bg: light-dark(#ece6da, #1d2f25);
+                --cell-marked-bg: light-dark(#1e5b3a, #276a45);
+                --cell-marked-text: light-dark(#ffffff, #f4faf6);
+
+                --accent: light-dark(#a62626, #e8645e);
+                --accent-hover: light-dark(#8c1d1d, #f07973);
+                --on-accent: light-dark(#ffffff, #190909);
+
+                --signal-win-bg: light-dark(#f6e8c2, #362a11);
+                --signal-win-text: light-dark(#684107, #f4d37c);
+                --signal-win-border: light-dark(#c5933b, #9a7124);
+                --signal-near-bg: light-dark(#f9e3e1, #3a1a1d);
+                --signal-near-text: light-dark(#8a1f1a, #f7b2ac);
+                --signal-near-border: light-dark(#d9938c, #8a2c27);
+                --signal-ok-bg: light-dark(#e1efe7, #152b20);
+                --signal-ok-text: light-dark(#14532d, #86d3a5);
+                --signal-danger-text: light-dark(#8a1f1a, #f7b2ac);
+                --signal-danger-bg: light-dark(#a62626, #e8645e);
+
+                --season-gold: light-dark(#9c6d12, #e0b348);
+                --season-ribbon: light-dark(
+                    linear-gradient(90deg, #1e5b3a, #a62626, #c5933b),
+                    linear-gradient(90deg, #276a45, #e8645e, #e0b348)
+                );
+            }
+
+            :root[data-season="newyear"] {
+                --bg-canvas: light-dark(#f1f0eb, #0e1422);
+                --bg-surface: light-dark(#f9f8f4, #151e31);
+                --bg-subtle: light-dark(#e6e4dc, #1e2a42);
+                --bg-hover: light-dark(#dad7cd, #273654);
+                --text-primary: light-dark(#162033, #eef1f7);
+                --text-secondary: light-dark(#3c485e, #b4bfd4);
+                --text-muted: light-dark(#4e5a70, #93a2bd);
+                --border-hairline: light-dark(#d4d1c7, #283652);
+                --border-strong: light-dark(#b4b0a2, #3e527a);
+
+                --ink-solid: light-dark(#243b63, #2e4a7d);
+                --ink-on-solid: light-dark(#f8fafc, #f5f7fb);
+                --cell-unmarked-bg: light-dark(#eae8e0, #1c273e);
+                --cell-marked-bg: light-dark(#243b63, #2e4a7d);
+                --cell-marked-text: light-dark(#ffffff, #f5f7fb);
+
+                --accent: light-dark(#8a6209, #d4a334);
+                --accent-hover: light-dark(#6f4e06, #e2b54c);
+                --on-accent: light-dark(#ffffff, #111827);
+
+                --signal-win-bg: light-dark(#f7eac3, #332910);
+                --signal-win-text: light-dark(#613f05, #f5d784);
+                --signal-win-border: light-dark(#c5933b, #9a7426);
+                --signal-near-bg: light-dark(#f8e3e1, #381b22);
+                --signal-near-text: light-dark(#8c221b, #f6b1ab);
+                --signal-near-border: light-dark(#d9938c, #892e2e);
+                --signal-ok-bg: light-dark(#e1efe7, #152b20);
+                --signal-ok-text: light-dark(#14532d, #86d3a5);
+                --signal-danger-text: light-dark(#8c221b, #f6b1ab);
+                --signal-danger-bg: light-dark(#a62626, #dc2626);
+
+                --season-gold: light-dark(#8a6209, #e2b54c);
+                --season-ribbon: light-dark(
+                    linear-gradient(90deg, #243b63, #8a6209, #47689e),
+                    linear-gradient(90deg, #2e4a7d, #d4a334, #6b8cc7)
+                );
             }
         }
 
@@ -329,37 +581,6 @@
             cursor: not-allowed;
         }
 
-        .segmented-control {
-            display: inline-flex;
-            align-items: center;
-            padding: 2px;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border-hairline);
-            background-color: var(--bg-subtle);
-            gap: 2px;
-        }
-
-        .segmented-btn {
-            min-height: 30px;
-            padding: 0 0.7rem;
-            border: 0;
-            border-radius: 4px;
-            background: transparent;
-            color: var(--text-secondary);
-            font-size: 0.8125rem;
-            font-weight: 500;
-            cursor: pointer;
-            box-shadow: none;
-            transition: background-color 140ms ease, color 140ms ease;
-        }
-
-        .segmented-btn[aria-pressed="true"] {
-            background-color: var(--bg-surface);
-            color: var(--text-primary);
-            font-weight: 600;
-            border: 1px solid var(--border-hairline);
-        }
-
         /* Theme Icon Visibility */
         .theme-icon-sun {
             display: none;
@@ -394,6 +615,8 @@
             padding: 0.375rem;
             min-width: 14.5rem;
             max-width: calc(100vw - 1rem);
+            max-height: min(80dvh, 34rem);
+            overflow-y: auto;
             border-radius: var(--radius-md);
             border: 1px solid var(--border-hairline);
             background-color: var(--bg-surface);
@@ -417,10 +640,6 @@
             anchor-name: --presenter-options-trigger;
         }
 
-        #player-card-menu-btn {
-            anchor-name: --player-card-menu-trigger;
-        }
-
         @supports (position-area: block-end) and (anchor-name: --a) {
             #presenter-options-popover {
                 position-anchor: --presenter-options-trigger;
@@ -428,15 +647,6 @@
                 margin: 0;
                 margin-bottom: 8px;
                 position-area: block-start span-inline-start;
-                position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
-            }
-
-            #player-card-menu-popover {
-                position-anchor: --player-card-menu-trigger;
-                inset: auto;
-                margin: 0;
-                margin-top: 6px;
-                position-area: block-end span-inline-start;
                 position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
             }
         }
@@ -585,9 +795,38 @@
         }
 
         /* =========================================================
-           5. VIEW 1: TELA INICIAL (#view-home)
+           5. VIEW 1: TELA INICIAL (#view-home) + ELEMENTOS SAZONAIS
            ========================================================= */
+        .seasonal-top-ribbon {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            z-index: 60;
+            pointer-events: none;
+            background: var(--season-ribbon);
+        }
+
+        :root[data-season="christmas"] .seasonal-top-ribbon,
+        :root[data-season="newyear"] .seasonal-top-ribbon {
+            display: block;
+        }
+
+        .season-title-icon {
+            display: none;
+            color: var(--season-gold);
+            flex-shrink: 0;
+        }
+
+        :root[data-season="christmas"] .season-icon-christmas,
+        :root[data-season="newyear"] .season-icon-newyear {
+            display: inline-block;
+        }
+
         .home-view {
+            position: relative;
             min-height: 100vh;
             min-height: 100dvh;
             max-width: 52rem;
@@ -595,6 +834,84 @@
             padding: max(1rem, env(safe-area-inset-top)) 1.25rem max(2rem, env(safe-area-inset-bottom));
             display: flex;
             flex-direction: column;
+        }
+
+        .home-topbar,
+        .home-center {
+            position: relative;
+            z-index: 1;
+        }
+
+        .home-seasonal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        :root[data-season="christmas"] .home-seasonal-backdrop,
+        :root[data-season="newyear"] .home-seasonal-backdrop {
+            display: block;
+        }
+
+        .fireworks-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+            display: block;
+        }
+
+        .fireworks-canvas.is-celebration {
+            z-index: 55;
+        }
+
+        .season-art-christmas,
+        .season-art-newyear {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        :root[data-season="christmas"] .season-art-christmas,
+        :root[data-season="newyear"] .season-art-newyear {
+            display: block;
+        }
+
+        @keyframes season-twinkle {
+            0%, 100% { opacity: 0.72; }
+            50% { opacity: 1; }
+        }
+
+        .season-ornament-pulse {
+            animation: season-twinkle 4.5s ease-in-out infinite;
+        }
+
+        .home-season-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.375rem;
+            margin: 0 auto 0.75rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 9999px;
+            background-color: var(--signal-win-bg);
+            border: 1px solid var(--signal-win-border);
+            color: var(--signal-win-text);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+        }
+
+        :root[data-season="christmas"] .home-welcome-mark,
+        :root[data-season="newyear"] .home-welcome-mark {
+            border-color: var(--season-gold);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--season-gold) 18%, transparent);
         }
 
         .home-topbar {
@@ -877,7 +1194,8 @@
             white-space: nowrap;
         }
 
-        .presenter-fab-dock {
+        .presenter-fab-dock,
+        .player-fab-dock {
             position: fixed;
             right: max(1rem, env(safe-area-inset-right));
             bottom: max(1rem, env(safe-area-inset-bottom));
@@ -890,6 +1208,76 @@
             background-color: var(--bg-surface);
             border: 1px solid var(--border-strong);
             box-shadow: var(--shadow-overlay);
+        }
+
+        .player-reset-dock {
+            position: fixed;
+            left: max(1rem, env(safe-area-inset-left));
+            bottom: max(1rem, env(safe-area-inset-bottom));
+            z-index: 45;
+            display: inline-flex;
+            align-items: center;
+            padding: 0.375rem;
+            border-radius: 9999px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            box-shadow: var(--shadow-overlay);
+        }
+
+        .fab-pill-btn {
+            min-height: 44px;
+            padding: 0 0.875rem 0 0.625rem;
+            border: 0;
+            border-radius: 9999px;
+            background-color: transparent;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 140ms ease, color 140ms ease, opacity 140ms ease;
+        }
+
+        .fab-pill-btn:hover:not(:disabled):not([aria-disabled="true"]) {
+            background-color: var(--signal-near-bg);
+            color: var(--signal-danger-text);
+        }
+
+        .fab-pill-btn:disabled,
+        .fab-pill-btn[aria-disabled="true"] {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 440px) {
+            .player-fab-dock {
+                right: max(0.75rem, env(safe-area-inset-right));
+                bottom: max(0.75rem, env(safe-area-inset-bottom));
+                gap: 0.125rem;
+                padding: 0.3rem;
+            }
+            .player-fab-dock .fab-btn {
+                width: 40px;
+                height: 40px;
+            }
+            .player-fab-dock .fab-btn-primary {
+                width: 44px;
+                height: 44px;
+            }
+            .player-reset-dock {
+                left: max(0.75rem, env(safe-area-inset-left));
+                bottom: max(0.75rem, env(safe-area-inset-bottom));
+                padding: 0.3rem;
+            }
+            .fab-pill-btn {
+                min-height: 40px;
+                padding: 0 0.75rem 0 0.55rem;
+                font-size: 0.8125rem;
+                gap: 0.3rem;
+            }
         }
 
         .fab-btn {
@@ -1822,14 +2210,39 @@
             gap: 1rem;
         }
 
+        .player-shell.fit-viewport {
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            padding: max(0.375rem, env(safe-area-inset-top)) clamp(0.75rem, 2.2vw, 1.5rem) calc(68px + env(safe-area-inset-bottom));
+            gap: 0.45rem;
+        }
+
+        .player-shell.is-multi-view {
+            padding: max(0.375rem, env(safe-area-inset-top)) clamp(0.75rem, 2.2vw, 1.5rem) calc(76px + env(safe-area-inset-bottom));
+            gap: 0.45rem;
+        }
+
+        .player-shell.is-multi-view .player-topbar {
+            padding-bottom: 0.3rem;
+        }
+
+        @media (max-height: 500px) {
+            .player-shell.fit-viewport {
+                height: auto;
+                min-height: 100dvh;
+                overflow: visible;
+            }
+        }
+
         .player-topbar {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 0.5rem;
-            min-height: var(--target-size);
+            min-height: 36px;
             border-bottom: 1px solid var(--border-hairline);
-            padding-bottom: 0.5rem;
+            padding-bottom: 0.35rem;
         }
 
         .player-topbar .topbar-left h1 {
@@ -1840,36 +2253,93 @@
             white-space: nowrap;
         }
 
-        .player-topbar-right {
+        .player-topbar .topbar-right {
             display: flex;
             align-items: center;
-            gap: 0.25rem;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 440px) {
+            .player-topbar {
+                min-height: 32px;
+                padding-bottom: 0.3rem;
+                gap: 0.375rem;
+            }
+            .player-topbar .topbar-left {
+                gap: 0.25rem;
+                min-width: 0;
+            }
+            .player-topbar .topbar-left h1 {
+                font-size: 0.9375rem;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
         }
 
         .player-main {
             flex: 1;
+            min-height: 0;
             display: flex;
             flex-direction: column;
         }
 
         /* Sub-tela A: Montar Cartela */
-        .player-builder-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1rem;
-            align-items: start;
-        }
-
-        .builder-name-block {
+        #player-builder {
+            flex: 1;
+            min-height: 0;
             display: flex;
             flex-direction: column;
             gap: 0.375rem;
         }
 
-        .builder-name-block label {
-            font-size: 0.875rem;
-            font-weight: 500;
+        .player-mode-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding: 0.375rem 0.625rem;
+            margin-bottom: 0;
+            min-height: 36px;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            flex-wrap: nowrap;
+        }
+
+        .player-mode-summary {
+            font-size: 0.8125rem;
+            font-weight: 600;
             color: var(--text-primary);
+            font-variant-numeric: tabular-nums;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .player-mode-bar .btn-ghost {
+            flex-shrink: 0;
+            min-height: 30px;
+            padding: 0 0.5rem;
+            font-size: 0.8125rem;
+            color: var(--accent);
+        }
+
+        .player-builder-grid {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: auto minmax(0, 1fr) auto;
+            gap: 0.375rem;
+        }
+
+        .builder-name-block {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
         }
 
         .text-input {
@@ -1893,12 +2363,21 @@
             border-color: var(--signal-danger-text);
         }
 
+        .builder-picker-block {
+            min-height: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
         .picker-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 0.5rem;
-            margin-bottom: 0.625rem;
+            min-height: 36px;
+            margin-bottom: 0;
         }
 
         .picker-counter {
@@ -1914,60 +2393,73 @@
             gap: 0.25rem;
         }
 
-        .player-picker-grid {
-            display: grid;
-            grid-template-columns: repeat(10, minmax(0, 1fr));
-            gap: clamp(3px, 0.8vw, 7px);
-        }
-
-        .player-picker-grid.compact-3digits {
-            grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
-        }
-
-        .player-mode-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            padding: 0.625rem 0.875rem;
-            margin-bottom: 1rem;
-            border-radius: var(--radius-md);
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-hairline);
-            flex-wrap: wrap;
-        }
-
-        .player-mode-summary {
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            font-variant-numeric: tabular-nums;
-        }
-
-        .player-mode-bar .btn-ghost {
-            min-height: 36px;
-            padding: 0 0.625rem;
+        .picker-actions .btn-ghost {
+            min-height: 32px;
+            padding: 0 0.5rem;
             font-size: 0.8125rem;
-            color: var(--accent);
+        }
+
+        .player-picker-box {
+            container-type: size;
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .player-picker-box.board-scrollable {
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
+        .player-picker-grid {
+            --picker-cols: 10;
+            --picker-rows: 9;
+            --picker-gap: clamp(3px, min(1cqw, 1cqh), 7px);
+            --picker-ball-size: min(
+                calc((100cqw - (var(--picker-cols) - 1) * var(--picker-gap)) / var(--picker-cols)),
+                calc((100cqh - (var(--picker-rows) - 1) * var(--picker-gap)) / var(--picker-rows))
+            );
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(var(--picker-cols), var(--picker-ball-size));
+            grid-template-rows: repeat(var(--picker-rows), var(--picker-ball-size));
+            gap: var(--picker-gap);
+            place-content: center;
+        }
+
+        .player-picker-grid.board-scrollable {
+            height: auto;
+            grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+            grid-template-rows: none;
+            place-content: start;
+            gap: 6px;
         }
 
         .picker-ball {
             width: 100%;
-            aspect-ratio: 1 / 1;
+            height: 100%;
             padding: 0;
             border-radius: 9999px;
             border: 1px solid transparent;
             background-color: var(--cell-unmarked-bg);
             color: var(--text-secondary);
-            font-size: clamp(0.72rem, 1.8vw, 0.875rem);
+            font-size: clamp(0.68rem, calc(var(--picker-ball-size) * 0.42), 0.95rem);
             font-weight: 500;
             font-variant-numeric: tabular-nums;
+            line-height: 1;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             box-shadow: none;
             transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+        }
+
+        .player-picker-grid.board-scrollable .picker-ball {
+            height: auto;
+            aspect-ratio: 1 / 1;
+            font-size: 0.875rem;
         }
 
         .picker-ball:hover:not([aria-pressed="true"]) {
@@ -1983,23 +2475,13 @@
             font-weight: 600;
         }
 
-        .selected-preview-text {
-            font-size: 0.8125rem;
-            color: var(--text-secondary);
-            font-variant-numeric: tabular-nums;
-            line-height: 1.5;
-        }
-
         .builder-submit-block {
-            position: sticky;
-            bottom: 0;
-            z-index: 5;
-            background-color: var(--bg-canvas);
-            border-top: 1px solid var(--border-hairline);
-            padding: 0.75rem 0 max(0.5rem, env(safe-area-inset-bottom));
+            padding: 0;
+            border-top: 0;
+            background: transparent;
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
+            gap: 0.375rem;
         }
 
         .builder-submit-block .btn-primary {
@@ -2008,7 +2490,7 @@
 
         .form-feedback {
             border-radius: var(--radius-sm);
-            padding: 0.5rem 0.75rem;
+            padding: 0.45rem 0.75rem;
             font-size: 0.8125rem;
             font-weight: 500;
         }
@@ -2028,167 +2510,243 @@
         @media (min-width: 900px) {
             .player-builder-grid {
                 grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
-                gap: 1.25rem 2rem;
+                grid-template-rows: auto auto minmax(0, 1fr);
+                gap: 1rem 2rem;
+                align-items: start;
             }
             .builder-picker-block {
                 grid-column: 1;
-                grid-row: 1 / span 4;
+                grid-row: 1 / -1;
+                height: 100%;
+                min-height: 0;
             }
             .builder-name-block {
                 grid-column: 2;
                 grid-row: 1;
             }
-            .builder-preview-block {
-                grid-column: 2;
-                grid-row: 2;
-            }
             .builder-submit-block {
                 grid-column: 2;
-                grid-row: 3;
+                grid-row: 2;
                 position: static;
                 border-top: 0;
-                padding: 0.25rem 0 0;
+                padding: 0;
             }
         }
 
         /* Sub-tela B: Minhas Cartelas */
-        .player-saved-workspace {
+        #player-cards-view {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .player-cards-grid {
+            width: 100%;
+        }
+
+        .player-cards-grid.is-single {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.25rem 0;
+        }
+
+        .player-cards-grid.is-multi {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.25rem;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 8px;
             align-items: start;
         }
 
-        .saved-cards-list {
-            display: flex;
-            flex-direction: row;
-            gap: 0.5rem;
-            overflow-x: auto;
-            padding-bottom: 0.25rem;
+        @media (min-width: 768px) {
+            .player-cards-grid.is-multi {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
         }
 
-        .saved-card-tab {
-            flex: 0 0 auto;
-            min-height: var(--target-size);
-            padding: 0.4rem 0.75rem;
+        @media (min-width: 1100px) {
+            .player-cards-grid.is-multi {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 14px;
+            }
+        }
+
+        .player-play-card {
+            min-width: 0;
             border-radius: var(--radius-md);
             border: 1px solid var(--border-hairline);
             background-color: var(--bg-surface);
-            color: var(--text-secondary);
-            font-size: 0.8125rem;
-            font-weight: 500;
-            font-variant-numeric: tabular-nums;
-            cursor: pointer;
-            box-shadow: none;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            transition: background-color 180ms ease, border-color 180ms ease;
+        }
+
+        .player-cards-grid.is-single .player-play-card {
+            width: 100%;
+            max-width: 23rem;
+            padding: 1rem;
+            gap: 0.875rem;
+            border-radius: var(--radius-lg);
+        }
+
+        .player-play-card.winning-card {
+            background-color: var(--signal-win-bg);
+            border-color: var(--signal-win-border);
+            box-shadow: inset 0 0 0 0.5px var(--signal-win-border);
+        }
+
+        .player-play-card-head {
+            height: 32px;
+            min-height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.375rem;
+            min-width: 0;
+        }
+
+        .player-cards-grid.is-single .player-play-card-head {
+            height: auto;
+            min-height: var(--target-size);
+        }
+
+        .player-play-card-name {
+            margin: 0;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .player-cards-grid.is-single .player-play-card-name {
+            font-size: 1.0625rem;
+        }
+
+        .player-play-card-actions {
             display: inline-flex;
             align-items: center;
-            gap: 0.4rem;
-            white-space: nowrap;
-            transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
-        }
-
-        .saved-card-tab:hover {
-            background-color: var(--bg-subtle);
-            color: var(--text-primary);
-        }
-
-        .saved-card-tab[aria-pressed="true"] {
-            border-color: var(--ink-solid);
-            background-color: var(--bg-subtle);
-            color: var(--text-primary);
-            font-weight: 600;
-        }
-
-        .saved-card-sub-desktop {
-            display: none;
-        }
-
-        .saved-card-sub-mobile {
-            color: var(--text-muted);
-            font-weight: 400;
-        }
-
-        .saved-card-bingo-dot {
-            width: 0.4375rem;
-            height: 0.4375rem;
-            border-radius: 9999px;
-            background-color: var(--signal-win-text);
+            gap: 0.25rem;
             flex-shrink: 0;
         }
 
-        @media (min-width: 900px) {
-            .player-saved-workspace {
-                grid-template-columns: 16.5rem minmax(0, 1fr);
-                gap: 2rem;
-            }
-            .saved-cards-list {
-                flex-direction: column;
-                overflow-x: visible;
-                padding-bottom: 0;
-                border-right: 1px solid var(--border-hairline);
-                padding-right: 1rem;
-            }
-            .saved-card-tab {
-                width: 100%;
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.15rem;
-                padding: 0.625rem 0.75rem;
-                white-space: normal;
-            }
-            .saved-card-sub-mobile {
-                display: none;
-            }
-            .saved-card-sub-desktop {
-                display: block;
-                font-size: 0.75rem;
-                color: var(--text-muted);
-                font-weight: 400;
-            }
-        }
-
-        .player-detail-panel {
-            display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
-        }
-
-        .player-detail-header {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            padding-bottom: 0.75rem;
-            border-bottom: 1px solid var(--border-hairline);
-        }
-
-        .player-detail-header h2 {
-            font-size: 1.25rem;
+        .player-play-status {
+            font-size: 0.75rem;
             font-weight: 600;
-            letter-spacing: -0.015em;
-            color: var(--text-primary);
-            overflow-wrap: break-word;
-        }
-
-        .player-detail-controls {
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
             display: inline-flex;
             align-items: center;
-            gap: 0.375rem;
+            gap: 0.25rem;
         }
 
-        .qr-showcase {
+        .player-play-status.is-winner {
+            color: var(--signal-win-text);
+            font-weight: 700;
+        }
+
+        .player-cards-grid.is-multi .player-card-menu-trigger {
+            width: 32px;
+            height: 32px;
+            min-height: 32px;
+            padding: 0;
+        }
+
+        .player-play-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(var(--play-cols, 5), minmax(0, 1fr));
+            gap: 5px;
+        }
+
+        .player-cards-grid.is-single .player-play-grid {
+            grid-template-columns: repeat(var(--play-cols, 5), minmax(46px, 60px));
+            gap: 0.55rem;
+            justify-content: center;
+        }
+
+        .player-play-cell {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 9999px;
+            border: 0;
+            background-color: var(--cell-unmarked-bg);
+            color: var(--text-primary);
+            font-size: 0.9375rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            gap: 1.125rem;
-            text-align: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: none;
+            transition: background-color 120ms ease, color 120ms ease, opacity 120ms ease;
         }
 
-        .qr-showcase .qr-box {
-            max-width: 280px;
+        .player-cards-grid.is-single .player-play-cell {
+            min-height: 46px;
+            max-height: 60px;
+            font-size: clamp(1rem, 2.6vw, 1.1875rem);
         }
 
+        .player-cards-grid.is-multi .player-play-cell {
+            --multi-cell-size: clamp(38px, calc((100dvh - 275px) / 9), 48px);
+            width: var(--multi-cell-size);
+            height: var(--multi-cell-size);
+            min-height: 38px;
+            max-width: none;
+            justify-self: center;
+            border-radius: 9999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 440px) {
+            .player-cards-grid.is-multi .player-play-card {
+                padding: 6px 8px;
+                gap: 3px;
+            }
+            .player-cards-grid.is-multi .player-play-card-head {
+                height: 28px;
+                min-height: 28px;
+            }
+            .player-cards-grid.is-multi .player-play-grid {
+                gap: 4px;
+            }
+        }
+
+        @media (max-height: 700px) {
+            .player-cards-grid.is-multi .player-play-cell {
+                --multi-cell-size: clamp(38px, calc((100dvh - 275px) / 9), 42px);
+            }
+        }
+
+        .player-play-cell:hover:not([aria-pressed="true"]) {
+            background-color: var(--bg-hover);
+        }
+
+        .player-play-cell[aria-pressed="true"] {
+            background-color: var(--cell-marked-bg);
+            color: var(--cell-marked-text);
+            border-color: transparent;
+        }
+
+        .player-play-card.winning-card .player-play-cell[aria-pressed="true"] {
+            background-color: var(--signal-win-text);
+            color: var(--signal-win-bg);
+        }
+
+        /* QR Modal (Jogador e Compartilhamento) */
         .qr-box {
             color-scheme: only light;
             width: 100%;
@@ -2242,8 +2800,7 @@
         }
 
         .player-qr-hint {
-            margin: 0;
-            max-width: 24rem;
+            margin: 0 0 0.875rem;
             font-size: 0.875rem;
             color: var(--text-secondary);
             line-height: 1.45;
@@ -2254,7 +2811,7 @@
             flex-wrap: wrap;
             justify-content: center;
             gap: 0.375rem;
-            max-width: 24rem;
+            max-width: 100%;
         }
 
         .player-qr-card-chip {
@@ -2271,74 +2828,13 @@
             white-space: nowrap;
         }
 
-        /* Aba Marcar */
-        .player-play-surface {
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border-hairline);
-            background-color: var(--bg-surface);
-            padding: 1.125rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1rem;
-            transition: background-color 180ms ease, border-color 180ms ease;
+        dialog.player-qr-dialog {
+            max-height: 92dvh;
+            overflow-y: auto;
         }
 
-        .player-play-surface.winning-card {
-            background-color: var(--signal-win-bg);
-            border: 1.5px solid var(--signal-win-border);
-        }
-
-        .player-play-counter {
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-            font-variant-numeric: tabular-nums;
-        }
-
-        .player-play-surface.winning-card .player-play-counter {
-            color: var(--signal-win-text);
-        }
-
-        .player-play-grid {
-            width: 100%;
-            max-width: 24rem;
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 0.55rem;
-        }
-
-        .player-play-cell {
-            aspect-ratio: 1 / 1;
-            min-height: 52px;
-            border-radius: 9999px;
-            border: 0;
-            background-color: var(--cell-unmarked-bg);
-            color: var(--text-primary);
-            font-size: 1.0625rem;
-            font-weight: 600;
-            font-variant-numeric: tabular-nums;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: none;
-            transition: background-color 120ms ease, color 120ms ease, opacity 120ms ease;
-        }
-
-        .player-play-cell:hover:not([aria-pressed="true"]) {
-            background-color: var(--bg-hover);
-        }
-
-        .player-play-cell[aria-pressed="true"] {
-            background-color: var(--cell-marked-bg);
-            color: var(--cell-marked-text);
-            border-color: transparent;
-        }
-
-        .player-play-surface.winning-card .player-play-cell[aria-pressed="true"] {
-            background-color: var(--signal-win-text);
-            color: var(--signal-win-bg);
+        dialog.player-qr-dialog .share-qr-wrap .qr-box {
+            max-width: min(240px, 64vw);
         }
 
         /* =========================================================
@@ -2375,6 +2871,17 @@
             font-weight: 600;
             letter-spacing: -0.015em;
             color: var(--text-primary);
+        }
+
+        .dialog-title-with-icon {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dialog-title-with-icon svg {
+            color: var(--accent);
+            flex-shrink: 0;
         }
 
         dialog p {
@@ -2627,15 +3134,62 @@
                 animation-duration: 0.01ms !important;
             }
             .home-brand svg,
-            .home-welcome-mark svg {
+            .home-welcome-mark svg,
+            .season-ornament-pulse {
                 animation: none !important;
+            }
+            .fireworks-canvas {
+                display: none !important;
             }
         }
     </style>
 </head>
 <body>
+    <div class="seasonal-top-ribbon" aria-hidden="true"></div>
     <!-- VIEW 1: TELA INICIAL -->
     <main id="view-home" class="home-view">
+        <div class="home-seasonal-backdrop" aria-hidden="true">
+            <svg class="season-art-christmas" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
+                <g opacity="0.12" stroke="var(--ink-solid)" stroke-width="2.5" stroke-linecap="round">
+                    <path d="M90 85v70M55 120h70M65 95l50 50M115 95l-50 50"/>
+                    <path d="M1110 100v64M1078 132h64M1087 109l46 46M1133 109l-46 46"/>
+                    <path d="M140 690v56M112 718h56M120 698l40 40M160 698l-40 40"/>
+                    <path d="M1070 675v66M1037 708h66M1046 684l48 48M1094 684l-48 48"/>
+                </g>
+                <g opacity="0.14" fill="var(--season-gold)" class="season-ornament-pulse">
+                    <path d="M220 140l6 18 18 6-18 6-6 18-6-18-18-6 18-6 6-18Z"/>
+                    <path d="M975 170l8 22 22 8-22 8-8 22-8-22-22-8 22-8 8-22Z"/>
+                    <path d="M245 590l5 15 15 5-15 5-5 15-5-15-15-5 15-5 5-15Z"/>
+                    <path d="M950 570l6 16 16 6-16 6-6 16-6-16-16-6 16-6 6-16Z"/>
+                </g>
+                <g opacity="0.1" fill="var(--accent)">
+                    <circle cx="170" cy="210" r="8"/>
+                    <circle cx="1025" cy="245" r="7"/>
+                    <circle cx="105" cy="560" r="6"/>
+                    <circle cx="1105" cy="545" r="8"/>
+                </g>
+            </svg>
+            <svg class="season-art-newyear" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
+                <g opacity="0.14" stroke="var(--season-gold)" stroke-width="2.5" stroke-linecap="round">
+                    <path d="M130 95v32M130 173v32M75 150h32M153 150h32M91 111l22 22M147 167l22 22M169 111l-22 22M113 167l-22 22"/>
+                    <path d="M1070 110v30M1070 184v30M1018 162h30M1092 162h30M1033 125l21 21M1086 178l21 21M1107 125l-21 21M1054 178l-21 21"/>
+                    <path d="M1040 620v24M1040 684v24M996 664h24M1060 664h24M1009 633l17 17M1054 678l17 17M1071 633l-17 17M1026 678l-17 17"/>
+                    <path d="M150 610v24M150 674v24M106 654h24M170 654h24M119 623l17 17M164 668l17 17M181 623l-17 17M136 668l-17 17"/>
+                </g>
+                <g opacity="0.14" fill="var(--season-gold)" class="season-ornament-pulse">
+                    <path d="M250 110l6 17 17 6-17 6-6 17-6-17-17-6 17-6 6-17Z"/>
+                    <path d="M945 120l7 19 19 7-19 7-7 19-7-19-19-7 19-7 7-19Z"/>
+                    <path d="M225 565l5 14 14 5-14 5-5 14-5-14-14-5 14-5 5-14Z"/>
+                    <path d="M965 560l6 16 16 6-16 6-6 16-6-16-16-6 16-6 6-16Z"/>
+                </g>
+                <g opacity="0.1" fill="var(--ink-solid)">
+                    <circle cx="90" cy="300" r="5"/>
+                    <circle cx="1115" cy="325" r="6"/>
+                    <circle cx="120" cy="480" r="4"/>
+                    <circle cx="1095" cy="470" r="5"/>
+                </g>
+            </svg>
+        </div>
         <div class="home-topbar">
             <span class="home-brand">
                 <svg class="icon icon-sm" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M323-111.5Q250-143 196-197t-85-127.5Q80-398 80-482t31-156.5Q142-711 196-765t127-84.5Q396-880 480-880t157 30.5Q710-819 764-765t85 126.5Q880-566 880-482t-31 157.5Q818-251 764-197t-127 85.5Q564-80 480-80t-157-31.5ZM480-138q35-36 58.5-82.5T577-331H384q14 60 37.5 108t58.5 85Zm-85-12q-25-38-43-82t-30-99H172q38 71 88 111.5T395-150Zm171-1q72-23 129.5-69T788-331H639q-13 54-30.5 98T566-151ZM152-391h159q-3-27-3.5-48.5T307-482q0-25 1-44.5t4-43.5H152q-7 24-9.5 43t-2.5 45q0 26 2.5 46.5T152-391Zm221 0h215q4-31 5-50.5t1-40.5q0-20-1-38.5t-5-49.5H373q-4 31-5 49.5t-1 38.5q0 21 1 40.5t5 50.5Zm275 0h160q7-24 9.5-44.5T820-482q0-26-2.5-45t-9.5-43H649q3 35 4 53.5t1 34.5q0 22-1.5 41.5T648-391Zm-10-239h150q-33-69-90.5-115T565-810q25 37 42.5 80T638-630Zm-254 0h194q-11-53-37-102.5T480-820q-32 27-54 71t-42 119Zm-212 0h151q11-54 28-96.5t43-82.5q-75 19-131 64t-91 115Z"/></svg>
@@ -2652,6 +3206,11 @@
             <div class="home-header">
                 <div class="home-welcome-mark" aria-hidden="true">
                     <svg class="icon icon-lg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M323-111.5Q250-143 196-197t-85-127.5Q80-398 80-482t31-156.5Q142-711 196-765t127-84.5Q396-880 480-880t157 30.5Q710-819 764-765t85 126.5Q880-566 880-482t-31 157.5Q818-251 764-197t-127 85.5Q564-80 480-80t-157-31.5ZM480-138q35-36 58.5-82.5T577-331H384q14 60 37.5 108t58.5 85Zm-85-12q-25-38-43-82t-30-99H172q38 71 88 111.5T395-150Zm171-1q72-23 129.5-69T788-331H639q-13 54-30.5 98T566-151ZM152-391h159q-3-27-3.5-48.5T307-482q0-25 1-44.5t4-43.5H152q-7 24-9.5 43t-2.5 45q0 26 2.5 46.5T152-391Zm221 0h215q4-31 5-50.5t1-40.5q0-20-1-38.5t-5-49.5H373q-4 31-5 49.5t-1 38.5q0 21 1 40.5t5 50.5Zm275 0h160q7-24 9.5-44.5T820-482q0-26-2.5-45t-9.5-43H649q3 35 4 53.5t1 34.5q0 22-1.5 41.5T648-391Zm-10-239h150q-33-69-90.5-115T565-810q25 37 42.5 80T638-630Zm-254 0h194q-11-53-37-102.5T480-820q-32 27-54 71t-42 119Zm-212 0h151q11-54 28-96.5t43-82.5q-75 19-131 64t-91 115Z"/></svg>
+                </div>
+                <div id="home-season-badge" class="home-season-badge hidden-control">
+                    <svg class="icon icon-xs season-title-icon season-icon-christmas" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M538-80H423v-149H120l189-274h-95l266-377 266 377h-94l188 274H538v149ZM236-289h189-90 290-89 189-489Zm0 0h489L536-563h89L480-769 335-563h90L236-289Z"/></svg>
+                    <svg class="icon icon-xs season-title-icon season-icon-newyear" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m772-635-43-100-104-46 104-45 43-95 43 95 104 45-104 46-43 100Zm0 595-43-96-104-45 104-45 43-101 43 101 104 45-104 45-43 96ZM333-194l-92-197-201-90 201-90 92-196 93 196 200 90-200 90-93 197Zm0-148 48-96 98-43-98-43-48-96-47 96-99 43 99 43 47 96Zm0-139Z"/></svg>
+                    <span id="home-season-badge-text"></span>
                 </div>
                 <h1 id="home-heading" tabindex="-1">Bem-vindo ao Bingo</h1>
                 <p class="home-subtitle">Toque na opção desejada para começar</p>
@@ -2691,6 +3250,8 @@
         </div>
     </main>
 
+    <canvas id="fireworks-canvas" class="fireworks-canvas" aria-hidden="true" hidden></canvas>
+
     <!-- VIEW 2: APRESENTADOR -->
     <div id="view-presenter" hidden>
         <!-- 1a DOBRA (100dvh, ZERO ROLAGEM) -->
@@ -2699,6 +3260,8 @@
             <header class="presenter-topbar">
                 <div class="topbar-left">
                     <div class="topbar-title-group">
+                        <svg class="icon icon-xs season-title-icon season-icon-christmas" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M538-80H423v-149H120l189-274h-95l266-377 266 377h-94l188 274H538v149ZM236-289h189-90 290-89 189-489Zm0 0h489L536-563h89L480-769 335-563h90L236-289Z"/></svg>
+                        <svg class="icon icon-xs season-title-icon season-icon-newyear" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m772-635-43-100-104-46 104-45 43-95 43 95 104 45-104 46-43 100Zm0 595-43-96-104-45 104-45 43-101 43 101 104 45-104 45-43 96ZM333-194l-92-197-201-90 201-90 92-196 93 196 200 90-200 90-93 197Zm0-148 48-96 98-43-98-43-48-96-47 96-99 43 99 43 47 96Zm0-139Z"/></svg>
                         <h1 id="presenter-heading" tabindex="-1">Bingo Padrão</h1>
                         <span id="presenter-mode-label" class="topbar-mode-label">· Sorteio</span>
                     </div>
@@ -2815,6 +3378,37 @@
 
                 <hr class="popover-divider">
 
+                <div class="popover-section-label">Tema comemorativo</div>
+                <div role="radiogroup" aria-label="Tema comemorativo">
+                    <button type="button" id="season-auto-btn" class="popover-item" role="radio" aria-checked="true">
+                        <span class="popover-item-left">Automático</span>
+                        <span class="popover-item-right">
+                            <span class="popover-subbadge" id="season-auto-badge">Data</span>
+                            <svg class="icon icon-sm popover-check" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M378-246 154-470l43-43 181 181 384-384 43 43-427 427Z"/></svg>
+                        </span>
+                    </button>
+                    <button type="button" id="season-default-btn" class="popover-item" role="radio" aria-checked="false">
+                        <span class="popover-item-left">Padrão</span>
+                        <svg class="icon icon-sm popover-check" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M378-246 154-470l43-43 181 181 384-384 43 43-427 427Z"/></svg>
+                    </button>
+                    <button type="button" id="season-christmas-btn" class="popover-item" role="radio" aria-checked="false">
+                        <span class="popover-item-left">
+                            <svg class="icon icon-sm" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M538-80H423v-149H120l189-274h-95l266-377 266 377h-94l188 274H538v149ZM236-289h189-90 290-89 189-489Zm0 0h489L536-563h89L480-769 335-563h90L236-289Z"/></svg>
+                            <span>Natal</span>
+                        </span>
+                        <svg class="icon icon-sm popover-check" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M378-246 154-470l43-43 181 181 384-384 43 43-427 427Z"/></svg>
+                    </button>
+                    <button type="button" id="season-newyear-btn" class="popover-item" role="radio" aria-checked="false">
+                        <span class="popover-item-left">
+                            <svg class="icon icon-sm" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m772-635-43-100-104-46 104-45 43-95 43 95 104 45-104 46-43 100Zm0 595-43-96-104-45 104-45 43-101 43 101 104 45-104 45-43 96ZM333-194l-92-197-201-90 201-90 92-196 93 196 200 90-200 90-93 197Zm0-148 48-96 98-43-98-43-48-96-47 96-99 43 99 43 47 96Zm0-139Z"/></svg>
+                            <span>Ano-Novo</span>
+                        </span>
+                        <svg class="icon icon-sm popover-check" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M378-246 154-470l43-43 181 181 384-384 43 43-427 427Z"/></svg>
+                    </button>
+                </div>
+
+                <hr class="popover-divider">
+
                 <button type="button" id="share-custom-cards-btn" class="popover-item" disabled>
                     <span class="popover-item-left">
                         <svg class="icon icon-sm" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M686-80q-47.5 0-80.75-33.25T572-194q0-8 5-34L278-403q-16.28 17.34-37.64 27.17Q219-366 194-366q-47.5 0-80.75-33T80-480q0-48 33.25-81T194-594q24 0 45 9.3 21 9.29 37 25.7l301-173q-2-8-3.5-16.5T572-766q0-47.5 33.25-80.75T686-880q47.5 0 80.75 33.25T800-766q0 47.5-33.25 80.75T686-652q-23.27 0-43.64-9Q622-670 606-685L302-516q3 8 4.5 17.5t1.5 18q0 8.5-1 16t-3 15.5l303 173q16-15 36.09-23.5 20.1-8.5 43.07-8.5Q734-308 767-274.75T800-194q0 47.5-33.25 80.75T686-80Zm.04-60q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5Zm-492-286q22.96 0 38.46-15.54 15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5ZM724.5-727.54q15.5-15.53 15.5-38.5 0-22.96-15.54-38.46-15.53-15.5-38.5-15.5-22.96 0-38.46 15.54-15.5 15.53-15.5 38.5 0 22.96 15.54 38.46 15.53 15.5 38.5 15.5 22.96 0 38.46-15.54ZM686-194ZM194-480Zm492-286Z"/></svg>
@@ -2876,19 +3470,13 @@
     <div id="view-player" class="player-shell" hidden>
         <header class="player-topbar">
             <div class="topbar-left">
-                <button type="button" class="btn-ghost" id="player-home-btn" aria-label="Voltar à tela inicial">
-                    <svg class="icon icon-sm" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m274-450 248 248-42 42-320-320 320-320 42 42-248 248h526v60H274Z"/></svg>
-                    <span>Início</span>
-                </button>
+                <svg class="icon icon-xs season-title-icon season-icon-christmas" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M538-80H423v-149H120l189-274h-95l266-377 266 377h-94l188 274H538v149ZM236-289h189-90 290-89 189-489Zm0 0h489L536-563h89L480-769 335-563h90L236-289Z"/></svg>
+                <svg class="icon icon-xs season-title-icon season-icon-newyear" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m772-635-43-100-104-46 104-45 43-95 43 95 104 45-104 46-43 100Zm0 595-43-96-104-45 104-45 43-101 43 101 104 45-104 45-43 96ZM333-194l-92-197-201-90 201-90 92-196 93 196 200 90-200 90-93 197Zm0-148 48-96 98-43-98-43-48-96-47 96-99 43 99 43 47 96Zm0-139Z"/></svg>
                 <h1 id="player-heading" tabindex="-1">Nova Cartela</h1>
             </div>
 
-            <div class="player-topbar-right">
-                <button type="button" class="btn-ghost hidden-control" id="player-switch-tab-btn"></button>
-                <button type="button" class="btn-ghost icon-only js-theme-toggle" aria-label="Alternar tema claro ou escuro">
-                    <svg class="icon icon-sm theme-icon-sun" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M579-381q41-41 41-99t-41-99q-41-41-99-41t-99 41q-41 41-41 99t41 99q41 41 99 41t99-41Zm-240.5 42.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM200-450H40v-60h160v60Zm720 0H760v-60h160v60ZM450-760v-160h60v160h-60Zm0 720v-160h60v160h-60ZM262-658l-100-97 43-44 96 100-39 41Zm494 496-98-100 41-41 99 98-42 43Zm-99-537 98-99 44 42-99 98-43-41ZM162-205l99-98 42 42-98 99-43-43Zm318-275Z"/></svg>
-                    <svg class="icon icon-sm theme-icon-moon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q8 0 17 .5t23 1.5q-36 32-56 79t-20 99q0 90 63 153t153 63q52 0 99-18.5t79-51.5q1 12 1.5 19.5t.5 14.5q0 150-105 255T480-120Zm0-60q109 0 190-67.5T771-406q-25 11-53.67 16.5Q688.67-384 660-384q-114.69 0-195.34-80.66Q384-545.31 384-660q0-24 5-51.5t18-62.5q-98 27-162.5 109.5T180-480q0 125 87.5 212.5T480-180Zm-4-297Z"/></svg>
-                </button>
+            <div class="topbar-right">
+                <span class="topbar-cards-count" id="player-topbar-count"></span>
             </div>
         </header>
 
@@ -2901,7 +3489,7 @@
                 </div>
                 <form id="player-card-form" class="player-builder-grid" novalidate>
                     <div class="builder-name-block">
-                        <label for="player-name">Nome na cartela</label>
+                        <label for="player-name" class="visually-hidden">Nome na cartela</label>
                         <input id="player-name" name="player_name" class="text-input" type="text" required maxlength="40" autocomplete="name" enterkeyhint="done" placeholder="Ex: Maria Silva" aria-describedby="player-form-error">
                     </div>
 
@@ -2913,16 +3501,14 @@
                                 <button type="button" class="btn-ghost hidden-control" id="player-clear-btn">Limpar</button>
                             </div>
                         </div>
-                        <div class="player-picker-grid" id="player-picker-board" role="group" aria-label="Escolha 15 números de 1 a 90"></div>
-                    </div>
-
-                    <div class="builder-preview-block hidden-control" id="player-preview-wrap">
-                        <p class="selected-preview-text" id="player-selected-preview-text"></p>
+                        <div class="player-picker-box" id="player-picker-box">
+                            <div class="player-picker-grid" id="player-picker-board" role="group" aria-label="Escolha 15 números de 1 a 90"></div>
+                        </div>
                     </div>
 
                     <div class="builder-submit-block">
                         <div id="player-form-error" class="form-feedback error hidden-control" role="alert"></div>
-                        <button type="submit" class="btn-primary" id="player-save-submit-btn">Salvar e gerar QR Code</button>
+                        <button type="submit" class="btn-primary" id="player-save-submit-btn">Salvar cartela</button>
                     </div>
                 </form>
             </section>
@@ -2931,68 +3517,56 @@
             <section id="player-cards-view" aria-label="Cartelas salvas do jogador" hidden>
                 <div id="player-empty-saved" class="empty-state" hidden>
                     <strong>Nenhuma cartela salva neste aparelho</strong>
-                    <p id="player-empty-saved-desc">Monte sua primeira cartela com 15 números para gerar o QR Code e acompanhar o sorteio.</p>
+                    <p id="player-empty-saved-desc">Monte sua primeira cartela com 15 números para acompanhar o sorteio e gerar o QR Code.</p>
                     <button type="button" class="btn-primary" id="player-empty-create-btn">Montar cartela</button>
                 </div>
 
-                <div id="player-saved-workspace" class="player-saved-workspace">
-                    <aside aria-label="Lista de cartelas salvas">
-                        <div class="saved-cards-list" id="player-saved-list"></div>
-                    </aside>
+                <div id="player-cards-grid" class="player-cards-grid"></div>
 
-                    <div class="player-detail-panel" id="player-detail-panel">
-                        <div class="player-detail-header">
-                            <h2 id="player-detail-name"></h2>
-                            <div class="player-detail-controls">
-                                <div class="segmented-control" role="group" aria-label="Modo de visualização da cartela">
-                                    <button type="button" id="player-tab-qr-btn" class="segmented-btn" aria-pressed="true">QR Code</button>
-                                    <button type="button" id="player-tab-play-btn" class="segmented-btn" aria-pressed="false">Marcar</button>
-                                </div>
-
-                                <button type="button" class="btn-ghost icon-only" id="player-card-menu-btn" popovertarget="player-card-menu-popover" aria-haspopup="menu" aria-expanded="false" aria-label="Ações da cartela">
-                                    <svg class="icon icon-sm" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M207.86-432Q188-432 174-446.14t-14-34Q160-500 174.14-514t34-14Q228-528 242-513.86t14 34Q256-460 241.86-446t-34 14Zm272 0Q460-432 446-446.14t-14-34Q432-500 446.14-514t34-14Q500-528 514-513.86t14 34Q528-460 513.86-446t-34 14Zm272 0Q732-432 718-446.14t-14-34Q704-500 718.14-514t34-14Q772-528 786-513.86t14 34Q800-460 785.86-446t-34 14Z"/></svg>
-                                </button>
-
-                                <div id="player-card-menu-popover" popover="auto" class="popover-menu" aria-label="Ações da cartela">
-                                    <button type="button" class="popover-item" id="player-clear-marks-btn">
-                                        <span>Limpar marcações</span>
-                                    </button>
-                                    <hr class="popover-divider">
-                                    <button type="button" class="popover-item danger-explicit" id="player-delete-card-btn">
-                                        <span>Excluir cartela</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Aba QR Code -->
-                        <div id="player-qr-panel" class="qr-showcase">
-                            <p class="player-qr-hint" id="player-qr-hint"></p>
-                            <div class="qr-box" id="player-qr-box" role="img" aria-label="QR Code com suas cartelas"></div>
-                            <p class="share-qr-meta" id="player-qr-meta"></p>
-                            <div class="share-qr-pager hidden-control" id="player-qr-pager">
-                                <button type="button" class="btn-secondary btn-compact" id="player-qr-prev-btn">Anterior</button>
-                                <span class="share-qr-page-label" id="player-qr-page-label">QR 1 de 1</span>
-                                <button type="button" class="btn-secondary btn-compact" id="player-qr-next-btn">Próximo</button>
-                            </div>
-                            <div class="player-qr-cards-list" id="player-qr-cards-list" aria-label="Cartelas incluídas neste QR Code" hidden></div>
-                            <div class="player-summary-grid" id="player-qr-numbers-grid" aria-label="15 números da cartela"></div>
-                            <button type="button" class="btn-secondary" id="go-to-play-btn">Ir para marcação</button>
-                        </div>
-
-                        <!-- Aba Marcar -->
-                        <div id="player-play-panel" class="player-play-surface" hidden>
-                            <div class="player-play-counter"><span id="player-marked-count">0</span> / <span id="player-marked-total">15</span> marcados</div>
-                            <div class="player-play-grid" id="player-play-grid" role="group" aria-label="Números da cartela"></div>
-                            <div id="player-bingo-banner" class="winning-banner hidden-control">
-                                <svg class="icon icon-sm" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M298-120v-60h152v-148q-54-11-96-46.5T296-463q-74-8-125-60t-51-125v-44q0-25 17.5-42.5T180-752h104v-88h392v88h104q25 0 42.5 17.5T840-692v44q0 73-51 125t-125 60q-16 53-58 88.5T510-328v148h152v60H298Zm-14-406v-166H180v44q0 45 29.5 78.5T284-526Zm292.5 101q39.5-40 39.5-97v-258H344v258q0 57 39.5 97t96.5 40q57 0 96.5-40ZM676-526q45-10 74.5-43.5T780-648v-44H676v166Zm-196-57Z"/></svg>
-                                <span>BINGO</span>
-                            </div>
-                        </div>
-                    </div>
+                <div id="player-card-menu-popover" popover="auto" class="popover-menu" aria-label="Ações da cartela">
+                    <button type="button" class="popover-item" id="player-clear-marks-btn">
+                        <span>Limpar marcações</span>
+                    </button>
+                    <hr class="popover-divider">
+                    <button type="button" class="popover-item danger-explicit" id="player-delete-card-btn">
+                        <span>Excluir cartela</span>
+                    </button>
                 </div>
             </section>
         </main>
+
+        <!-- BARRA FLUTUANTE SEPARADA: REINICIAR MARCAÇÕES -->
+        <div class="player-reset-dock hidden-control" id="player-reset-dock">
+            <button type="button" class="fab-pill-btn" id="player-reset-all-marks-btn" aria-label="Reiniciar marcações das cartelas" title="Reiniciar marcações" disabled aria-disabled="true">
+                <svg class="icon icon-sm" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M451-122q-123-10-207-101t-84-216q0-77 35.5-145T295-695l43 43q-56 33-87 90.5T220-439q0 100 66 173t165 84v60Zm60 0v-60q100-12 165-84.5T741-439q0-109-75.5-184.5T481-699h-20l60 60-43 43-133-133 133-133 43 43-60 60h20q134 0 227 93.5T801-439q0 125-83.5 216T511-122Z"/></svg>
+                <span>Reiniciar</span>
+            </button>
+        </div>
+
+        <!-- BARRA FLUTUANTE DE AÇÕES DO JOGADOR (APENAS ÍCONES) -->
+        <nav class="player-fab-dock" id="player-fab-dock" aria-label="Ações do jogador">
+            <button type="button" class="fab-btn" id="player-home-btn" aria-label="Voltar à tela inicial" title="Início">
+                <svg class="icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M220-180h150v-250h220v250h150v-390L480-765 220-570v390Zm-60 60v-480l320-240 320 240v480H530v-250H430v250H160Zm320-353Z"/></svg>
+            </button>
+
+            <button type="button" class="fab-btn js-theme-toggle" aria-label="Alternar tema claro ou escuro" title="Alternar tema">
+                <svg class="icon theme-icon-sun" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M579-381q41-41 41-99t-41-99q-41-41-99-41t-99 41q-41 41-41 99t41 99q41 41 99 41t99-41Zm-240.5 42.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM200-450H40v-60h160v60Zm720 0H760v-60h160v60ZM450-760v-160h60v160h-60Zm0 720v-160h60v160h-60ZM262-658l-100-97 43-44 96 100-39 41Zm494 496-98-100 41-41 99 98-42 43Zm-99-537 98-99 44 42-99 98-43-41ZM162-205l99-98 42 42-98 99-43-43Zm318-275Z"/></svg>
+                <svg class="icon theme-icon-moon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q8 0 17 .5t23 1.5q-36 32-56 79t-20 99q0 90 63 153t153 63q52 0 99-18.5t79-51.5q1 12 1.5 19.5t.5 14.5q0 150-105 255T480-120Zm0-60q109 0 190-67.5T771-406q-25 11-53.67 16.5Q688.67-384 660-384q-114.69 0-195.34-80.66Q384-545.31 384-660q0-24 5-51.5t18-62.5q-98 27-162.5 109.5T180-480q0 125 87.5 212.5T480-180Zm-4-297Z"/></svg>
+            </button>
+
+            <button type="button" class="fab-btn hidden-control" id="player-share-qr-btn" aria-label="Mostrar QR Code das cartelas" title="QR Code">
+                <svg class="icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M520-120v-80h80v80h-80Zm-80-80v-200h80v200h-80Zm320-120v-160h80v160h-80Zm-80-160v-80h80v80h-80Zm-480 80v-80h80v80h-80Zm-80-80v-80h80v80h-80Zm360-280v-80h80v80h-80ZM170-650h140v-140H170v140Zm-50 50v-240h240v240H120Zm50 430h140v-140H170v140Zm-50 50v-240h240v240H120Zm530-530h140v-140H650v140Zm-50 50v-240h240v240H600Zm80 480v-120h-80v-80h160v120h80v80H680ZM520-400v-80h160v80H520Zm-160 0v-80h-80v-80h240v80h-80v80h-80Zm40-200v-160h80v80h80v80H400Zm-190-90v-60h60v60h-60Zm0 480v-60h60v60h-60Zm480-480v-60h60v60h-60Z"/></svg>
+                <span class="fab-badge hidden-control" id="player-qr-badge">0</span>
+            </button>
+
+            <span class="fab-divider hidden-control" id="player-fab-divider" aria-hidden="true"></span>
+
+            <button type="button" class="fab-btn fab-btn-primary hidden-control" id="player-switch-tab-btn" aria-label="Nova cartela" title="Nova cartela">
+                <svg id="player-switch-icon-add" class="icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M450-450H200v-60h250v-250h60v250h250v60H510v250h-60v-250Z"/></svg>
+                <svg id="player-switch-icon-cards" class="icon hidden-control" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M120-510v-330h330v330H120Zm0 390v-330h330v330H120Zm390-390v-330h330v330H510Zm0 390v-330h330v330H510ZM180-570h210v-210H180v210Zm390 0h210v-210H570v210Zm0 390h210v-210H570v210Zm-390 0h210v-210H180v210Zm390-390Zm0 180Zm-180 0Zm0-180Z"/></svg>
+                <span class="fab-badge hidden-control" id="player-switch-cards-badge">0</span>
+            </button>
+        </nav>
     </div>
 
     <div id="sr-announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -3091,6 +3665,49 @@
         </form>
     </dialog>
 
+    <!-- MODAL: REINICIAR MARCAÇÕES DO JOGADOR -->
+    <dialog id="player-reset-marks-dialog" closedby="any" aria-labelledby="player-reset-marks-title">
+        <h1 id="player-reset-marks-title">Reiniciar marcações?</h1>
+        <p id="player-reset-marks-desc">Deseja limpar os números marcados em todas as suas cartelas? As cartelas salvas serão mantidas.</p>
+        <form method="dialog" class="dialog-actions">
+            <button type="submit" value="cancel" class="dialog-btn-cancel" autofocus>Cancelar</button>
+            <button type="submit" value="confirm" class="dialog-btn-confirm dialog-btn-danger">Reiniciar</button>
+        </form>
+    </dialog>
+
+    <!-- MODAL: AVISO APÓS SALVAR CARTELA DO JOGADOR -->
+    <dialog id="player-card-saved-dialog" closedby="any" aria-labelledby="player-card-saved-title">
+        <h1 id="player-card-saved-title" class="dialog-title-with-icon">
+            <svg class="icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M520-120v-80h80v80h-80Zm-80-80v-200h80v200h-80Zm320-120v-160h80v160h-80Zm-80-160v-80h80v80h-80Zm-480 80v-80h80v80h-80Zm-80-80v-80h80v80h-80Zm360-280v-80h80v80h-80ZM170-650h140v-140H170v140Zm-50 50v-240h240v240H120Zm50 430h140v-140H170v140Zm-50 50v-240h240v240H120Zm530-530h140v-140H650v140Zm-50 50v-240h240v240H600Zm80 480v-120h-80v-80h160v120h80v80H680ZM520-400v-80h160v80H520Zm-160 0v-80h-80v-80h240v80h-80v80h-80Zm40-200v-160h80v80h80v80H400Zm-190-90v-60h60v60h-60Zm0 480v-60h60v60h-60Zm480-480v-60h60v60h-60Z"/></svg>
+            <span>Cartela salva!</span>
+        </h1>
+        <p id="player-card-saved-desc">Chame o apresentador e mostre o QR Code para que ele salve sua cartela no sistema.</p>
+        <form method="dialog" class="dialog-actions">
+            <button type="submit" value="later" class="dialog-btn-cancel">Agora não</button>
+            <button type="submit" value="show_qr" class="dialog-btn-confirm" autofocus>Mostrar QR Code</button>
+        </form>
+    </dialog>
+
+    <!-- MODAL: QR CODE DAS CARTELAS DO JOGADOR -->
+    <dialog id="player-qr-dialog" class="player-qr-dialog" closedby="any" aria-labelledby="player-qr-dialog-title">
+        <h1 id="player-qr-dialog-title">QR Code das cartelas</h1>
+        <p class="player-qr-hint" id="player-qr-hint"></p>
+        <div class="share-qr-wrap">
+            <div class="qr-box" id="player-qr-box" role="img" aria-label="QR Code com suas cartelas"></div>
+            <p class="share-qr-meta" id="player-qr-meta"></p>
+            <div class="share-qr-pager hidden-control" id="player-qr-pager">
+                <button type="button" class="btn-secondary btn-compact" id="player-qr-prev-btn">Anterior</button>
+                <span class="share-qr-page-label" id="player-qr-page-label">QR 1 de 1</span>
+                <button type="button" class="btn-secondary btn-compact" id="player-qr-next-btn">Próximo</button>
+            </div>
+            <div class="player-qr-cards-list" id="player-qr-cards-list" aria-label="Cartelas incluídas neste QR Code" hidden></div>
+            <div class="player-summary-grid" id="player-qr-numbers-grid" aria-label="Números da cartela" hidden></div>
+        </div>
+        <form method="dialog" class="dialog-actions">
+            <button type="submit" value="close" class="dialog-btn-confirm" autofocus>Fechar</button>
+        </form>
+    </dialog>
+
     <!-- MODAL: CONFIGURAR MODO PERSONALIZADO -->
     <dialog id="custom-game-dialog" closedby="any" aria-labelledby="custom-game-dialog-title">
         <h1 id="custom-game-dialog-title">Modo Personalizado</h1>
@@ -3139,6 +3756,7 @@
         const PLAYER_STORAGE_KEY_V2 = 'bingo_unificado_player_v2';
         const PLAYER_STORAGE_KEY_V1 = 'bingo_unificado_player_v1';
         const COLOR_SCHEME_STORAGE_KEY = 'bingo_color_scheme';
+        const SEASON_STORAGE_KEY = 'bingo_season_theme';
 
         const cardsData = [
             { id: 'A1', numbers: [7, 6, 10, 14, 23, 25, 38, 30, 43, 49, 53, 69, 64, 82, 83] },
@@ -3257,6 +3875,47 @@
             const cleanName = sanitizePlayerName(name).toLowerCase();
             const sorted = [...numbers].sort((a, b) => a - b);
             return `${cleanName}|${sorted.join(',')}`;
+        }
+
+        function getNumbersSignature(numbers) {
+            if (!Array.isArray(numbers)) return '';
+            return [...numbers].sort((a, b) => a - b).join(',');
+        }
+
+        const physicalCardSignatureMap = new Map(
+            cardsData.map(card => [getNumbersSignature(card.numbers), card.id])
+        );
+
+        function findDuplicateCardConflict(parsedCard, existingCustomCards, includePhysical) {
+            const sig = getNumbersSignature(parsedCard.numbers);
+            if (!sig) return null;
+
+            if (includePhysical) {
+                const physicalId = physicalCardSignatureMap.get(sig);
+                if (physicalId) {
+                    return { type: 'physical', matchId: physicalId, matchName: physicalId };
+                }
+            }
+
+            if (Array.isArray(existingCustomCards)) {
+                const cleanNameLower = sanitizePlayerName(parsedCard.name).toLowerCase();
+                let sameNumberCard = null;
+                for (let i = 0; i < existingCustomCards.length; i++) {
+                    const existing = existingCustomCards[i];
+                    if (!existing || !Array.isArray(existing.numbers)) continue;
+                    const existingSig = existing.numbersSignature || getNumbersSignature(existing.numbers);
+                    if (existingSig !== sig) continue;
+                    if (sanitizePlayerName(existing.name).toLowerCase() === cleanNameLower) {
+                        return { type: 'same_card', matchId: existing.id, matchName: existing.name };
+                    }
+                    if (!sameNumberCard) sameNumberCard = existing;
+                }
+                if (sameNumberCard) {
+                    return { type: 'custom_numbers', matchId: sameNumberCard.id, matchName: sameNumberCard.name };
+                }
+            }
+
+            return null;
         }
 
         function encodeNumbersBitset(numbers) {
@@ -3561,7 +4220,15 @@
         const viewHome = document.getElementById('view-home');
         const viewPresenter = document.getElementById('view-presenter');
         const viewPlayer = document.getElementById('view-player');
+        const fireworksCanvas = document.getElementById('fireworks-canvas');
         const homeHeading = document.getElementById('home-heading');
+        const homeSeasonBadge = document.getElementById('home-season-badge');
+        const homeSeasonBadgeText = document.getElementById('home-season-badge-text');
+        const seasonAutoBtn = document.getElementById('season-auto-btn');
+        const seasonAutoBadge = document.getElementById('season-auto-badge');
+        const seasonDefaultBtn = document.getElementById('season-default-btn');
+        const seasonChristmasBtn = document.getElementById('season-christmas-btn');
+        const seasonNewyearBtn = document.getElementById('season-newyear-btn');
         const presenterHeading = document.getElementById('presenter-heading');
         const playerHeading = document.getElementById('player-heading');
         const choosePresenterBtn = document.getElementById('choose-presenter-btn');
@@ -3652,7 +4319,20 @@
         const customGameCancelBtn = document.getElementById('custom-game-cancel-btn');
 
         // DOM References: Player
+        const playerTopbarCountEl = document.getElementById('player-topbar-count');
+        const playerResetDock = document.getElementById('player-reset-dock');
+        const playerResetAllMarksBtn = document.getElementById('player-reset-all-marks-btn');
+        const playerResetMarksDialog = document.getElementById('player-reset-marks-dialog');
+        const playerResetMarksDesc = document.getElementById('player-reset-marks-desc');
+        const playerCardSavedDialog = document.getElementById('player-card-saved-dialog');
+        const playerCardSavedDesc = document.getElementById('player-card-saved-desc');
+        const playerShareQrBtn = document.getElementById('player-share-qr-btn');
+        const playerQrBadge = document.getElementById('player-qr-badge');
+        const playerFabDivider = document.getElementById('player-fab-divider');
         const playerSwitchTabBtn = document.getElementById('player-switch-tab-btn');
+        const playerSwitchIconAdd = document.getElementById('player-switch-icon-add');
+        const playerSwitchIconCards = document.getElementById('player-switch-icon-cards');
+        const playerSwitchCardsBadge = document.getElementById('player-switch-cards-badge');
         const playerBuilderEl = document.getElementById('player-builder');
         const playerModeSummaryEl = document.getElementById('player-mode-summary');
         const playerChangeModeBtn = document.getElementById('player-change-mode-btn');
@@ -3660,12 +4340,7 @@
         const playerEmptySavedEl = document.getElementById('player-empty-saved');
         const playerEmptySavedDesc = document.getElementById('player-empty-saved-desc');
         const playerEmptyCreateBtn = document.getElementById('player-empty-create-btn');
-        const playerSavedWorkspaceEl = document.getElementById('player-saved-workspace');
-        const playerSavedListEl = document.getElementById('player-saved-list');
-        const playerDetailNameEl = document.getElementById('player-detail-name');
-        const playerTabQrBtn = document.getElementById('player-tab-qr-btn');
-        const playerTabPlayBtn = document.getElementById('player-tab-play-btn');
-        const playerCardMenuBtn = document.getElementById('player-card-menu-btn');
+        const playerCardsGrid = document.getElementById('player-cards-grid');
         const playerCardMenuPopover = document.getElementById('player-card-menu-popover');
         const playerClearMarksBtn = document.getElementById('player-clear-marks-btn');
         const playerDeleteCardBtn = document.getElementById('player-delete-card-btn');
@@ -3674,12 +4349,11 @@
         const playerSelectedCountEl = document.getElementById('player-selected-count');
         const playerRandomBtn = document.getElementById('player-random-btn');
         const playerClearBtn = document.getElementById('player-clear-btn');
+        const playerPickerBox = document.getElementById('player-picker-box');
         const playerPickerBoard = document.getElementById('player-picker-board');
-        const playerPreviewWrap = document.getElementById('player-preview-wrap');
-        const playerSelectedPreviewText = document.getElementById('player-selected-preview-text');
         const playerFormError = document.getElementById('player-form-error');
-        const playerQrPanel = document.getElementById('player-qr-panel');
-        const playerPlayPanel = document.getElementById('player-play-panel');
+        const playerQrDialog = document.getElementById('player-qr-dialog');
+        const playerQrDialogTitle = document.getElementById('player-qr-dialog-title');
         const playerQrHint = document.getElementById('player-qr-hint');
         const playerQrBox = document.getElementById('player-qr-box');
         const playerQrMeta = document.getElementById('player-qr-meta');
@@ -3689,11 +4363,6 @@
         const playerQrNextBtn = document.getElementById('player-qr-next-btn');
         const playerQrCardsList = document.getElementById('player-qr-cards-list');
         const playerQrNumbersGrid = document.getElementById('player-qr-numbers-grid');
-        const goToPlayBtn = document.getElementById('go-to-play-btn');
-        const playerMarkedCountEl = document.getElementById('player-marked-count');
-        const playerMarkedTotalEl = document.getElementById('player-marked-total');
-        const playerPlayGrid = document.getElementById('player-play-grid');
-        const playerBingoBanner = document.getElementById('player-bingo-banner');
 
         // Presenter State
         let activeView = 'home';
@@ -3720,13 +4389,16 @@
             customCards: [],
             selectedCustomCardId: null,
             activeTab: 'builder',
-            cardViewMode: 'qr',
+            cardViewMode: 'play',
             draftName: '',
             draftNumbers: [],
             customDraftNumbers: [],
             nextLocalSeq: 1
         };
         let pendingDeletePlayerCardId = null;
+        let activeMenuCardId = null;
+        let activeMenuTriggerEl = null;
+        let suppressMenuClickForTrigger = null;
 
         function getActiveGameConfig() {
             if (gameType === 'custom') {
@@ -3766,6 +4438,11 @@
             customCards = [...session.customCards];
             nextCustomSeq = Number.isInteger(session.nextCustomSeq) && session.nextCustomSeq > 0 ? session.nextCustomSeq : customCards.length + 1;
             announcedWinners.clear();
+            getAllPresenterCards().forEach(card => {
+                if (calculateMissing(card.numbers) === 0) {
+                    announcedWinners.add(card.id);
+                }
+            });
         }
 
         function getActivePlayerCards() {
@@ -3866,6 +4543,26 @@
             }
         }
 
+        function isPopoverOpenSafe(popoverEl) {
+            if (!popoverEl) return false;
+            if (hasNativePopover) {
+                try {
+                    return popoverEl.matches(':popover-open');
+                } catch (err) {
+                    return false;
+                }
+            }
+            return popoverEl.classList.contains(':popover-open');
+        }
+
+        function resetPlayerCardMenuState() {
+            if (activeMenuTriggerEl) {
+                activeMenuTriggerEl.setAttribute('aria-expanded', 'false');
+            }
+            activeMenuCardId = null;
+            activeMenuTriggerEl = null;
+        }
+
         function closePopoverSafe(popoverEl) {
             if (!popoverEl) return;
             if (hasNativePopover && typeof popoverEl.hidePopover === 'function') {
@@ -3878,6 +4575,9 @@
                 popoverEl.classList.remove(':popover-open');
                 const trigger = document.querySelector(`[popovertarget="${popoverEl.id}"]`);
                 if (trigger) trigger.setAttribute('aria-expanded', 'false');
+            }
+            if (popoverEl === playerCardMenuPopover) {
+                resetPlayerCardMenuState();
             }
         }
 
@@ -3915,6 +4615,48 @@
             }
         }
 
+        function wirePlayerCardMenuPopover() {
+            if (!playerCardMenuPopover) return;
+
+            if (hasNativePopover) {
+                playerCardMenuPopover.addEventListener('toggle', (e) => {
+                    if (e.newState === 'open') {
+                        if (activeMenuTriggerEl) {
+                            activeMenuTriggerEl.setAttribute('aria-expanded', 'true');
+                            requestAnimationFrame(() => positionPopoverWithinViewport(playerCardMenuPopover, activeMenuTriggerEl));
+                        }
+                    } else {
+                        resetPlayerCardMenuState();
+                    }
+                });
+                playerCardMenuPopover.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        const triggerToFocus = activeMenuTriggerEl;
+                        closePopoverSafe(playerCardMenuPopover);
+                        if (triggerToFocus && triggerToFocus.isConnected) {
+                            triggerToFocus.focus();
+                        }
+                    }
+                });
+            } else {
+                document.addEventListener('click', (e) => {
+                    if (!isPopoverOpenSafe(playerCardMenuPopover)) return;
+                    if (playerCardMenuPopover.contains(e.target)) return;
+                    if (activeMenuTriggerEl && activeMenuTriggerEl.contains(e.target)) return;
+                    closePopoverSafe(playerCardMenuPopover);
+                });
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && isPopoverOpenSafe(playerCardMenuPopover)) {
+                        const triggerToFocus = activeMenuTriggerEl;
+                        closePopoverSafe(playerCardMenuPopover);
+                        if (triggerToFocus && triggerToFocus.isConnected) {
+                            triggerToFocus.focus();
+                        }
+                    }
+                });
+            }
+        }
+
         // =========================================================
         // PERSISTENCE
         // =========================================================
@@ -3942,26 +4684,29 @@
             updateHomeBadges();
         }
 
-        function sanitizeStoredCustomCards(rawList, cfg) {
+        function sanitizeStoredCustomCards(rawList, cfg, includePhysical = false) {
             const validCustom = [];
             if (!Array.isArray(rawList)) return validCustom;
             const seenIds = new Set();
-            const seenFingerprints = new Set();
+            const seenNumberSigs = new Set();
             for (const item of rawList) {
                 if (!item || typeof item !== 'object') continue;
                 const name = sanitizePlayerName(item.name);
                 const numbers = validateCardNumbers(item.numbers, cfg);
                 const id = typeof item.id === 'string' && item.id.trim() ? item.id.trim().slice(0, 12) : `J${validCustom.length + 1}`;
                 if (!name || !numbers || seenIds.has(id)) continue;
+                const sig = getNumbersSignature(numbers);
+                if (includePhysical && physicalCardSignatureMap.has(sig)) continue;
+                if (seenNumberSigs.has(sig)) continue;
                 const fp = getCardFingerprint(name, numbers);
-                if (seenFingerprints.has(fp)) continue;
                 seenIds.add(id);
-                seenFingerprints.add(fp);
+                seenNumberSigs.add(sig);
                 validCustom.push({
                     id,
                     name,
                     numbers,
                     fingerprint: fp,
+                    numbersSignature: sig,
                     isCustom: true
                 });
             }
@@ -3992,7 +4737,7 @@
                 gameType = parsed.gameType === 'custom' ? 'custom' : 'standard';
 
                 const stdCfg = { min: 1, max: TOTAL_BALLS, maxDraws: TOTAL_BALLS, cardSize: CARD_NUMBERS_COUNT };
-                const stdCustomCards = sanitizeStoredCustomCards(parsed.customCards, stdCfg);
+                const stdCustomCards = sanitizeStoredCustomCards(parsed.customCards, stdCfg, true);
                 presenterSessions.standard = {
                     mode: parsed.mode === 'manual' ? 'manual' : 'sorteio',
                     drawnBalls: sanitizeStoredBalls(parsed.drawnBalls, 1, TOTAL_BALLS, TOTAL_BALLS),
@@ -4005,7 +4750,7 @@
 
                 if (parsed.customSession && typeof parsed.customSession === 'object') {
                     const cs = parsed.customSession;
-                    const cstCards = sanitizeStoredCustomCards(cs.customCards, customConfig);
+                    const cstCards = sanitizeStoredCustomCards(cs.customCards, customConfig, false);
                     presenterSessions.custom = {
                         mode: cs.mode === 'manual' ? 'manual' : 'sorteio',
                         drawnBalls: sanitizeStoredBalls(cs.drawnBalls, customConfig.min, customConfig.max, customConfig.maxDraws),
@@ -4176,6 +4921,9 @@
 
         function setGameType(nextType, announcementText) {
             if (nextType !== 'standard' && nextType !== 'custom') return;
+            closePopoverSafe(playerCardMenuPopover);
+            if (playerQrDialog.open) playerQrDialog.close();
+            stopCelebrationFireworks();
             syncRuntimeToSession();
             gameType = nextType;
             loadSessionIntoRuntime(nextType);
@@ -4208,6 +4956,7 @@
         function showView(viewName) {
             closePopoverSafe(presenterOptionsPopover);
             closePopoverSafe(playerCardMenuPopover);
+            if (playerQrDialog.open) playerQrDialog.close();
             activeView = viewName;
             viewHome.hidden = viewName !== 'home';
             viewPresenter.hidden = viewName !== 'presenter';
@@ -4234,6 +4983,8 @@
                 document.title = 'Bingo — Jogador';
                 playerHeading.focus({ preventScroll: true });
             }
+
+            syncFireworksMode({ stopCelebration: true });
         }
 
         // =========================================================
@@ -4482,6 +5233,7 @@
             let winnersCount = 0;
             let nearWinsCount = 0;
             const newWinners = [];
+            const removedWinners = [];
 
             const rankedGroupCards = groupCards.map(card => {
                 const missing = calculateMissing(card.numbers);
@@ -4493,7 +5245,9 @@
                         newWinners.push(card.isCustom ? card.name : card.id);
                     }
                 } else {
-                    announcedWinners.delete(card.id);
+                    if (announcedWinners.delete(card.id)) {
+                        removedWinners.push(card.id);
+                    }
                     if (missing <= nearThreshold) nearWinsCount++;
                 }
                 return { card, missing };
@@ -4618,7 +5372,7 @@
                     : `${totalInGroup} cartelas (${filterName})`;
             }
 
-            return { winnersCount, newWinners };
+            return { winnersCount, newWinners, removedWinners };
         }
 
         function updateControls() {
@@ -4672,10 +5426,11 @@
             });
         }
 
-        function updateUI(announcementText) {
+        function updateUI(announcementText, options = {}) {
+            const { celebrateWinners = false, stopOnRemovedWinner = false } = options || {};
             updateBoard();
             updateRecentBalls();
-            const { newWinners } = renderCards();
+            const { newWinners, removedWinners } = renderCards();
             updateControls();
 
             if (newWinners.length > 0) {
@@ -4683,8 +5438,16 @@
                     ? `Bingo na cartela ${newWinners[0]}.`
                     : `Bingo nas cartelas ${newWinners.join(', ')}.`;
                 announce(announcementText ? `${announcementText} ${winnersMsg}` : winnersMsg);
-            } else if (announcementText) {
-                announce(announcementText);
+                if (celebrateWinners) {
+                    triggerWinFireworks();
+                }
+            } else {
+                if (stopOnRemovedWinner && removedWinners.length > 0) {
+                    stopCelebrationFireworks();
+                }
+                if (announcementText) {
+                    announce(announcementText);
+                }
             }
         }
 
@@ -4727,7 +5490,7 @@
             drawnSet.add(newBall);
             drawnBalls.push(newBall);
             savePresenterState();
-            updateUI(`Bola sorteada: ${newBall}.`);
+            updateUI(`Bola sorteada: ${newBall}.`, { celebrateWinners: true });
 
             if (drawnSet.size >= cfg.maxDraws) {
                 openEndDialog();
@@ -4741,7 +5504,7 @@
                 drawnSet.delete(num);
                 drawnBalls = drawnBalls.filter(b => b !== num);
                 savePresenterState();
-                updateUI(`Bola ${num} desmarcada.`);
+                updateUI(`Bola ${num} desmarcada.`, { stopOnRemovedWinner: true });
             } else {
                 if (drawnSet.size >= cfg.maxDraws) {
                     announce(`Limite de ${cfg.maxDraws} ${cfg.maxDraws === 1 ? 'número sorteado' : 'números sorteados'} atingido. Desmarque algum antes de marcar outro.`);
@@ -4750,7 +5513,7 @@
                 drawnSet.add(num);
                 drawnBalls.push(num);
                 savePresenterState();
-                updateUI(`Bola ${num} marcada.`);
+                updateUI(`Bola ${num} marcada.`, { celebrateWinners: true });
             }
         }
 
@@ -4759,10 +5522,11 @@
             const removed = drawnBalls.pop();
             drawnSet.delete(removed);
             savePresenterState();
-            updateUI(`Marcação da bola ${removed} desfeita.`);
+            updateUI(`Marcação da bola ${removed} desfeita.`, { stopOnRemovedWinner: true });
         }
 
         function resetGame(clearCustom) {
+            stopCelebrationFireworks();
             drawnBalls = [];
             drawnSet.clear();
             announcedWinners.clear();
@@ -4799,55 +5563,77 @@
         }
 
         function addScannedCard(parsedCard) {
-            const fp = getCardFingerprint(parsedCard.name, parsedCard.numbers);
-            const duplicate = customCards.find(c => c.fingerprint === fp);
-            if (duplicate) {
-                return { status: 'duplicate', card: duplicate };
+            const includePhysical = gameType === 'standard';
+            const conflict = findDuplicateCardConflict(parsedCard, customCards, includePhysical);
+            if (conflict) {
+                if (conflict.type === 'physical') {
+                    return { status: 'conflict_physical', conflict };
+                }
+                if (conflict.type === 'custom_numbers') {
+                    return { status: 'conflict_custom', conflict };
+                }
+                return { status: 'duplicate', conflict };
             }
 
+            const sig = getNumbersSignature(parsedCard.numbers);
+            const fp = getCardFingerprint(parsedCard.name, parsedCard.numbers);
             const newCard = {
                 id: `J${nextCustomSeq++}`,
                 name: parsedCard.name,
                 numbers: parsedCard.numbers,
                 fingerprint: fp,
+                numbersSignature: sig,
                 isCustom: true
             };
             customCards.unshift(newCard);
             savePresenterState();
-            updateUI(`Cartela de ${newCard.name} adicionada.`);
+            updateUI(`Cartela de ${newCard.name} adicionada.`, { celebrateWinners: true });
             return { status: 'added', card: newCard };
         }
 
         function addScannedBatch(cards) {
-            const existingFps = new Set(customCards.map(c => c.fingerprint));
+            const includePhysical = gameType === 'standard';
+            const workingPool = [...customCards];
             const added = [];
-            let duplicatesCount = 0;
+            const sameCardDuplicates = [];
+            const physicalConflicts = [];
+            const customConflicts = [];
 
             for (let i = 0; i < cards.length; i++) {
                 const item = cards[i];
-                const fp = getCardFingerprint(item.name, item.numbers);
-                if (existingFps.has(fp)) {
-                    duplicatesCount++;
+                const conflict = findDuplicateCardConflict(item, workingPool, includePhysical);
+                if (conflict) {
+                    if (conflict.type === 'physical') {
+                        physicalConflicts.push({ name: item.name, matchId: conflict.matchId });
+                    } else if (conflict.type === 'custom_numbers') {
+                        customConflicts.push({ name: item.name, matchId: conflict.matchId, matchName: conflict.matchName });
+                    } else {
+                        sameCardDuplicates.push({ name: item.name, matchId: conflict.matchId });
+                    }
                     continue;
                 }
-                existingFps.add(fp);
+
+                const sig = getNumbersSignature(item.numbers);
+                const fp = getCardFingerprint(item.name, item.numbers);
                 const newCard = {
                     id: `J${nextCustomSeq++}`,
                     name: item.name,
                     numbers: item.numbers,
                     fingerprint: fp,
+                    numbersSignature: sig,
                     isCustom: true
                 };
                 added.push(newCard);
+                workingPool.push(newCard);
             }
 
             if (added.length > 0) {
                 customCards = [...added.reverse(), ...customCards];
                 savePresenterState();
-                updateUI(`${added.length} ${added.length === 1 ? 'cartela importada' : 'cartelas importadas'}.`);
+                updateUI(`${added.length} ${added.length === 1 ? 'cartela importada' : 'cartelas importadas'}.`, { celebrateWinners: true });
             }
 
-            return { added, duplicatesCount };
+            return { added, sameCardDuplicates, physicalConflicts, customConflicts };
         }
 
         function playBeep() {
@@ -4922,19 +5708,51 @@
             }
 
             if (parsed.type === 'batch') {
-                const { added, duplicatesCount } = addScannedBatch(compatible);
+                const { added, sameCardDuplicates, physicalConflicts, customConflicts } = addScannedBatch(compatible);
                 const partTag = parsed.totalParts > 1 ? ` (Parte ${parsed.part}/${parsed.totalParts})` : '';
-                const ignNote = incompatible.length > 0 ? ` (${incompatible.length} incompatíveis ignoradas)` : '';
+                const notes = [];
+                if (sameCardDuplicates.length > 0) {
+                    notes.push(sameCardDuplicates.length === 1
+                        ? '1 já existia'
+                        : `${sameCardDuplicates.length} já existiam`);
+                }
+                if (physicalConflicts.length > 0) {
+                    notes.push(physicalConflicts.length === 1
+                        ? `1 igual à pré-existente ${physicalConflicts[0].matchId}`
+                        : `${physicalConflicts.length} iguais a pré-existentes`);
+                }
+                if (customConflicts.length > 0) {
+                    notes.push(customConflicts.length === 1
+                        ? `1 com mesmos números de ${customConflicts[0].matchName} (${customConflicts[0].matchId})`
+                        : `${customConflicts.length} com números repetidos de outros jogadores`);
+                }
+                if (incompatible.length > 0) {
+                    notes.push(incompatible.length === 1
+                        ? '1 incompatível ignorada'
+                        : `${incompatible.length} incompatíveis ignoradas`);
+                }
+                const notesText = notes.length > 0 ? ` (${notes.join('; ')})` : '';
+
                 if (added.length === 0) {
-                    setScannerFeedback(`Todas as ${duplicatesCount} cartelas compatíveis deste QR já estavam adicionadas${partTag}${ignNote}.`, 'warning');
+                    const hasRealConflict = physicalConflicts.length > 0 || customConflicts.length > 0;
+                    if (physicalConflicts.length === 1 && customConflicts.length === 0 && sameCardDuplicates.length === 0 && incompatible.length === 0) {
+                        const c = physicalConflicts[0];
+                        setScannerFeedback(`Cartela de ${c.name} recusada: os números são iguais à cartela pré-existente ${c.matchId}${partTag}.`, 'error');
+                    } else if (customConflicts.length === 1 && physicalConflicts.length === 0 && sameCardDuplicates.length === 0 && incompatible.length === 0) {
+                        const c = customConflicts[0];
+                        setScannerFeedback(`Cartela de ${c.name} recusada: os números são iguais à cartela de ${c.matchName} (${c.matchId})${partTag}.`, 'error');
+                    } else if (hasRealConflict) {
+                        setScannerFeedback(`Nenhuma cartela importada${partTag}${notesText}.`, 'error');
+                    } else {
+                        setScannerFeedback(`Todas as ${sameCardDuplicates.length} cartelas compatíveis deste QR já estavam adicionadas${partTag}${notesText}.`, 'warning');
+                    }
                     updateScannerSessionUI();
                 } else {
                     playBeep();
                     added.forEach(c => scannerSessionNames.push(c.name));
-                    const dupNote = duplicatesCount > 0 ? ` (${duplicatesCount} já existiam)` : '';
                     const msg = added.length === 1
-                        ? `1 cartela importada${partTag}: ${added[0].name}${dupNote}${ignNote}.`
-                        : `${added.length} cartelas importadas${partTag}${dupNote}${ignNote}!`;
+                        ? `1 cartela importada${partTag}: ${added[0].name}${notesText}.`
+                        : `${added.length} cartelas importadas${partTag}${notesText}!`;
                     setScannerFeedback(msg, 'success');
                     updateScannerSessionUI();
                 }
@@ -4942,8 +5760,14 @@
             }
 
             const result = addScannedCard(compatible[0]);
-            if (result.status === 'duplicate') {
-                setScannerFeedback(`Cartela de ${result.card.name} já foi adicionada.`, 'warning');
+            if (result.status === 'conflict_physical') {
+                setScannerFeedback(`Cartela de ${compatible[0].name} recusada: os números são iguais à cartela pré-existente ${result.conflict.matchId}.`, 'error');
+                updateScannerSessionUI();
+            } else if (result.status === 'conflict_custom') {
+                setScannerFeedback(`Cartela de ${compatible[0].name} recusada: os números são iguais à cartela de ${result.conflict.matchName} (${result.conflict.matchId}).`, 'error');
+                updateScannerSessionUI();
+            } else if (result.status === 'duplicate') {
+                setScannerFeedback(`Cartela de ${result.conflict.matchName} (${result.conflict.matchId}) já foi adicionada.`, 'warning');
                 updateScannerSessionUI();
             } else {
                 playBeep();
@@ -5054,8 +5878,22 @@
         // =========================================================
         function initPlayerPickerBoard() {
             const cfg = getActiveGameConfig();
-            playerPickerBoard.classList.toggle('compact-3digits', cfg.max >= 100);
+            const rangeSize = cfg.max - cfg.min + 1;
+            const isScrollable = rangeSize > 120;
+
+            playerPickerBox.classList.toggle('board-scrollable', isScrollable);
+            playerPickerBoard.classList.toggle('board-scrollable', isScrollable);
             playerPickerBoard.setAttribute('aria-label', `Escolha ${cfg.cardSize} ${cfg.cardSize === 1 ? 'número' : 'números'} de ${cfg.min} a ${cfg.max}`);
+
+            if (!isScrollable) {
+                const cols = rangeSize <= 25 ? 5 : (rangeSize <= 48 ? 8 : (rangeSize <= 100 ? 10 : 12));
+                const rows = Math.ceil(rangeSize / cols);
+                playerPickerBoard.style.setProperty('--picker-cols', String(cols));
+                playerPickerBoard.style.setProperty('--picker-rows', String(rows));
+            } else {
+                playerPickerBoard.style.removeProperty('--picker-cols');
+                playerPickerBoard.style.removeProperty('--picker-rows');
+            }
 
             const fragment = document.createDocumentFragment();
             for (let i = cfg.min; i <= cfg.max; i++) {
@@ -5101,17 +5939,6 @@
 
             playerSelectedCountEl.textContent = `${draftNums.length} / ${cfg.cardSize}`;
             playerClearBtn.classList.toggle('hidden-control', draftNums.length === 0);
-
-            if (draftNums.length > 0) {
-                const sorted = [...draftNums].sort((a, b) => a - b)
-                    .map(n => String(n).padStart(2, '0'))
-                    .join(', ');
-                playerSelectedPreviewText.textContent = `Selecionados: ${sorted}`;
-                playerPreviewWrap.classList.remove('hidden-control');
-            } else {
-                playerSelectedPreviewText.textContent = '';
-                playerPreviewWrap.classList.add('hidden-control');
-            }
         }
 
         function toggleDraftNumber(num) {
@@ -5191,7 +6018,7 @@
             }
         }
 
-        function renderPlayerQrPage(activeCard) {
+        function renderPlayerQrPage() {
             const cfg = getActiveGameConfig();
             const activeCards = getActivePlayerCards();
             const totalCards = activeCards.length;
@@ -5203,9 +6030,12 @@
                 playerQrCardsList.innerHTML = '';
                 playerQrCardsList.hidden = true;
                 playerQrNumbersGrid.innerHTML = '';
+                playerQrNumbersGrid.hidden = true;
                 playerQrPager.classList.add('hidden-control');
                 return;
             }
+
+            playerQrDialogTitle.textContent = totalCards === 1 ? 'QR Code da cartela' : 'QR Code das cartelas';
 
             const cacheKey = `${gameType}:${cfg.min}-${cfg.max}:${cfg.cardSize}:${activeCards.map(c => c.id).join(',')}`;
             if (cacheKey !== playerQrCacheKey || !playerQrState) {
@@ -5254,7 +6084,7 @@
             }
 
             if (totalCards === 1) {
-                const singleCard = activeCard || activeCards[0];
+                const singleCard = activeCards[0];
                 const cols = Math.min(5, singleCard.numbers.length);
                 playerQrCardsList.hidden = true;
                 playerQrCardsList.innerHTML = '';
@@ -5284,6 +6114,14 @@
                 });
                 playerQrCardsList.appendChild(chipsFrag);
             }
+        }
+
+        function openPlayerQrDialog() {
+            const activeCards = getActivePlayerCards();
+            if (activeCards.length === 0) return;
+            closePopoverSafe(playerCardMenuPopover);
+            renderPlayerQrPage();
+            playerQrDialog.showModal();
         }
 
         function renderShareCardsPage() {
@@ -5322,13 +6160,6 @@
             shareCardsDialog.showModal();
         }
 
-        function getSelectedPlayerCard() {
-            const activeCards = getActivePlayerCards();
-            if (activeCards.length === 0) return null;
-            const selectedId = getActiveSelectedCardId();
-            return activeCards.find(c => c.id === selectedId) || activeCards[0];
-        }
-
         function askDeletePlayerCard(cardId) {
             const card = getActivePlayerCards().find(c => c.id === cardId);
             if (!card) return;
@@ -5338,125 +6169,163 @@
             deletePlayerCardDialog.showModal();
         }
 
+        function updatePlayerCardStatusUI(cardEl, card) {
+            if (!cardEl || !card) return;
+            const markedCount = card.markedNumbers.length;
+            const totalNums = card.numbers.length;
+            const isWinner = markedCount === totalNums;
+
+            cardEl.classList.toggle('winning-card', isWinner);
+            cardEl.setAttribute('aria-label', `Cartela de ${card.name}, ${isWinner ? 'Bingo completo' : `${markedCount} de ${totalNums} marcados`}`);
+
+            const statusEl = cardEl.querySelector('[data-role="status"]');
+            if (statusEl) {
+                statusEl.classList.toggle('is-winner', isWinner);
+                statusEl.innerHTML = isWinner
+                    ? `${createTrophySvg('icon icon-xs')}<span>BINGO</span>`
+                    : `${markedCount}/${totalNums}`;
+            }
+
+            if (activeMenuCardId === card.id) {
+                playerClearMarksBtn.disabled = markedCount === 0;
+            }
+            updatePlayerResetAllButton();
+        }
+
+        function updatePlayerResetAllButton() {
+            const activeCards = getActivePlayerCards();
+            const isCardsTab = playerState.activeTab === 'cards';
+            const shouldShow = isCardsTab && activeCards.length > 0;
+            playerResetDock.classList.toggle('hidden-control', !shouldShow);
+            if (!shouldShow) {
+                playerResetAllMarksBtn.disabled = true;
+                playerResetAllMarksBtn.setAttribute('aria-disabled', 'true');
+                return;
+            }
+            const totalMarked = activeCards.reduce((sum, c) => sum + c.markedNumbers.length, 0);
+            const isDisabled = totalMarked === 0;
+            playerResetAllMarksBtn.disabled = isDisabled;
+            playerResetAllMarksBtn.setAttribute('aria-disabled', isDisabled ? 'true' : 'false');
+        }
+
         function renderPlayerCardsView() {
             const cfg = getActiveGameConfig();
             const activeCards = getActivePlayerCards();
             const hasCards = activeCards.length > 0;
+
+            closePopoverSafe(playerCardMenuPopover);
             playerEmptySavedEl.hidden = hasCards;
-            playerSavedWorkspaceEl.hidden = !hasCards;
+            playerCardsGrid.hidden = !hasCards;
+
             if (!hasCards) {
                 playerEmptySavedDesc.textContent = cfg.isCustom
-                    ? `Monte sua primeira cartela com ${cfg.cardSize} ${cfg.cardSize === 1 ? 'número' : 'números'} entre ${cfg.min} e ${cfg.max} para gerar o QR Code.`
-                    : 'Monte sua primeira cartela com 15 números para gerar o QR Code e acompanhar o sorteio.';
+                    ? `Monte sua primeira cartela com ${cfg.cardSize} ${cfg.cardSize === 1 ? 'número' : 'números'} entre ${cfg.min} e ${cfg.max} para acompanhar o sorteio e gerar o QR Code.`
+                    : 'Monte sua primeira cartela com 15 números para acompanhar o sorteio e gerar o QR Code.';
+                playerCardsGrid.className = 'player-cards-grid';
+                playerCardsGrid.innerHTML = '';
                 playerQrState = null;
                 playerQrCacheKey = '';
                 playerQrPageIndex = 0;
                 return;
             }
 
-            const activeCard = getSelectedPlayerCard();
-            setActiveSelectedCardId(activeCard.id);
+            const isSingle = activeCards.length === 1;
+            playerCardsGrid.className = `player-cards-grid ${isSingle ? 'is-single' : 'is-multi'}`;
+            playerCardsGrid.innerHTML = '';
 
-            // Lista de cartelas (abas no mobile, sidebar no desktop, sem lixeiras repetidas)
-            playerSavedListEl.innerHTML = '';
-            const listFragment = document.createDocumentFragment();
+            const fragment = document.createDocumentFragment();
             activeCards.forEach(card => {
-                const isSelected = card.id === activeCard.id;
-                const markedCount = card.markedNumbers.length;
+                const markedSet = new Set(card.markedNumbers);
+                const markedCount = markedSet.size;
                 const totalNums = card.numbers.length;
-                const isBingo = markedCount === totalNums;
+                const isWinner = markedCount === totalNums;
+                const playCols = Math.min(5, totalNums);
 
-                const tabBtn = document.createElement('button');
-                tabBtn.type = 'button';
-                tabBtn.className = 'saved-card-tab';
-                tabBtn.dataset.cardId = card.id;
-                tabBtn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+                const safeId = escapeHtml(card.id);
+                const safeName = escapeHtml(card.name);
+                const statusHtml = isWinner
+                    ? `${createTrophySvg('icon icon-xs')}<span>BINGO</span>`
+                    : `${markedCount}/${totalNums}`;
 
-                if (isBingo) {
-                    const dot = document.createElement('span');
-                    dot.className = 'saved-card-bingo-dot';
-                    dot.setAttribute('aria-hidden', 'true');
-                    tabBtn.appendChild(dot);
-                }
+                const cellsHtml = card.numbers.map(num => {
+                    const isMarked = markedSet.has(num);
+                    return `<button type="button" class="player-play-cell" data-num="${num}" aria-pressed="${isMarked ? 'true' : 'false'}" aria-label="Número ${num}">${num}</button>`;
+                }).join('');
 
-                const nameSpan = document.createElement('span');
-                nameSpan.textContent = card.name;
-                tabBtn.appendChild(nameSpan);
+                const cardEl = document.createElement('article');
+                cardEl.className = `player-play-card${isWinner ? ' winning-card' : ''}`;
+                cardEl.dataset.cardId = card.id;
+                cardEl.setAttribute('aria-label', `Cartela de ${card.name}, ${isWinner ? 'Bingo completo' : `${markedCount} de ${totalNums} marcados`}`);
 
-                const subMobile = document.createElement('span');
-                subMobile.className = 'saved-card-sub-mobile';
-                subMobile.textContent = `· ${markedCount}/${totalNums}`;
-                tabBtn.appendChild(subMobile);
-
-                const subDesktop = document.createElement('span');
-                subDesktop.className = 'saved-card-sub-desktop';
-                subDesktop.textContent = `${markedCount} / ${totalNums} marcados`;
-                tabBtn.appendChild(subDesktop);
-
-                listFragment.appendChild(tabBtn);
+                cardEl.innerHTML = `
+                    <div class="player-play-card-head">
+                        <h2 class="player-play-card-name">${safeName}</h2>
+                        <div class="player-play-card-actions">
+                            <span class="player-play-status${isWinner ? ' is-winner' : ''}" data-role="status">${statusHtml}</span>
+                            <button type="button" class="btn-ghost icon-only player-card-menu-trigger" data-card-id="${safeId}" aria-haspopup="menu" aria-expanded="false" aria-label="Ações da cartela de ${safeName}" title="Ações">
+                                <svg class="icon icon-sm" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M207.86-432Q188-432 174-446.14t-14-34Q160-500 174.14-514t34-14Q228-528 242-513.86t14 34Q256-460 241.86-446t-34 14Zm272 0Q460-432 446-446.14t-14-34Q432-500 446.14-514t34-14Q500-528 514-513.86t14 34Q528-460 513.86-446t-34 14Zm272 0Q732-432 718-446.14t-14-34Q704-500 718.14-514t34-14Q772-528 786-513.86t14 34Q800-460 785.86-446t-34 14Z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="player-play-grid" role="group" aria-label="Números da cartela de ${safeName}" style="--play-cols: ${playCols};">${cellsHtml}</div>
+                `;
+                fragment.appendChild(cardEl);
             });
-            playerSavedListEl.appendChild(listFragment);
 
-            // Cabeçalho da cartela ativa
-            const isPlay = playerState.cardViewMode === 'play';
-            const totalCards = activeCards.length;
-            playerDetailNameEl.textContent = isPlay || totalCards === 1 ? activeCard.name : 'Todas as cartelas';
-            const hideCardMenu = !isPlay && totalCards > 1;
-            if (hideCardMenu) closePopoverSafe(playerCardMenuPopover);
-            playerCardMenuBtn.hidden = hideCardMenu;
-            playerTabQrBtn.setAttribute('aria-pressed', !isPlay ? 'true' : 'false');
-            playerTabPlayBtn.setAttribute('aria-pressed', isPlay ? 'true' : 'false');
-            playerQrPanel.hidden = isPlay;
-            playerPlayPanel.hidden = !isPlay;
-
-            // Aba QR Code (compartilha todas as cartelas montadas em lote)
-            if (!isPlay) {
-                renderPlayerQrPage(activeCard);
-            }
-
-            // Aba Marcar
-            const markedSet = new Set(activeCard.markedNumbers);
-            const markedCount = markedSet.size;
-            const totalNums = activeCard.numbers.length;
-            const isBingo = markedCount === totalNums;
-
-            playerMarkedCountEl.textContent = String(markedCount);
-            playerMarkedTotalEl.textContent = String(totalNums);
-            playerClearMarksBtn.disabled = markedCount === 0;
-            playerPlayPanel.classList.toggle('winning-card', isBingo);
-            playerBingoBanner.classList.toggle('hidden-control', !isBingo);
-
-            const playCols = Math.min(5, totalNums);
-            playerPlayGrid.style.gridTemplateColumns = `repeat(${playCols}, minmax(0, 1fr))`;
-            playerPlayGrid.innerHTML = '';
-            const playFrag = document.createDocumentFragment();
-            activeCard.numbers.forEach(num => {
-                const isMarked = markedSet.has(num);
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'player-play-cell';
-                btn.dataset.num = String(num);
-                btn.textContent = String(num);
-                btn.setAttribute('aria-pressed', isMarked ? 'true' : 'false');
-                btn.setAttribute('aria-label', `Número ${num}`);
-                playFrag.appendChild(btn);
-            });
-            playerPlayGrid.appendChild(playFrag);
+            playerCardsGrid.appendChild(fragment);
         }
 
         function renderPlayerView() {
+            const cfg = getActiveGameConfig();
             const activeCards = getActivePlayerCards();
             const isCardsTab = playerState.activeTab === 'cards';
+            const isSingleCard = isCardsTab && activeCards.length === 1;
+            const isMultiCards = isCardsTab && activeCards.length >= 2;
+
             playerHeading.textContent = isCardsTab ? 'Minhas Cartelas' : 'Nova Cartela';
+            if (isCardsTab) {
+                playerTopbarCountEl.textContent = activeCards.length === 0
+                    ? ''
+                    : (activeCards.length === 1 ? '1 cartela' : `${activeCards.length} cartelas`);
+            } else {
+                playerTopbarCountEl.textContent = cfg.isCustom ? `${cfg.min}–${cfg.max}` : '1–90';
+            }
+
+            viewPlayer.classList.toggle('fit-viewport', !isCardsTab || isSingleCard);
+            viewPlayer.classList.toggle('is-multi-view', isMultiCards);
+
+            const hasCards = activeCards.length > 0;
+            playerShareQrBtn.classList.toggle('hidden-control', !hasCards);
+            playerQrBadge.textContent = String(activeCards.length);
+            playerQrBadge.classList.toggle('hidden-control', !hasCards);
 
             if (isCardsTab) {
-                playerSwitchTabBtn.textContent = '+ Nova';
+                playerFabDivider.classList.remove('hidden-control');
                 playerSwitchTabBtn.classList.remove('hidden-control');
-            } else if (activeCards.length > 0) {
-                playerSwitchTabBtn.textContent = `Minhas (${activeCards.length})`;
+                playerSwitchTabBtn.classList.add('fab-btn-primary');
+                playerSwitchIconAdd.classList.remove('hidden-control');
+                playerSwitchIconCards.classList.add('hidden-control');
+                playerSwitchCardsBadge.classList.add('hidden-control');
+                playerSwitchTabBtn.setAttribute('aria-label', 'Nova cartela');
+                playerSwitchTabBtn.setAttribute('title', 'Nova cartela');
+            } else if (hasCards) {
+                playerFabDivider.classList.remove('hidden-control');
                 playerSwitchTabBtn.classList.remove('hidden-control');
+                playerSwitchTabBtn.classList.remove('fab-btn-primary');
+                playerSwitchIconAdd.classList.add('hidden-control');
+                playerSwitchIconCards.classList.remove('hidden-control');
+                playerSwitchCardsBadge.textContent = String(activeCards.length);
+                playerSwitchCardsBadge.classList.remove('hidden-control');
+                const label = activeCards.length === 1
+                    ? 'Ver minha cartela'
+                    : `Ver minhas ${activeCards.length} cartelas`;
+                playerSwitchTabBtn.setAttribute('aria-label', label);
+                playerSwitchTabBtn.setAttribute('title', 'Minhas cartelas');
             } else {
+                playerFabDivider.classList.add('hidden-control');
                 playerSwitchTabBtn.classList.add('hidden-control');
+                playerSwitchTabBtn.classList.remove('fab-btn-primary');
+                playerSwitchCardsBadge.classList.add('hidden-control');
             }
 
             playerBuilderEl.hidden = isCardsTab;
@@ -5465,8 +6334,10 @@
             if (isCardsTab) {
                 renderPlayerCardsView();
             } else {
+                closePopoverSafe(playerCardMenuPopover);
                 renderPlayerBuilder();
             }
+            updatePlayerResetAllButton();
         }
 
         function setupDialogLightDismissFallback() {
@@ -5765,8 +6636,11 @@
             removeCardDialog.returnValue = '';
             if (action === 'remove' && pendingRemoveCardId) {
                 const removed = customCards.find(c => c.id === pendingRemoveCardId);
+                const wasWinner = announcedWinners.delete(pendingRemoveCardId);
                 customCards = customCards.filter(c => c.id !== pendingRemoveCardId);
-                announcedWinners.delete(pendingRemoveCardId);
+                if (wasWinner) {
+                    stopCelebrationFireworks();
+                }
                 savePresenterState();
                 updateUI(removed ? `Cartela de ${removed.name} removida.` : '');
             }
@@ -5786,6 +6660,7 @@
         playerSwitchTabBtn.addEventListener('click', () => {
             closePopoverSafe(playerCardMenuPopover);
             if (playerState.activeTab === 'cards') {
+                stopCelebrationFireworks();
                 playerState.activeTab = 'builder';
                 savePlayerState();
                 renderPlayerView();
@@ -5847,78 +6722,179 @@
                 return;
             }
 
+            const sortedNumbers = [...draftNums].sort((a, b) => a - b);
+            const activeCards = getActivePlayerCards();
+            const conflict = findDuplicateCardConflict({ name: cleanName, numbers: sortedNumbers }, activeCards, !cfg.isCustom);
+            if (conflict) {
+                if (conflict.type === 'physical') {
+                    showPlayerFormMessage(`Esses números são iguais à cartela pré-existente ${conflict.matchId}. Altere pelo menos um número.`, 'error');
+                } else {
+                    showPlayerFormMessage(`Você já salvou uma cartela com esses mesmos números (${conflict.matchName}). Altere pelo menos um número.`, 'error');
+                }
+                return;
+            }
+
             playerNameInput.removeAttribute('aria-invalid');
             showPlayerFormMessage('', 'error');
 
             const newCard = {
                 id: `${cfg.isCustom ? 'PC' : 'P'}${playerState.nextLocalSeq++}`,
                 name: cleanName,
-                numbers: [...draftNums].sort((a, b) => a - b),
+                numbers: sortedNumbers,
                 markedNumbers: []
             };
-            const list = [...getActivePlayerCards()];
+            const list = [...activeCards];
             list.unshift(newCard);
             setActivePlayerCards(list);
             setActiveSelectedCardId(newCard.id);
             setActiveDraftNumbers([]);
             playerState.draftName = '';
             playerState.activeTab = 'cards';
-            playerState.cardViewMode = 'qr';
+            playerQrState = null;
+            playerQrCacheKey = '';
+            playerQrPageIndex = 0;
             savePlayerState();
             renderPlayerView();
             const totalSaved = list.length;
             announce(totalSaved === 1
-                ? `Cartela de ${cleanName} salva com sucesso. QR Code pronto para leitura.`
-                : `Cartela de ${cleanName} salva com sucesso. QR Code atualizado com todas as ${totalSaved} cartelas.`);
+                ? `Cartela de ${cleanName} salva com sucesso. Chame o apresentador e mostre o QR Code para que ele salve sua cartela no sistema.`
+                : `Cartela de ${cleanName} salva com sucesso. Total de ${totalSaved} cartelas salvas. Chame o apresentador e mostre o QR Code para que ele salve suas cartelas no sistema.`);
+            playerCardSavedDesc.textContent = totalSaved === 1
+                ? `Cartela de "${cleanName}" salva! Chame o apresentador e mostre o QR Code para que ele salve sua cartela no sistema.`
+                : `Cartela de "${cleanName}" salva! Chame o apresentador e mostre o QR Code para que ele salve suas ${totalSaved} cartelas no sistema.`;
+            playerCardSavedDialog.showModal();
         });
 
-        playerSavedListEl.addEventListener('click', (e) => {
-            const tab = e.target.closest('.saved-card-tab');
-            if (!tab) return;
-            const id = tab.dataset.cardId;
-            if (!id || id === getActiveSelectedCardId()) return;
-            setActiveSelectedCardId(id);
-            savePlayerState();
-            renderPlayerCardsView();
-        });
-
-        function updatePlayerPlayMetrics(activeCard) {
-            const markedSet = new Set(activeCard.markedNumbers);
-            const markedCount = markedSet.size;
-            const totalNums = activeCard.numbers.length;
-            const isBingo = markedCount === totalNums;
-
-            playerMarkedCountEl.textContent = String(markedCount);
-            playerClearMarksBtn.disabled = markedCount === 0;
-            playerPlayPanel.classList.toggle('winning-card', isBingo);
-            playerBingoBanner.classList.toggle('hidden-control', !isBingo);
-
-            const activeTab = playerSavedListEl.querySelector(`.saved-card-tab[data-card-id="${CSS.escape(activeCard.id)}"]`);
-            if (activeTab) {
-                const subM = activeTab.querySelector('.saved-card-sub-mobile');
-                const subD = activeTab.querySelector('.saved-card-sub-desktop');
-                if (subM) subM.textContent = `· ${markedCount}/${totalNums}`;
-                if (subD) subD.textContent = `${markedCount} / ${totalNums} marcados`;
-                let dot = activeTab.querySelector('.saved-card-bingo-dot');
-                if (isBingo && !dot) {
-                    dot = document.createElement('span');
-                    dot.className = 'saved-card-bingo-dot';
-                    dot.setAttribute('aria-hidden', 'true');
-                    activeTab.prepend(dot);
-                } else if (!isBingo && dot) {
-                    dot.remove();
-                }
+        playerCardSavedDialog.addEventListener('close', () => {
+            const action = playerCardSavedDialog.returnValue;
+            playerCardSavedDialog.returnValue = '';
+            if (action === 'show_qr') {
+                openPlayerQrDialog();
             }
-        }
+        });
 
-        playerPlayGrid.addEventListener('click', (e) => {
+        playerShareQrBtn.addEventListener('click', openPlayerQrDialog);
+
+        playerResetAllMarksBtn.addEventListener('click', () => {
+            const activeCards = getActivePlayerCards();
+            const totalMarked = activeCards.reduce((sum, c) => sum + c.markedNumbers.length, 0);
+            if (totalMarked === 0) return;
+            playerResetMarksDesc.textContent = activeCards.length === 1
+                ? 'Deseja limpar os números marcados da sua cartela? A cartela salva será mantida.'
+                : `Deseja limpar os números marcados de todas as ${activeCards.length} cartelas? As cartelas salvas serão mantidas.`;
+            playerResetMarksDialog.showModal();
+        });
+
+        playerResetMarksDialog.addEventListener('close', () => {
+            const action = playerResetMarksDialog.returnValue;
+            playerResetMarksDialog.returnValue = '';
+            if (action !== 'confirm') return;
+            const activeCards = getActivePlayerCards();
+            if (activeCards.length === 0) return;
+            activeCards.forEach(card => {
+                card.markedNumbers = [];
+                const cardEl = playerCardsGrid.querySelector(`.player-play-card[data-card-id="${CSS.escape(card.id)}"]`);
+                if (cardEl) {
+                    cardEl.querySelectorAll('.player-play-cell').forEach(btn => {
+                        btn.setAttribute('aria-pressed', 'false');
+                    });
+                    updatePlayerCardStatusUI(cardEl, card);
+                }
+            });
+            savePlayerState();
+            updatePlayerResetAllButton();
+            stopCelebrationFireworks();
+            announce(activeCards.length === 1
+                ? 'Marcações da cartela reiniciadas.'
+                : 'Marcações de todas as cartelas reiniciadas.');
+        });
+
+        playerQrDialog.addEventListener('close', () => {
+            playerQrDialog.returnValue = '';
+        });
+
+        playerQrPrevBtn.addEventListener('click', () => {
+            if (playerQrPageIndex > 0) {
+                playerQrPageIndex--;
+                renderPlayerQrPage();
+            }
+        });
+
+        playerQrNextBtn.addEventListener('click', () => {
+            if (playerQrState && playerQrPageIndex < playerQrState.payloads.length - 1) {
+                playerQrPageIndex++;
+                renderPlayerQrPage();
+            }
+        });
+
+        playerCardsGrid.addEventListener('pointerdown', (e) => {
+            const trigger = e.target.closest('.player-card-menu-trigger');
+            if (trigger && isPopoverOpenSafe(playerCardMenuPopover) && trigger === activeMenuTriggerEl) {
+                suppressMenuClickForTrigger = trigger;
+            } else {
+                suppressMenuClickForTrigger = null;
+            }
+        });
+
+        playerCardsGrid.addEventListener('click', (e) => {
+            const menuTrigger = e.target.closest('.player-card-menu-trigger');
+            if (menuTrigger) {
+                e.stopPropagation();
+                if (suppressMenuClickForTrigger === menuTrigger) {
+                    suppressMenuClickForTrigger = null;
+                    closePopoverSafe(playerCardMenuPopover);
+                    return;
+                }
+                suppressMenuClickForTrigger = null;
+
+                if (!hasNativePopover && isPopoverOpenSafe(playerCardMenuPopover) && activeMenuTriggerEl === menuTrigger) {
+                    closePopoverSafe(playerCardMenuPopover);
+                    return;
+                }
+
+                const cardId = menuTrigger.dataset.cardId;
+                const card = getActivePlayerCards().find(c => c.id === cardId);
+                if (!card) return;
+
+                if (activeMenuTriggerEl && activeMenuTriggerEl !== menuTrigger) {
+                    activeMenuTriggerEl.setAttribute('aria-expanded', 'false');
+                }
+                if (hasNativePopover && isPopoverOpenSafe(playerCardMenuPopover)) {
+                    closePopoverSafe(playerCardMenuPopover);
+                }
+
+                activeMenuCardId = card.id;
+                activeMenuTriggerEl = menuTrigger;
+                playerClearMarksBtn.disabled = card.markedNumbers.length === 0;
+                menuTrigger.setAttribute('aria-expanded', 'true');
+
+                if (hasNativePopover && typeof playerCardMenuPopover.showPopover === 'function') {
+                    try {
+                        playerCardMenuPopover.showPopover();
+                    } catch (err) {}
+                } else {
+                    playerCardMenuPopover.classList.add(':popover-open');
+                }
+                positionPopoverWithinViewport(playerCardMenuPopover, menuTrigger);
+                requestAnimationFrame(() => {
+                    if (activeMenuTriggerEl === menuTrigger && isPopoverOpenSafe(playerCardMenuPopover)) {
+                        positionPopoverWithinViewport(playerCardMenuPopover, menuTrigger);
+                    }
+                });
+                return;
+            }
+
             const cell = e.target.closest('.player-play-cell');
             if (!cell) return;
+            const cardEl = cell.closest('.player-play-card');
+            if (!cardEl) return;
+            const cardId = cardEl.dataset.cardId;
             const num = Number(cell.dataset.num);
-            const activeCard = getSelectedPlayerCard();
+            const activeCard = getActivePlayerCards().find(c => c.id === cardId);
             if (!activeCard || !Number.isInteger(num)) return;
 
             const currentMarked = new Set(activeCard.markedNumbers);
+            const wasWinner = currentMarked.size === activeCard.numbers.length;
             const willMark = !currentMarked.has(num);
             if (willMark) {
                 currentMarked.add(num);
@@ -5928,57 +6904,38 @@
             activeCard.markedNumbers = Array.from(currentMarked);
             cell.setAttribute('aria-pressed', willMark ? 'true' : 'false');
             savePlayerState();
-            updatePlayerPlayMetrics(activeCard);
-            if (currentMarked.size === activeCard.numbers.length) {
+            updatePlayerCardStatusUI(cardEl, activeCard);
+            if (willMark && currentMarked.size === activeCard.numbers.length) {
                 announce(`Bingo na cartela de ${activeCard.name}!`);
-            }
-        });
-
-        playerTabQrBtn.addEventListener('click', () => {
-            playerState.cardViewMode = 'qr';
-            savePlayerState();
-            renderPlayerCardsView();
-        });
-
-        playerTabPlayBtn.addEventListener('click', () => {
-            playerState.cardViewMode = 'play';
-            savePlayerState();
-            renderPlayerCardsView();
-        });
-
-        goToPlayBtn.addEventListener('click', () => {
-            playerState.cardViewMode = 'play';
-            savePlayerState();
-            renderPlayerCardsView();
-        });
-
-        playerQrPrevBtn.addEventListener('click', () => {
-            if (playerQrPageIndex > 0) {
-                playerQrPageIndex--;
-                renderPlayerQrPage(getSelectedPlayerCard());
-            }
-        });
-
-        playerQrNextBtn.addEventListener('click', () => {
-            if (playerQrState && playerQrPageIndex < playerQrState.payloads.length - 1) {
-                playerQrPageIndex++;
-                renderPlayerQrPage(getSelectedPlayerCard());
+                triggerWinFireworks();
+            } else if (!willMark && wasWinner) {
+                stopCelebrationFireworks();
             }
         });
 
         playerClearMarksBtn.addEventListener('click', () => {
-            const activeCard = getSelectedPlayerCard();
+            const targetId = activeMenuCardId;
             closePopoverSafe(playerCardMenuPopover);
+            if (!targetId) return;
+            const activeCard = getActivePlayerCards().find(c => c.id === targetId);
             if (!activeCard) return;
             activeCard.markedNumbers = [];
             savePlayerState();
-            renderPlayerCardsView();
-            announce('Marcações da cartela limpas.');
+            const cardEl = playerCardsGrid.querySelector(`.player-play-card[data-card-id="${CSS.escape(activeCard.id)}"]`);
+            if (cardEl) {
+                cardEl.querySelectorAll('.player-play-cell').forEach(btn => {
+                    btn.setAttribute('aria-pressed', 'false');
+                });
+                updatePlayerCardStatusUI(cardEl, activeCard);
+            }
+            stopCelebrationFireworks();
+            announce(`Marcações da cartela de ${activeCard.name} limpas.`);
         });
 
         playerDeleteCardBtn.addEventListener('click', () => {
-            const activeCard = getSelectedPlayerCard();
-            if (activeCard) askDeletePlayerCard(activeCard.id);
+            if (activeMenuCardId) {
+                askDeletePlayerCard(activeMenuCardId);
+            }
         });
 
         deletePlayerCardDialog.addEventListener('close', () => {
@@ -5995,6 +6952,14 @@
                 if (updated.length === 0) {
                     playerState.activeTab = 'builder';
                 }
+                playerQrState = null;
+                playerQrCacheKey = '';
+                playerQrPageIndex = 0;
+                if (target && target.markedNumbers.length === target.numbers.length) {
+                    stopCelebrationFireworks();
+                } else if (updated.length === 0) {
+                    stopCelebrationFireworks();
+                }
                 savePlayerState();
                 renderPlayerView();
                 if (target) {
@@ -6004,14 +6969,532 @@
             pendingDeletePlayerCardId = null;
         });
 
+        // Seasonal Theme Manager (Natal 15/12–25/12 · Ano-Novo 26/12–02/01)
+        function detectSeasonFromDate(date = new Date()) {
+            const dObj = date instanceof Date ? date : new Date(date);
+            const month = dObj.getMonth() + 1;
+            const day = dObj.getDate();
+            if (month === 12 && day >= 15 && day <= 25) return 'christmas';
+            if ((month === 12 && day >= 26) || (month === 1 && day <= 2)) return 'newyear';
+            return 'default';
+        }
+
+        function getSeasonLabel(season) {
+            if (season === 'christmas') return 'Natal';
+            if (season === 'newyear') return 'Ano-Novo';
+            return 'Padrão';
+        }
+
+        function getUrlSeasonOverride() {
+            try {
+                const raw = (new URLSearchParams(window.location.search).get('tema') || '').toLowerCase();
+                if (raw === 'natal' || raw === 'christmas') return 'christmas';
+                if (raw === 'anonovo' || raw === 'newyear') return 'newyear';
+                if (raw === 'padrao' || raw === 'default') return 'default';
+            } catch (err) {}
+            return null;
+        }
+
+        function getStoredSeasonPref() {
+            try {
+                const val = localStorage.getItem(SEASON_STORAGE_KEY);
+                if (val === 'default' || val === 'christmas' || val === 'newyear' || val === 'auto') {
+                    return val;
+                }
+            } catch (err) {}
+            return 'auto';
+        }
+
+        function resolveSeasonTheme(pref, date = new Date()) {
+            if (pref === 'default' || pref === 'christmas' || pref === 'newyear') {
+                return pref;
+            }
+            return detectSeasonFromDate(date);
+        }
+
+        function applySeasonTheme(prefOverride) {
+            const urlOverride = prefOverride === undefined ? getUrlSeasonOverride() : null;
+            const pref = prefOverride !== undefined ? prefOverride : getStoredSeasonPref();
+            const detected = detectSeasonFromDate(new Date());
+            const effective = urlOverride || resolveSeasonTheme(pref, new Date());
+
+            document.documentElement.dataset.season = effective;
+
+            if (homeSeasonBadge && homeSeasonBadgeText) {
+                if (effective === 'christmas') {
+                    homeSeasonBadgeText.textContent = 'Edição de Natal';
+                    homeSeasonBadge.classList.remove('hidden-control');
+                } else if (effective === 'newyear') {
+                    homeSeasonBadgeText.textContent = 'Edição de Ano-Novo';
+                    homeSeasonBadge.classList.remove('hidden-control');
+                } else {
+                    homeSeasonBadgeText.textContent = '';
+                    homeSeasonBadge.classList.add('hidden-control');
+                }
+            }
+
+            if (seasonAutoBadge) {
+                seasonAutoBadge.textContent = getSeasonLabel(detected);
+            }
+
+            const radioMap = [
+                [seasonAutoBtn, !urlOverride && pref === 'auto'],
+                [seasonDefaultBtn, urlOverride ? effective === 'default' : pref === 'default'],
+                [seasonChristmasBtn, urlOverride ? effective === 'christmas' : pref === 'christmas'],
+                [seasonNewyearBtn, urlOverride ? effective === 'newyear' : pref === 'newyear']
+            ];
+            radioMap.forEach(([btn, checked]) => {
+                if (btn) btn.setAttribute('aria-checked', checked ? 'true' : 'false');
+            });
+
+            syncFireworksMode();
+        }
+
+        function setSeasonThemePref(pref) {
+            if (!['auto', 'default', 'christmas', 'newyear'].includes(pref)) return;
+            try {
+                if (pref === 'auto') {
+                    localStorage.removeItem(SEASON_STORAGE_KEY);
+                } else {
+                    localStorage.setItem(SEASON_STORAGE_KEY, pref);
+                }
+            } catch (err) {}
+            applySeasonTheme(pref);
+            closePopoverSafe(presenterOptionsPopover);
+            const effective = document.documentElement.dataset.season;
+            announce(pref === 'auto'
+                ? `Tema comemorativo em modo automático: ${getSeasonLabel(effective)}.`
+                : `Tema comemorativo alterado para ${getSeasonLabel(effective)}.`);
+        }
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === SEASON_STORAGE_KEY) {
+                applySeasonTheme(getStoredSeasonPref());
+            }
+        });
+
+        [
+            [seasonAutoBtn, 'auto'],
+            [seasonDefaultBtn, 'default'],
+            [seasonChristmasBtn, 'christmas'],
+            [seasonNewyearBtn, 'newyear']
+        ].forEach(([btn, pref]) => {
+            if (btn) {
+                btn.addEventListener('click', () => setSeasonThemePref(pref));
+            }
+        });
+
+        // Minimalist Fireworks Engine (Canvas2D, mobile-friendly, prefers-reduced-motion aware)
+        const reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+        const fireworksCtx = fireworksCanvas && fireworksCanvas.getContext ? fireworksCanvas.getContext('2d') : null;
+        const FW_MAX_PARTICLES = 180;
+        const FW_MAX_RINGS = 14;
+        const FW_CELEBRATION_LAUNCH_S = 2.45;
+
+        const fireworksState = {
+            mode: 'idle', // 'idle' | 'ambient' | 'celebration'
+            rafId: null,
+            lastTs: 0,
+            spawnCooldown: 0,
+            celebrationRemaining: 0,
+            width: 0,
+            height: 0,
+            dpr: 1,
+            particles: [],
+            rings: [],
+            lastZone: -1
+        };
+
+        function prefersReducedMotion() {
+            return Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+        }
+
+        function isFestiveSeason() {
+            const season = document.documentElement.dataset.season || 'default';
+            return season === 'christmas' || season === 'newyear';
+        }
+
+        function getFireworkPalette() {
+            const season = document.documentElement.dataset.season || 'default';
+            const isDark = getRenderedScheme() === 'dark';
+            if (season === 'christmas') {
+                return isDark
+                    ? ['#f87171', '#4ade80', '#fbbf24', '#fde68a']
+                    : ['#b91c1c', '#15803d', '#b45309', '#d97706'];
+            }
+            if (season === 'newyear') {
+                return isDark
+                    ? ['#fbbf24', '#fde68a', '#60a5fa', '#f59e0b']
+                    : ['#b45309', '#1d4ed8', '#ca8a04', '#334155'];
+            }
+            return isDark
+                ? ['#60a5fa', '#fbbf24', '#34d399', '#93c5fd']
+                : ['#2563eb', '#d97706', '#0f766e', '#475569'];
+        }
+
+        function resizeFireworksCanvas() {
+            if (!fireworksCanvas || !fireworksCtx) return;
+            const vw = Math.max(1, window.innerWidth || document.documentElement.clientWidth || 1);
+            const vh = Math.max(1, window.innerHeight || document.documentElement.clientHeight || 1);
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            if (fireworksState.width === vw && fireworksState.height === vh && fireworksState.dpr === dpr) {
+                return;
+            }
+            fireworksState.width = vw;
+            fireworksState.height = vh;
+            fireworksState.dpr = dpr;
+            fireworksCanvas.width = Math.round(vw * dpr);
+            fireworksCanvas.height = Math.round(vh * dpr);
+            fireworksCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function pickAmbientFireworkPosition() {
+            const vw = fireworksState.width || window.innerWidth || 390;
+            const vh = fireworksState.height || window.innerHeight || 844;
+            const isNarrow = vw < 560;
+            const zones = isNarrow
+                ? [
+                    { xMin: 0.12, xMax: 0.34, yMin: 0.08, yMax: 0.22 },
+                    { xMin: 0.66, xMax: 0.88, yMin: 0.08, yMax: 0.22 },
+                    { xMin: 0.28, xMax: 0.72, yMin: 0.08, yMax: 0.17 },
+                    { xMin: 0.10, xMax: 0.28, yMin: 0.80, yMax: 0.92 },
+                    { xMin: 0.72, xMax: 0.90, yMin: 0.80, yMax: 0.92 }
+                ]
+                : [
+                    { xMin: 0.08, xMax: 0.26, yMin: 0.10, yMax: 0.30 },
+                    { xMin: 0.74, xMax: 0.92, yMin: 0.10, yMax: 0.30 },
+                    { xMin: 0.07, xMax: 0.22, yMin: 0.42, yMax: 0.72 },
+                    { xMin: 0.78, xMax: 0.93, yMin: 0.42, yMax: 0.72 },
+                    { xMin: 0.14, xMax: 0.30, yMin: 0.74, yMax: 0.88 },
+                    { xMin: 0.70, xMax: 0.86, yMin: 0.74, yMax: 0.88 }
+                ];
+            let zoneIdx = Math.floor(Math.random() * zones.length);
+            if (zoneIdx === fireworksState.lastZone) {
+                zoneIdx = (zoneIdx + 1) % zones.length;
+            }
+            fireworksState.lastZone = zoneIdx;
+            const z = zones[zoneIdx];
+            return {
+                x: vw * (z.xMin + Math.random() * (z.xMax - z.xMin)),
+                y: vh * (z.yMin + Math.random() * (z.yMax - z.yMin))
+            };
+        }
+
+        function pickCelebrationFireworkPosition() {
+            const vw = fireworksState.width || window.innerWidth || 390;
+            const vh = fireworksState.height || window.innerHeight || 844;
+            const bands = [
+                { xMin: 0.14, xMax: 0.36, yMin: 0.12, yMax: 0.36 },
+                { xMin: 0.64, xMax: 0.86, yMin: 0.12, yMax: 0.36 },
+                { xMin: 0.34, xMax: 0.66, yMin: 0.11, yMax: 0.28 },
+                { xMin: 0.16, xMax: 0.42, yMin: 0.34, yMax: 0.56 },
+                { xMin: 0.58, xMax: 0.84, yMin: 0.34, yMax: 0.56 }
+            ];
+            let idx = Math.floor(Math.random() * bands.length);
+            if (idx === fireworksState.lastZone) {
+                idx = (idx + 1) % bands.length;
+            }
+            fireworksState.lastZone = idx;
+            const b = bands[idx];
+            return {
+                x: vw * (b.xMin + Math.random() * (b.xMax - b.xMin)),
+                y: vh * (b.yMin + Math.random() * (b.yMax - b.yMin))
+            };
+        }
+
+        function spawnFireworkBurst(x, y, isAmbient) {
+            const palette = getFireworkPalette();
+            const isDark = getRenderedScheme() === 'dark';
+            const vw = fireworksState.width || window.innerWidth || 390;
+            const scale = Math.min(1, Math.max(0.76, vw / 720));
+            const primaryColor = palette[Math.floor(Math.random() * palette.length)];
+            const secondaryColor = palette[(palette.indexOf(primaryColor) + 1 + Math.floor(Math.random() * (palette.length - 1))) % palette.length];
+
+            const sparkCount = isAmbient
+                ? (12 + Math.floor(Math.random() * 4))
+                : (18 + Math.floor(Math.random() * 5));
+
+            if (fireworksState.rings.length < FW_MAX_RINGS) {
+                fireworksState.rings.push({
+                    x,
+                    y,
+                    startRadius: 3,
+                    maxRadius: (isAmbient ? 34 + Math.random() * 14 : 46 + Math.random() * 20) * scale,
+                    age: 0,
+                    life: isAmbient ? 0.46 : 0.40,
+                    color: primaryColor,
+                    baseAlpha: isAmbient ? (isDark ? 0.36 : 0.28) : (isDark ? 0.48 : 0.38)
+                });
+            }
+
+            const availableSlots = FW_MAX_PARTICLES - fireworksState.particles.length;
+            const toCreate = Math.min(sparkCount, Math.max(0, availableSlots));
+            if (toCreate <= 0) return;
+
+            const baseAngle = Math.random() * Math.PI * 2;
+            const minSpeed = (isAmbient ? 84 : 115) * scale;
+            const maxSpeed = (isAmbient ? 136 : 190) * scale;
+            const baseAlpha = isAmbient
+                ? (isDark ? 0.80 : 0.72)
+                : (isDark ? 0.94 : 0.88);
+
+            for (let i = 0; i < toCreate; i++) {
+                const angle = baseAngle + (Math.PI * 2 * i) / toCreate + (Math.random() - 0.5) * 0.22;
+                const speed = minSpeed + Math.random() * (maxSpeed - minSpeed);
+                const color = i % 3 === 0 ? secondaryColor : primaryColor;
+                fireworksState.particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    age: 0,
+                    life: (isAmbient ? 0.86 : 0.92) + Math.random() * 0.30,
+                    size: isAmbient ? (1.8 + Math.random() * 0.7) : (2.2 + Math.random() * 0.9),
+                    gravity: isAmbient ? 30 : 44,
+                    color,
+                    baseAlpha
+                });
+            }
+        }
+
+        function stopAllFireworks() {
+            if (fireworksState.rafId !== null) {
+                cancelAnimationFrame(fireworksState.rafId);
+                fireworksState.rafId = null;
+            }
+            fireworksState.mode = 'idle';
+            fireworksState.lastTs = 0;
+            fireworksState.spawnCooldown = 0;
+            fireworksState.celebrationRemaining = 0;
+            fireworksState.particles.length = 0;
+            fireworksState.rings.length = 0;
+            if (fireworksCtx && fireworksCanvas) {
+                fireworksCtx.clearRect(0, 0, fireworksState.width || fireworksCanvas.width, fireworksState.height || fireworksCanvas.height);
+                fireworksCanvas.classList.remove('is-celebration');
+                fireworksCanvas.hidden = true;
+            }
+        }
+
+        function stopCelebrationFireworks() {
+            if (fireworksState.mode === 'celebration') {
+                stopAllFireworks();
+                syncFireworksMode();
+            }
+        }
+
+        function stepFireworks(now) {
+            fireworksState.rafId = null;
+            if (!fireworksCtx || !fireworksCanvas || fireworksState.mode === 'idle' || prefersReducedMotion() || document.hidden) {
+                stopAllFireworks();
+                return;
+            }
+
+            const dt = fireworksState.lastTs > 0
+                ? Math.max(0, Math.min((now - fireworksState.lastTs) / 1000, 0.05))
+                : 0.016;
+            fireworksState.lastTs = now;
+
+            if (fireworksState.mode === 'ambient') {
+                fireworksState.spawnCooldown -= dt;
+                if (fireworksState.spawnCooldown <= 0) {
+                    const pos = pickAmbientFireworkPosition();
+                    spawnFireworkBurst(pos.x, pos.y, true);
+                    fireworksState.spawnCooldown = 1.3 + Math.random() * 0.75;
+                }
+            } else if (fireworksState.mode === 'celebration') {
+                fireworksState.celebrationRemaining = Math.max(0, fireworksState.celebrationRemaining - dt);
+                if (fireworksState.celebrationRemaining > 0) {
+                    fireworksState.spawnCooldown -= dt;
+                    if (fireworksState.spawnCooldown <= 0) {
+                        const pos = pickCelebrationFireworkPosition();
+                        spawnFireworkBurst(pos.x, pos.y, false);
+                        fireworksState.spawnCooldown = 0.28 + Math.random() * 0.12;
+                    }
+                }
+            }
+
+            fireworksCtx.clearRect(0, 0, fireworksState.width, fireworksState.height);
+
+            // Expanding minimalist rings + brief soft center flash
+            fireworksCtx.lineWidth = 1.5;
+            for (let i = fireworksState.rings.length - 1; i >= 0; i--) {
+                const ring = fireworksState.rings[i];
+                ring.age += dt;
+                if (ring.age >= ring.life) {
+                    fireworksState.rings.splice(i, 1);
+                    continue;
+                }
+                const t = Math.max(0, Math.min(1, ring.age / ring.life));
+                const eased = 1 - Math.pow(1 - t, 3);
+                const radius = Math.max(0.5, ring.startRadius + (ring.maxRadius - ring.startRadius) * eased);
+                const alpha = ring.baseAlpha * (1 - t);
+                if (alpha > 0.01) {
+                    fireworksCtx.globalAlpha = alpha;
+                    fireworksCtx.strokeStyle = ring.color;
+                    fireworksCtx.beginPath();
+                    fireworksCtx.arc(ring.x, ring.y, radius, 0, Math.PI * 2);
+                    fireworksCtx.stroke();
+                }
+                if (ring.age < 0.14) {
+                    const flashAlpha = (1 - ring.age / 0.14) * ring.baseAlpha * 1.15;
+                    if (flashAlpha > 0.01) {
+                        fireworksCtx.globalAlpha = Math.min(0.85, flashAlpha);
+                        fireworksCtx.fillStyle = ring.color;
+                        fireworksCtx.beginPath();
+                        fireworksCtx.arc(ring.x, ring.y, Math.max(1.5, 4.5 * (1 - ring.age / 0.14)), 0, Math.PI * 2);
+                        fireworksCtx.fill();
+                    }
+                }
+            }
+
+            // Crisp sparks with frame-rate-independent trails
+            const drag = Math.pow(0.958, dt * 60);
+            fireworksCtx.lineCap = 'round';
+            for (let i = fireworksState.particles.length - 1; i >= 0; i--) {
+                const p = fireworksState.particles[i];
+                p.age += dt;
+                if (p.age >= p.life) {
+                    fireworksState.particles.splice(i, 1);
+                    continue;
+                }
+                p.vx *= drag;
+                p.vy = p.vy * drag + p.gravity * dt;
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+
+                const t = Math.max(0, Math.min(1, p.age / p.life));
+                const alpha = p.baseAlpha * (1 - t) * (1 - t * 0.28);
+                if (alpha <= 0.01) continue;
+
+                const tailX = p.x - p.vx * 0.075;
+                const tailY = p.y - p.vy * 0.075;
+
+                fireworksCtx.globalAlpha = alpha * 0.78;
+                fireworksCtx.strokeStyle = p.color;
+                fireworksCtx.lineWidth = p.size;
+                fireworksCtx.beginPath();
+                fireworksCtx.moveTo(tailX, tailY);
+                fireworksCtx.lineTo(p.x, p.y);
+                fireworksCtx.stroke();
+
+                fireworksCtx.globalAlpha = alpha;
+                fireworksCtx.fillStyle = p.color;
+                fireworksCtx.beginPath();
+                fireworksCtx.arc(p.x, p.y, Math.max(0.5, p.size * 0.78), 0, Math.PI * 2);
+                fireworksCtx.fill();
+            }
+            fireworksCtx.globalAlpha = 1;
+
+            if (
+                fireworksState.mode === 'celebration' &&
+                fireworksState.celebrationRemaining <= 0 &&
+                fireworksState.particles.length === 0 &&
+                fireworksState.rings.length === 0
+            ) {
+                stopAllFireworks();
+                syncFireworksMode();
+                return;
+            }
+
+            fireworksState.rafId = requestAnimationFrame(stepFireworks);
+        }
+
+        function ensureFireworksLoopRunning() {
+            if (fireworksState.rafId !== null) return;
+            fireworksState.lastTs = 0;
+            fireworksState.rafId = requestAnimationFrame(stepFireworks);
+        }
+
+        function syncFireworksMode(options = {}) {
+            if (!fireworksCanvas || !fireworksCtx) return;
+            const { stopCelebration = false } = options || {};
+
+            if (prefersReducedMotion() || document.hidden) {
+                stopAllFireworks();
+                return;
+            }
+
+            if (fireworksState.mode === 'celebration' && !stopCelebration) {
+                return;
+            }
+
+            const shouldAmbient = activeView === 'home' && isFestiveSeason();
+            if (shouldAmbient) {
+                if (fireworksState.mode === 'ambient') return;
+                if (fireworksState.mode === 'celebration') {
+                    stopAllFireworks();
+                }
+                fireworksState.mode = 'ambient';
+                fireworksCanvas.classList.remove('is-celebration');
+                fireworksCanvas.hidden = false;
+                resizeFireworksCanvas();
+                fireworksState.spawnCooldown = 0.18;
+                ensureFireworksLoopRunning();
+            } else {
+                stopAllFireworks();
+            }
+        }
+
+        function triggerWinFireworks() {
+            if (!fireworksCanvas || !fireworksCtx || prefersReducedMotion() || document.hidden) {
+                return;
+            }
+            const alreadyCelebrating = fireworksState.mode === 'celebration';
+
+            if (!alreadyCelebrating) {
+                fireworksState.particles.length = 0;
+                fireworksState.rings.length = 0;
+                fireworksState.mode = 'celebration';
+                fireworksCanvas.classList.add('is-celebration');
+                fireworksCanvas.hidden = false;
+                resizeFireworksCanvas();
+            }
+
+            fireworksState.celebrationRemaining = FW_CELEBRATION_LAUNCH_S;
+            const firstPos = pickCelebrationFireworkPosition();
+            spawnFireworkBurst(firstPos.x, firstPos.y, false);
+            fireworksState.spawnCooldown = 0.18;
+            ensureFireworksLoopRunning();
+        }
+
+        if (reducedMotionQuery) {
+            const onReducedMotionChange = () => {
+                if (prefersReducedMotion()) {
+                    stopAllFireworks();
+                } else {
+                    syncFireworksMode();
+                }
+            };
+            if (typeof reducedMotionQuery.addEventListener === 'function') {
+                reducedMotionQuery.addEventListener('change', onReducedMotionChange);
+            } else if (typeof reducedMotionQuery.addListener === 'function') {
+                reducedMotionQuery.addListener(onReducedMotionChange);
+            }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                stopAllFireworks();
+            } else {
+                syncFireworksMode();
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (fireworksState.mode !== 'idle') {
+                resizeFireworksCanvas();
+            }
+        }, { passive: true });
+
         // Init
         applySchemeToDocument(getStoredScheme());
+        applySeasonTheme();
         loadPresenterState();
         loadPlayerState();
         initBoard();
         initPlayerPickerBoard();
         wirePopover(presenterOptionsPopover, presenterOptionsBtn);
-        wirePopover(playerCardMenuPopover, playerCardMenuBtn);
+        wirePlayerCardMenuPopover();
         setupDialogLightDismissFallback();
         showView('home');
     </script>
