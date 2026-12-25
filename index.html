@@ -908,12 +908,6 @@
             letter-spacing: 0.01em;
         }
 
-        :root[data-season="christmas"] .home-welcome-mark,
-        :root[data-season="newyear"] .home-welcome-mark {
-            border-color: var(--season-gold);
-            box-shadow: 0 0 0 3px color-mix(in srgb, var(--season-gold) 18%, transparent);
-        }
-
         .home-topbar {
             display: flex;
             justify-content: space-between;
@@ -944,10 +938,45 @@
             }
         }
 
-        .home-brand svg,
-        .home-welcome-mark svg {
+        .home-brand svg {
             transform-origin: center;
             animation: bingo-spin 10s linear infinite;
+        }
+
+        .home-topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 0;
+        }
+
+        .home-mode-topbar-btn {
+            min-height: 44px;
+            max-width: 14rem;
+            padding: 0 0.75rem;
+            border: 1px solid var(--border-strong);
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            font-weight: 600;
+            gap: 0.35rem;
+            min-width: 0;
+        }
+
+        .home-mode-topbar-btn:hover {
+            border-color: var(--accent);
+            background-color: var(--bg-hover);
+        }
+
+        .home-mode-topbar-btn svg {
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        #home-mode-name {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         .home-theme-btn {
@@ -955,6 +984,25 @@
             padding: 0 0.875rem;
             border: 1px solid var(--border-hairline);
             font-size: 0.9375rem;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 440px) {
+            .home-topbar {
+                gap: 0.5rem;
+            }
+            .home-topbar-actions {
+                gap: 0.375rem;
+            }
+            .home-mode-topbar-btn {
+                padding: 0 0.6rem;
+                font-size: 0.8125rem;
+                max-width: 10.5rem;
+            }
+            .home-theme-btn {
+                padding: 0 0.65rem;
+                font-size: 0.8125rem;
+            }
         }
 
         .home-center {
@@ -963,107 +1011,13 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 1rem 0 1.75rem;
-            gap: 1.25rem;
-        }
-
-        .home-mode-card {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 0.75rem 1rem;
-            padding: 0.9rem 1.15rem;
-            border-radius: 16px;
-            border: 1.5px solid var(--border-strong);
-            background-color: var(--bg-surface);
-        }
-
-        .home-mode-info {
-            display: flex;
-            flex-direction: column;
-            gap: 0.15rem;
-            min-width: 0;
-            flex: 1 1 13rem;
-        }
-
-        .home-mode-label {
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-        }
-
-        .home-mode-title {
-            font-size: 1.125rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            line-height: 1.25;
-        }
-
-        .home-mode-spec {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-            font-variant-numeric: tabular-nums;
-            line-height: 1.3;
-        }
-
-        .home-mode-actions {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .home-mode-btn {
-            min-height: 44px;
-            padding: 0.45rem 0.85rem;
-            border-radius: 10px;
-            border: 1px solid var(--border-strong);
-            background-color: var(--bg-subtle);
-            color: var(--text-primary);
-            font-size: 0.875rem;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            cursor: pointer;
-            transition: border-color 140ms ease, background-color 140ms ease;
-        }
-
-        .home-mode-btn:hover {
-            border-color: var(--accent);
-            background-color: var(--bg-hover);
-        }
-
-        .home-mode-btn.primary {
-            border-color: var(--accent);
-            background-color: var(--accent);
-            color: var(--on-accent);
-        }
-
-        .home-mode-btn.primary:hover {
-            background-color: var(--accent-hover);
+            padding: 1.5rem 0 2.5rem;
+            gap: 2.25rem;
         }
 
         .home-header {
             text-align: center;
             max-width: 32rem;
-        }
-
-        .home-welcome-mark {
-            width: 56px;
-            height: 56px;
-            border-radius: 16px;
-            background-color: var(--bg-surface);
-            border: 1.5px solid var(--border-strong);
-            color: var(--accent);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1rem;
         }
 
         .home-header h1 {
@@ -3918,7 +3872,6 @@
                 animation-duration: 0.01ms !important;
             }
             .home-brand svg,
-            .home-welcome-mark svg,
             .season-ornament-pulse {
                 animation: none !important;
             }
@@ -3979,18 +3932,21 @@
                 <svg class="icon icon-sm" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M323-111.5Q250-143 196-197t-85-127.5Q80-398 80-482t31-156.5Q142-711 196-765t127-84.5Q396-880 480-880t157 30.5Q710-819 764-765t85 126.5Q880-566 880-482t-31 157.5Q818-251 764-197t-127 85.5Q564-80 480-80t-157-31.5ZM480-138q35-36 58.5-82.5T577-331H384q14 60 37.5 108t58.5 85Zm-85-12q-25-38-43-82t-30-99H172q38 71 88 111.5T395-150Zm171-1q72-23 129.5-69T788-331H639q-13 54-30.5 98T566-151ZM152-391h159q-3-27-3.5-48.5T307-482q0-25 1-44.5t4-43.5H152q-7 24-9.5 43t-2.5 45q0 26 2.5 46.5T152-391Zm221 0h215q4-31 5-50.5t1-40.5q0-20-1-38.5t-5-49.5H373q-4 31-5 49.5t-1 38.5q0 21 1 40.5t5 50.5Zm275 0h160q7-24 9.5-44.5T820-482q0-26-2.5-45t-9.5-43H649q3 35 4 53.5t1 34.5q0 22-1.5 41.5T648-391Zm-10-239h150q-33-69-90.5-115T565-810q25 37 42.5 80T638-630Zm-254 0h194q-11-53-37-102.5T480-820q-32 27-54 71t-42 119Zm-212 0h151q11-54 28-96.5t43-82.5q-75 19-131 64t-91 115Z"/></svg>
                 <span>Bingo</span>
             </span>
-            <button type="button" class="btn-ghost home-theme-btn js-theme-toggle" aria-label="Alternar tema claro ou escuro">
-                <svg class="icon icon-sm theme-icon-sun" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M579-381q41-41 41-99t-41-99q-41-41-99-41t-99 41q-41 41-41 99t41 99q41 41 99 41t99-41Zm-240.5 42.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM200-450H40v-60h160v60Zm720 0H760v-60h160v60ZM450-760v-160h60v160h-60Zm0 720v-160h60v160h-60ZM262-658l-100-97 43-44 96 100-39 41Zm494 496-98-100 41-41 99 98-42 43Zm-99-537 98-99 44 42-99 98-43-41ZM162-205l99-98 42 42-98 99-43-43Zm318-275Z"/></svg>
-                <svg class="icon icon-sm theme-icon-moon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q8 0 17 .5t23 1.5q-36 32-56 79t-20 99q0 90 63 153t153 63q52 0 99-18.5t79-51.5q1 12 1.5 19.5t.5 14.5q0 150-105 255T480-120Zm0-60q109 0 190-67.5T771-406q-25 11-53.67 16.5Q688.67-384 660-384q-114.69 0-195.34-80.66Q384-545.31 384-660q0-24 5-51.5t18-62.5q-98 27-162.5 109.5T180-480q0 125 87.5 212.5T480-180Zm-4-297Z"/></svg>
-                <span>Tema</span>
-            </button>
+            <div class="home-topbar-actions">
+                <button type="button" class="btn-ghost home-mode-topbar-btn" id="home-change-mode-btn" aria-label="Modalidade ativa: Bingo Padrão. Toque para alterar" title="Alterar modalidade">
+                    <svg class="icon icon-sm" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M427-120v-225h60v83h353v60H487v82h-60Zm-307-82v-60h247v60H120Zm187-166v-82H120v-60h187v-84h60v226h-60Zm120-82v-60h413v60H427Zm166-165v-225h60v82h187v60H653v83h-60Zm-473-83v-60h413v60H120Z"/></svg>
+                    <span id="home-mode-name">Bingo Padrão</span>
+                </button>
+                <button type="button" class="btn-ghost home-theme-btn js-theme-toggle" aria-label="Alternar tema claro ou escuro">
+                    <svg class="icon icon-sm theme-icon-sun" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M579-381q41-41 41-99t-41-99q-41-41-99-41t-99 41q-41 41-41 99t41 99q41 41 99 41t99-41Zm-240.5 42.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM200-450H40v-60h160v60Zm720 0H760v-60h160v60ZM450-760v-160h60v160h-60Zm0 720v-160h60v160h-60ZM262-658l-100-97 43-44 96 100-39 41Zm494 496-98-100 41-41 99 98-42 43Zm-99-537 98-99 44 42-99 98-43-41ZM162-205l99-98 42 42-98 99-43-43Zm318-275Z"/></svg>
+                    <svg class="icon icon-sm theme-icon-moon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q8 0 17 .5t23 1.5q-36 32-56 79t-20 99q0 90 63 153t153 63q52 0 99-18.5t79-51.5q1 12 1.5 19.5t.5 14.5q0 150-105 255T480-120Zm0-60q109 0 190-67.5T771-406q-25 11-53.67 16.5Q688.67-384 660-384q-114.69 0-195.34-80.66Q384-545.31 384-660q0-24 5-51.5t18-62.5q-98 27-162.5 109.5T180-480q0 125 87.5 212.5T480-180Zm-4-297Z"/></svg>
+                    <span>Tema</span>
+                </button>
+            </div>
         </div>
 
         <div class="home-center">
             <div class="home-header">
-                <div class="home-welcome-mark" aria-hidden="true">
-                    <svg class="icon icon-lg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M323-111.5Q250-143 196-197t-85-127.5Q80-398 80-482t31-156.5Q142-711 196-765t127-84.5Q396-880 480-880t157 30.5Q710-819 764-765t85 126.5Q880-566 880-482t-31 157.5Q818-251 764-197t-127 85.5Q564-80 480-80t-157-31.5ZM480-138q35-36 58.5-82.5T577-331H384q14 60 37.5 108t58.5 85Zm-85-12q-25-38-43-82t-30-99H172q38 71 88 111.5T395-150Zm171-1q72-23 129.5-69T788-331H639q-13 54-30.5 98T566-151ZM152-391h159q-3-27-3.5-48.5T307-482q0-25 1-44.5t4-43.5H152q-7 24-9.5 43t-2.5 45q0 26 2.5 46.5T152-391Zm221 0h215q4-31 5-50.5t1-40.5q0-20-1-38.5t-5-49.5H373q-4 31-5 49.5t-1 38.5q0 21 1 40.5t5 50.5Zm275 0h160q7-24 9.5-44.5T820-482q0-26-2.5-45t-9.5-43H649q3 35 4 53.5t1 34.5q0 22-1.5 41.5T648-391Zm-10-239h150q-33-69-90.5-115T565-810q25 37 42.5 80T638-630Zm-254 0h194q-11-53-37-102.5T480-820q-32 27-54 71t-42 119Zm-212 0h151q11-54 28-96.5t43-82.5q-75 19-131 64t-91 115Z"/></svg>
-                </div>
                 <div id="home-season-badge" class="home-season-badge hidden-control">
                     <svg class="icon icon-xs season-title-icon season-icon-christmas" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M538-80H423v-149H120l189-274h-95l266-377 266 377h-94l188 274H538v149ZM236-289h189-90 290-89 189-489Zm0 0h489L536-563h89L480-769 335-563h90L236-289Z"/></svg>
                     <svg class="icon icon-xs season-title-icon season-icon-newyear" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m772-635-43-100-104-46 104-45 43-95 43 95 104 45-104 46-43 100Zm0 595-43-96-104-45 104-45 43-101 43 101 104 45-104 45-43 96ZM333-194l-92-197-201-90 201-90 92-196 93 196 200 90-200 90-93 197Zm0-148 48-96 98-43-98-43-48-96-47 96-99 43 99 43 47 96Zm0-139Z"/></svg>
@@ -3998,24 +3954,6 @@
                 </div>
                 <h1 id="home-heading" tabindex="-1">Bem-vindo ao Bingo</h1>
                 <p class="home-subtitle">Toque na opção desejada para começar</p>
-            </div>
-
-            <div class="home-mode-card" aria-label="Modalidade selecionada">
-                <div class="home-mode-info">
-                    <span class="home-mode-label">Modalidade ativa</span>
-                    <span class="home-mode-title" id="home-mode-name">Bingo Padrão</span>
-                    <span class="home-mode-spec" id="home-mode-spec">1 a 90 · 15 números</span>
-                </div>
-                <div class="home-mode-actions">
-                    <button type="button" class="home-mode-btn" id="home-instructions-btn" aria-label="Como jogar esta modalidade">
-                        <svg class="icon icon-sm" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M478-240q21 0 35.5-14.5T528-290q0-21-14.5-35.5T478-340q-21 0-35.5 14.5T428-290q0 21 14.5 35.5T478-240Zm-36-154h74q0-33 7.5-52t42.5-52q26-26 41-49.5t15-56.5q0-56-41-86t-97-30q-57 0-92.5 30T342-618l66 26q5-18 22.5-39t53.5-21q32 0 48 17.5t16 38.5q0 20-12 37.5T506-526q-44 39-54 59t-10 73Zm38 314q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>
-                        <span>Como jogar</span>
-                    </button>
-                    <button type="button" class="home-mode-btn primary" id="home-change-mode-btn">
-                        <svg class="icon icon-sm" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M427-120v-225h60v83h353v60H487v82h-60Zm-307-82v-60h247v60H120Zm187-166v-82H120v-60h187v-84h60v226h-60Zm120-82v-60h413v60H427Zm166-165v-225h60v82h187v60H653v83h-60Zm-473-83v-60h413v60H120Z"/></svg>
-                        <span>Alterar modalidade</span>
-                    </button>
-                </div>
             </div>
 
             <div class="role-grid">
@@ -5643,8 +5581,6 @@
         const homePresenterStatus = document.getElementById('home-presenter-status');
         const homePlayerStatus = document.getElementById('home-player-status');
         const homeModeNameEl = document.getElementById('home-mode-name');
-        const homeModeSpecEl = document.getElementById('home-mode-spec');
-        const homeInstructionsBtn = document.getElementById('home-instructions-btn');
         const homeChangeModeBtn = document.getElementById('home-change-mode-btn');
         const presenterHomeBtn = document.getElementById('presenter-home-btn');
         const playerHomeBtn = document.getElementById('player-home-btn');
@@ -6556,8 +6492,12 @@
 
         function updateHomeModeCard() {
             const cfg = getActiveGameConfig();
+            const spec = getModalitySpecText(cfg.id);
             if (homeModeNameEl) homeModeNameEl.textContent = cfg.name;
-            if (homeModeSpecEl) homeModeSpecEl.textContent = getModalitySpecText(cfg.id);
+            if (homeChangeModeBtn) {
+                homeChangeModeBtn.setAttribute('aria-label', `Modalidade ativa: ${cfg.name} (${spec}). Toque para alterar`);
+                homeChangeModeBtn.setAttribute('title', `Modalidade: ${cfg.name} · ${spec}`);
+            }
         }
 
         function updateHomeBadges() {
@@ -8740,7 +8680,6 @@
         }
 
         homeChangeModeBtn.addEventListener('click', openGameModeDialog);
-        homeInstructionsBtn.addEventListener('click', () => openInstructionsDialog(gameType));
         playerInstructionsBtn.addEventListener('click', () => openInstructionsDialog(gameType));
         playerTopbarHelpBtn.addEventListener('click', () => openInstructionsDialog(gameType));
 
